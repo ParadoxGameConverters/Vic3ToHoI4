@@ -2,7 +2,7 @@
 
 # army_model
 law_peasant_levies		= { democratic = 0	communism = -25	fascism = -10	neutrality = 50 	}
-law_warrior_caste		= { democratic = 0	communism = 0	fascism = 0		neutrality = 0		} #TBD
+law_warrior_caste		= { democratic = 0	communism = -25	fascism = -10	neutrality = 50 	}
 law_professional_army	= { democratic = 0	communism = 0	fascism = 25	neutrality = 0		}
 law_national_militia	= { democratic = 0	communism = 10	fascism = -25	neutrality = -10	}
 law_mass_conscription	= { democratic = 0	communism = 25	fascism = 50	neutrality = -25	}
@@ -10,20 +10,20 @@ law_revolutionary_guard		= { democratic = 0	communism = 50	fascism = -25	neutral
 
 # bureaucracy
 law_hereditary_bureaucrats	= { democratic = -25	communism = -50	fascism = 0		neutrality = 50 }
-law_crownland_diets			= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_crownland_diets			= { democratic = -25	communism = -50	fascism = 0		neutrality = 50 }
 law_appointed_bureaucrats	= { democratic = 0		communism = 50	fascism = 50	neutrality = 0 }
 law_elected_bureaucrats		= { democratic = 30		communism = 25	fascism = -10	neutrality = 0 }
 law_communal_administration		= { democratic = 10	communism = 75	fascism = -25	neutrality = -25 }
 law_military_bureaucrats		= { democratic = -25	communism = 25	fascism = 75	neutrality = 25 }
 
 # caste hegemony
-law_hindu_caste_enforced		= { democratic = 0	communism = 0	fascism = 0	neutrality = 0 } # TBD
-law_hindu_caste_codified		= { democratic = 0	communism = 0	fascism = 0	neutrality = 0 } # TBD
-law_hindu_caste_not_enforced	= { democratic = 0	communism = 0	fascism = 0	neutrality = 0 } # TBD
-law_affirmative_action			= { democratic = 0	communism = 0	fascism = 0	neutrality = 0 } # TBD
-law_strict_edo_system			= { democratic = 0	communism = 0	fascism = 0	neutrality = 0 } # TBD
-law_intermediate_edo_system		= { democratic = 0	communism = 0	fascism = 0	neutrality = 0 } # TBD
-law_lax_edo_system				= { democratic = 0	communism = 0	fascism = 0	neutrality = 0 } # TBD
+law_hindu_caste_enforced		= { democratic = -25	communism = -75	fascism = 25	neutrality = 50 }
+law_hindu_caste_codified		= { democratic = 0	communism = -50	fascism = 25	neutrality = 25 }
+law_hindu_caste_not_enforced	= { democratic = 25	communism = 10	fascism = 0	neutrality = 0 }
+law_affirmative_action			= { democratic = 25	communism = 50	fascism = -25	neutrality = -25 }
+law_strict_edo_system			= { democratic = -25	communism = -75	fascism = 25	neutrality = 50 }
+law_intermediate_edo_system		= { democratic = 0	communism = -50	fascism = 25	neutrality = 25 }
+law_lax_edo_system				= { democratic = 25	communism = 10	fascism = 0	neutrality = 0 }
 
 # childrens_rights
 law_child_labor_allowed			= { democratic = 0	communism = 0	fascism = 0	neutrality = 50 }
@@ -32,36 +32,36 @@ law_compulsory_primary_school	= { democratic = 25	communism = 25	fascism = 0	neu
 
 # church_and_state
 law_state_religion			= { democratic = 0	communism = -50	fascism = 25	neutrality = 50 }
-law_millet_system			= { democratic = 0	communism = 0	fascism = 0		neutrality = 0 } # TBD
-law_people_of_the_book		= { democratic = 0	communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_millet_system			= { democratic = 0	communism = -50	fascism = 25	neutrality = 50 }
+law_people_of_the_book		= { democratic = 0	communism = -50	fascism = 25	neutrality = 50 }
 law_freedom_of_conscience	= { democratic = 20	communism = -40	fascism = -25	neutrality = 0 }
 law_total_separation		= { democratic = 40	communism = 40	fascism = 0		neutrality = -25 }
 law_state_atheism			= { democratic = 0	communism = 50	fascism = 25	neutrality = -50 }
 law_caesaropapism		= { democratic = 0	communism = -50	fascism = 25	neutrality = 50 }
 
 # citizenship
-law_subjecthood			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
+law_subjecthood			= { democratic = 0	communism = -25	fascism = 25	neutrality = 50 }
 law_ethnostate			= { democratic = -50	communism = -100	fascism = 100	neutrality = 25 }
 law_national_supremacy	= { democratic = -25	communism = 0		fascism = 75	neutrality = 50 }
 law_racial_segregation	= { democratic = 10		communism = 0		fascism = 50	neutrality = 10 }
 law_cultural_exclusion	= { democratic = 30		communism = 25		fascism = 25	neutrality = 0 }
 law_multicultural		= { democratic = 50		communism = 50		fascism = -50	neutrality = -25 }
-law_official_nationality		= { democratic = -25	communism = 0		fascism = 75	neutrality = 50 }
+law_official_nationality		= { democratic = 0	communism = -25	fascism = 25	neutrality = 50 }
 
 # colonial_affairs
 law_no_colonial_affairs		= { democratic = 0	communism = 10	fascism = -10	neutrality = 0 }
-law_frontier_colonization	= { democratic = 0	communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_frontier_colonization	= { democratic = 0	communism = 0	fascism = 20	neutrality = 20 }
 law_colonial_resettlement	= { democratic = 0	communism = 0	fascism = 30	neutrality = 20 }
 law_colonial_exploitation	= { democratic = 0	communism = -10	fascism = 30	neutrality = 20 }
 law_internal_colonization		= { democratic = 0	communism = 0	fascism = 30	neutrality = 20 }
 
 # distribution of power
 law_autocracy			= { democratic = -100	communism = 50	fascism = 100	neutrality = 100 }
-law_bakufu				= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
-law_neo_absolutism		= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_bakufu				= { democratic = -100	communism = 50	fascism = 100	neutrality = 100 }
+law_neo_absolutism		= { democratic = -100	communism = 50	fascism = 100	neutrality = 100 }
 law_technocracy			= { democratic = -50	communism = -50	fascism = 25	neutrality = 0 }
 law_oligarchy			= { democratic = 25		communism = 25	fascism = 50	neutrality = 25 }
-law_organic_regulation	= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_organic_regulation	= { democratic = 25		communism = 25	fascism = 50	neutrality = 25 }
 law_elder_council		= { democratic = -50	communism = -50	fascism = 0		neutrality = 75 }
 law_landed_voting		= { democratic = 25		communism = -75	fascism = 0		neutrality = 25 }
 law_wealth_voting		= { democratic = 25		communism = -50	fascism = 0		neutrality = 25 }
@@ -76,7 +76,7 @@ law_traditionalism			= { democratic = 0		communism = -25 fascism = -10	neutralit
 law_interventionism			= { democratic = 10		communism = 0	fascism = 10	neutrality = -10 }
 law_agrarianism				= { democratic = 0		communism = 0	fascism = 0		neutrality = 50 }
 law_industry_banned			= { democratic = -10	communism = 0	fascism = 0		neutrality = 25 }
-law_extraction_economy		= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_extraction_economy		= { democratic = 0	communism = -25	fascism = 25	neutrality = 25 }
 law_laissez_faire			= { democratic = 80		communism = -20	fascism = 0		neutrality = -10 }
 law_cooperative_ownership	= { democratic = -10	communism = 80	fascism = -25	neutrality = -25 }
 law_command_economy			= { democratic = -25	communism = 0	fascism = 50	neutrality = -25 }
@@ -85,7 +85,7 @@ law_command_economy			= { democratic = -25	communism = 0	fascism = 50	neutrality
 law_no_schools			= { democratic = 0	communism = 0	fascism = 0		neutrality = 25 }
 law_religious_schools	= { democratic = 0	communism = -25	fascism = 25	neutrality = 25 }
 law_private_schools		= { democratic = 25	communism = -25	fascism = 25	neutrality = -10 }
-law_terakoya			= { democratic = 0	communism = 0	fascism = 0		neutrality = 0 } #TBD
+law_terakoya			= { democratic = 25	communism = -25	fascism = 25	neutrality = -10 }
 law_public_schools		= { democratic = 50	communism = 50	fascism = 25	neutrality = -25 }
 
 # free_speech
@@ -101,9 +101,9 @@ law_presidential_republic	= { democratic = 50		communism = 25		fascism = 25	neut
 law_parliamentary_republic	= { democratic = 50		communism = 50		fascism = 25	neutrality = 0 }
 law_theocracy				= { democratic = -10	communism = -50		fascism = 25	neutrality = 50 }
 law_council_republic		= { democratic = 25		communism = 100		fascism = -50	neutrality = -75 }
-law_corporate_state			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_colonial_administration	= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_social_monarchy			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
+law_corporate_state			= { democratic = -50	communism = -25	fascism = 100	neutrality = 25 }
+law_colonial_administration	= { democratic = 10		communism = -100	fascism = 25	neutrality = 75 }
+law_social_monarchy			= { democratic = 25	communism = 0	fascism = 25	neutrality = 50 }
 
 # health_system
 law_no_health_system			= { democratic = 0	communism = -50	fascism = 0	neutrality = 25 }
@@ -115,7 +115,7 @@ law_public_health_insurance		= { democratic = 10	communism = 30	fascism = 0	neut
 law_no_home_affairs			= { democratic = 0		communism = 0	fascism = -10	neutrality = 10 }
 law_national_guard			= { democratic = 0		communism = 0	fascism = 10	neutrality = 20 }
 law_secret_police			= { democratic = -25	communism = 0	fascism = 50	neutrality = 20 }
-law_shinsengumi				= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } #TBD
+law_shinsengumi				= { democratic = -25	communism = 0	fascism = 50	neutrality = 20 }
 law_guaranteed_liberties	= { democratic = 30		communism = 10	fascism = -50	neutrality = -25 }
 law_third_section		= { democratic = -25	communism = 0	fascism = 50	neutrality = 20 }
 law_okhrana		= { democratic = -25	communism = 0	fascism = 50	neutrality = 20 }
@@ -129,23 +129,23 @@ law_regulatory_bodies	= { democratic = 20	communism = 20	fascism = 0		neutrality
 law_worker_protections	= { democratic = 40	communism = 40	fascism = 0		neutrality = -50 }
 
 # labour_associations
-law_guild_system				= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_combination_acts			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_anti_strike_laws			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_right_to_associate			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_corporatized_unions			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_factory_councils			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
+law_guild_system				= { democratic = -10	communism = -25	fascism = 25	neutrality = 50 }
+law_combination_acts			= { democratic = 25	communism = -75	fascism = 10	neutrality = 25 }
+law_anti_strike_laws			= { democratic = 10	communism = -50	fascism = 25	neutrality = 25 }
+law_right_to_associate			= { democratic = 50	communism = 25	fascism = -25	neutrality = -25 }
+law_corporatized_unions			= { democratic = -25	communism = 0	fascism = 75	neutrality = 0 }
+law_factory_councils			= { democratic = 0	communism = 75	fascism = -25	neutrality = -50 }
 
 # land_reform
 law_serfdom						= { democratic = -25	communism = -50	fascism = 0		neutrality = 50 }
-law_manorialism					= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_manorialism					= { democratic = -25	communism = -50	fascism = 0		neutrality = 50 }
 law_tenant_farmers				= { democratic = 0		communism = -25	fascism = 25	neutrality = 25 }
 law_commercialized_agriculture	= { democratic = 20		communism = -25	fascism = 10	neutrality = 0 }
 law_homesteading				= { democratic = 20		communism = 10	fascism = 0		neutrality = 0 }
-law_peasant_proprietorship		= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } #TBD
+law_peasant_proprietorship		= { democratic = 20	communism = 10	fascism = 0	neutrality = 0 }
 law_collectivized_agriculture	= { democratic = 0		communism = 25	fascism = -50	neutrality = -25 }
-law_latifundias             	= { democratic = 0		communism = 25	fascism = -50	neutrality = -25 }
-law_expanded_latifundias		= { democratic = 0	communism = -25	fascism = 25	neutrality = 25 }
+law_latifundias             	= { democratic = 0		communism = -25	fascism = 25	neutrality = 25 }
+law_expanded_latifundias		= { democratic = 0		communism = -25	fascism = 25	neutrality = 25 }
 
 # migration
 law_no_migration_controls	= { democratic = 10		communism = 0	fascism = 0		neutrality = 0 }
@@ -153,10 +153,10 @@ law_migration_controls		= { democratic = 10		communism = 10	fascism = 25	neutral
 law_closed_borders			= { democratic = -20	communism = -10	fascism = 50	neutrality = 40 }
 
 # navy_model
-law_merchant_navy		= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_jeune_ecole			= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_professional_navy	= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
-law_diplomatic_navy		= { democratic = 0		communism = 0		fascism = 0		neutrality = 0 } # TBD
+law_merchant_navy		= { democratic = 25	communism = 0	fascism = -10	neutrality = 10 }
+law_jeune_ecole			= { democratic = 0	communism = 10	fascism = 10	neutrality = 0 }
+law_professional_navy	= { democratic = 0	communism = 0	fascism = 25	neutrality = 0 }
+law_diplomatic_navy		= { democratic = 10	communism = 0	fascism = 10	neutrality = 0 }
 
 # policing
 law_no_police			= { democratic = 0		communism = 20	fascism = -10	neutrality = 10 }
@@ -166,14 +166,14 @@ law_militarized_police	= { democratic = -20	communism = -20	fascism = 30	neutral
 
 # rights_of_women
 law_no_womens_rights		= { democratic = -10	communism = -10	fascism = 10	neutrality = 25 }
-law_women_in_the_fields		= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_women_in_the_fields		= { democratic = -10	communism = -10	fascism = 10	neutrality = 25 }
 law_women_own_property		= { democratic = 10		communism = 0	fascism = 10	neutrality = -10 }
 law_women_in_the_workplace	= { democratic = 30		communism = 20	fascism = 0		neutrality = -25 }
 law_womens_suffrage			= { democratic = 50		communism = 50	fascism = 0		neutrality = -50 }
 
 # slavery
 law_slavery_banned		= { democratic = 10		communism = 10	fascism = 0		neutrality = -10 }
-law_colonial_slavery	= { democratic = 0		communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_colonial_slavery	= { democratic = 0	communism = -25	fascism = 0	neutrality = 25 }
 law_debt_slavery		= { democratic = -50	communism = -50	fascism = -10	neutrality = 75 }
 law_slave_trade			= { democratic = 0		communism = -30	fascism = 0		neutrality = 50 }
 law_legacy_slavery		= { democratic = 0		communism = -15	fascism = 0		neutrality = 25 }
@@ -190,8 +190,8 @@ law_mercantilism	= { democratic = 0	communism = 0	fascism = 0		neutrality = 25 }
 law_protectionism	= { democratic = 0	communism = 30	fascism = 40	neutrality = 0 }
 law_free_trade		= { democratic = 30	communism = -20	fascism = -30	neutrality = 10 }
 law_isolationism	= { democratic = 0	communism = 0	fascism = 25	neutrality = 50 }
-law_canton_system	= { democratic = 0	communism = 0	fascism = 0		neutrality = 0 } # TBD
-law_sakoku			= { democratic = 0	communism = 0	fascism = 0		neutrality = 0 } # TBD
+law_canton_system	= { democratic = 0	communism = 0	fascism = 25	neutrality = 50 }
+law_sakoku			= { democratic = 0	communism = 0	fascism = 25	neutrality = 50 }
 
 # welfare
 law_no_social_security		= { democratic = -10	communism = 0	fascism = 0		neutrality = 25 }
@@ -209,7 +209,7 @@ sub_ideologies=
 democratic={
 # army_model
 law_peasant_levies		= { conservatism = 25	liberalism = 0	socialism = -25 }
-law_warrior_caste		= { conservatism = 0	liberalism = 0	socialism = 0	} #TBD
+law_warrior_caste		= { conservatism = 25	liberalism = 0	socialism = -25 }
 law_professional_army	= { conservatism = 25	liberalism = 25	socialism = 25	}
 law_national_militia	= { conservatism = 25	liberalism = 25	socialism = 50	}
 law_mass_conscription	= { conservatism = 25	liberalism = 25	socialism = 25	}
@@ -217,20 +217,20 @@ law_revolutionary_guard		= { conservatism = 25	liberalism = 25	socialism = 50 }
 
 # bureaucracy
 law_hereditary_bureaucrats	= { conservatism = -25	liberalism = -50	socialism = -75 }
-law_crownland_diets			= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_crownland_diets			= { conservatism = -25	liberalism = -50	socialism = -75 }
 law_appointed_bureaucrats	= { conservatism = 50	liberalism = 50		socialism = 25 }
 law_elected_bureaucrats		= { conservatism = 50	liberalism = 50		socialism = 75 }
 law_communal_administration		= { conservatism = 0	liberalism = 25	socialism = 75 }
 law_military_bureaucrats		= { conservatism = 50	liberalism = 0	socialism = 0 }
 
 # caste hegemony
-law_hindu_caste_enforced		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_hindu_caste_codified		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_hindu_caste_not_enforced	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_affirmative_action			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_strict_edo_system			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_intermediate_edo_system		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_lax_edo_system				= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_hindu_caste_enforced		= { conservatism = 50	liberalism = -25	socialism = -75 }
+law_hindu_caste_codified		= { conservatism = 50	liberalism = 0	socialism = -50 }
+law_hindu_caste_not_enforced	= { conservatism = 25	liberalism = 50	socialism = 25 }
+law_affirmative_action			= { conservatism = 0	liberalism = 50	socialism = 75 }
+law_strict_edo_system			= { conservatism = 50	liberalism = -25	socialism = -75 }
+law_intermediate_edo_system		= { conservatism = 50	liberalism = 0	socialism = -50 }
+law_lax_edo_system				= { conservatism = 25	liberalism = 50	socialism = 25 }
 
 # childrens_rights
 law_child_labor_allowed			= { conservatism = 25	liberalism = 0	socialism = -25 }
@@ -239,51 +239,51 @@ law_compulsory_primary_school	= { conservatism = 0	liberalism = 25	socialism = 5
 
 # church_and_state
 law_state_religion			= { conservatism = 75	liberalism = 0	socialism = -50 }
-law_millet_system			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_people_of_the_book		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_millet_system			= { conservatism = 75	liberalism = 0	socialism = -50 }
+law_people_of_the_book		= { conservatism = 75	liberalism = 0	socialism = -50 }
 law_freedom_of_conscience	= { conservatism = 50	liberalism = 25	socialism = 0 }
 law_total_separation		= { conservatism = 0	liberalism = 50	socialism = 75 }
-law_state_atheism			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_state_atheism			= { conservatism = -50	liberalism = 0	socialism = 25 }
 law_caesaropapism		= { conservatism = 75	liberalism = 0	socialism = -50 }
 
 # citizenship
-law_subjecthood			= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_subjecthood			= { conservatism = 50	liberalism = 0	socialism = -50 }
 law_ethnostate			= { conservatism = -25	liberalism = -75	socialism = -100 }
 law_national_supremacy	= { conservatism = 0	liberalism = -25	socialism = -75 }
 law_racial_segregation	= { conservatism = 25	liberalism = 0		socialism = -50 }
 law_cultural_exclusion	= { conservatism = 50	liberalism = 25		socialism = -25 }
 law_multicultural		= { conservatism = 25	liberalism = 50		socialism = 75 }
-law_official_nationality		= { conservatism = 0	liberalism = -25	socialism = -75 }
+law_official_nationality		= { conservatism = 50	liberalism = 0	socialism = -50 }
 
 # colonial_affairs
-law_no_colonial_affairs		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_frontier_colonization	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_colonial_resettlement	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_colonial_exploitation	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_no_colonial_affairs		= { conservatism = 0	liberalism = 0	socialism = 25 }
+law_frontier_colonization	= { conservatism = 25	liberalism = 25	socialism = -25 }
+law_colonial_resettlement	= { conservatism = 25	liberalism = 0	socialism = -25 }
+law_colonial_exploitation	= { conservatism = 25	liberalism = 0	socialism = -50 }
 law_internal_colonization		= { conservatism = 25	liberalism = 0	socialism = -25 }
 
 # distribution of power
 law_autocracy			= { conservatism = -100		liberalism = -10000	socialism = -10000 }
-law_bakufu				= { conservatism = 0		liberalism = 0		socialism = 0 } # TBD
-law_neo_absolutism		= { conservatism = 0		liberalism = 0		socialism = 0 } # TBD
-law_technocracy			= { conservatism = 0		liberalism = 0		socialism = 0 } # TBD
+law_bakufu				= { conservatism = -100		liberalism = -10000	socialism = -10000 }
+law_neo_absolutism		= { conservatism = -100		liberalism = -10000	socialism = -10000 }
+law_technocracy			= { conservatism = 25	liberalism = 25	socialism = -25 }
 law_oligarchy			= { conservatism = 25		liberalism = 0		socialism = -50 }
-law_organic_regulation	= { conservatism = 0		liberalism = 0		socialism = 0 } # TBD
+law_organic_regulation	= { conservatism = 25		liberalism = 0		socialism = -50 }
 law_elder_council		= { conservatism = 25		liberalism = 0		socialism = -50 }
 law_landed_voting		= { conservatism = 25		liberalism = 25		socialism = -25 }
 law_wealth_voting		= { conservatism = 25		liberalism = 25		socialism = -25 }
 law_census_voting		= { conservatism = 50		liberalism = 25		socialism = 0 }
 law_universal_suffrage	= { conservatism = 25		liberalism = 50		socialism = 50 }
 law_anarchy				= { conservatism = -10000	liberalism = -10000	socialism = -10000 }
-law_single_party_state	= { conservatism = 0		liberalism = 0		socialism = 0 } # TBD
+law_single_party_state	= { conservatism = -10000	liberalism = -10000	socialism = -10000 }
 law_labour_suffrage		= { conservatism = -50	liberalism = 0	socialism = 50 }
 
 # economic_system
 law_traditionalism			= { conservatism = 25	liberalism = -25	socialism = -25 }
 law_interventionism			= { conservatism = -25	liberalism = 50		socialism = 25 }
 law_agrarianism				= { conservatism = 25	liberalism = 0		socialism = 0 }
-law_industry_banned			= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_extraction_economy		= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_industry_banned			= { conservatism = 25	liberalism = -25	socialism = -25 }
+law_extraction_economy		= { conservatism = 25	liberalism = 25	socialism = -50 }
 law_laissez_faire			= { conservatism = 75	liberalism = 75		socialism = -25 }
 law_cooperative_ownership	= { conservatism = -100	liberalism = -75	socialism = 100 }
 law_command_economy			= { conservatism = -25	liberalism = -50	socialism = 75 }
@@ -292,7 +292,7 @@ law_command_economy			= { conservatism = -25	liberalism = -50	socialism = 75 }
 law_no_schools			= { conservatism = 0	liberalism = 0	socialism = 0 }
 law_religious_schools	= { conservatism = 50	liberalism = 25	socialism = 0 }
 law_private_schools		= { conservatism = 50	liberalism = 50	socialism = 0 }
-law_terakoya			= { conservatism = 0	liberalism = 0	socialism = 0 } #TBD
+law_terakoya			= { conservatism = 50	liberalism = 50	socialism = 0 }
 law_public_schools		= { conservatism = 25	liberalism = 50	socialism = 50 }
 
 # free_speech
@@ -308,9 +308,9 @@ law_presidential_republic	= { conservatism = 25	liberalism = 25		socialism = 0 }
 law_parliamentary_republic	= { conservatism = 25	liberalism = 50		socialism = 50 }
 law_theocracy				= { conservatism = 50	liberalism = 0		socialism = 0 }
 law_council_republic		= { conservatism = -100	liberalism = -100	socialism = -25 }
-law_corporate_state			= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_colonial_administration	= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_social_monarchy			= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_corporate_state			= { conservatism = -25	liberalism = -50	socialism = -75 }
+law_colonial_administration	= { conservatism = 50	liberalism = 25		socialism = 0 }
+law_social_monarchy			= { conservatism = 50	liberalism = 25	socialism = 25 }
 
 # health_system
 law_no_health_system			= { conservatism = 0	liberalism = 0	socialism = 0 }
@@ -322,7 +322,7 @@ law_public_health_insurance		= { conservatism = 25	liberalism = 50	socialism = 5
 law_no_home_affairs			= { conservatism = 25	liberalism = 0		socialism = 0 }
 law_national_guard			= { conservatism = 50	liberalism = 50		socialism = 25 }
 law_secret_police			= { conservatism = -25	liberalism = -25	socialism = -50 }
-law_shinsengumi				= { conservatism = 0	liberalism = 0		socialism = 0 } #TBD
+law_shinsengumi				= { conservatism = -25	liberalism = -25	socialism = -50 }
 law_guaranteed_liberties	= { conservatism = 25	liberalism = 50		socialism = 75 }
 law_third_section		= { conservatism = -25	liberalism = -25	socialism = -50 }
 law_okhrana		= { conservatism = -25	liberalism = -25	socialism = -50 }
@@ -331,28 +331,28 @@ law_extraordinary_commission		= { conservatism = -25	liberalism = -25	socialism 
 # labor_rights
 law_serfdom_banned		= { conservatism = 100	liberalism = 100	socialism = 100 } # Pre 1.3
 #law_serfdom			= { conservatism = -25	liberalism = -50	socialism = -75 } # Pre 1.3
-law_no_workers_rights	= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_no_workers_rights	= { conservatism = 25	liberalism = 25	socialism = -75 }
 law_regulatory_bodies	= { conservatism = 25	liberalism = 25		socialism = 50 }
 law_worker_protections	= { conservatism = -25	liberalism = 25		socialism = 75 }
 
 # labour_associations
-law_guild_system		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_combination_acts	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_anti_strike_laws	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_right_to_associate	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_corporatized_unions	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_factory_councils	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_guild_system		= { conservatism = 50	liberalism = -25	socialism = -25 }
+law_combination_acts	= { conservatism = 50	liberalism = 75	socialism = -100 }
+law_anti_strike_laws	= { conservatism = 50	liberalism = 25	socialism = -75 }
+law_right_to_associate	= { conservatism = 25	liberalism = 50	socialism = 75 }
+law_corporatized_unions	= { conservatism = 0	liberalism = -25	socialism = -25 }
+law_factory_councils	= { conservatism = -50	liberalism = 0	socialism = 75 }
 
 # land_reform
 law_serfdom						= { conservatism = -25	liberalism = -50	socialism = -75 }
-law_manorialism					= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_tenant_farmers				= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_commercialized_agriculture	= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_homesteading				= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_peasant_proprietorship		= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_collectivized_agriculture	= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_latifundias             	= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_expanded_latifundias		= { conservatism = 50	liberalism = -25	socialism = -75 }
+law_manorialism					= { conservatism = -25	liberalism = -50	socialism = -75 }
+law_tenant_farmers				= { conservatism = 50	liberalism = 0	socialism = -50 }
+law_commercialized_agriculture	= { conservatism = 50	liberalism = 75	socialism = -25 }
+law_homesteading				= { conservatism = 50	liberalism = 50	socialism = 25 }
+law_peasant_proprietorship		= { conservatism = 50	liberalism = 50	socialism = 25 }
+law_collectivized_agriculture	= { conservatism = -100	liberalism = -75	socialism = 50 }
+law_latifundias             	= { conservatism = 50	liberalism = 0	socialism = -50 }
+law_expanded_latifundias		= { conservatism = 50	liberalism = 0	socialism = -50 }
 
 # migration
 law_no_migration_controls	= { conservatism = 0	liberalism = 25	socialism = 25 }
@@ -360,10 +360,10 @@ law_migration_controls		= { conservatism = 25	liberalism = 25	socialism = 0 }
 law_closed_borders			= { conservatism = 50	liberalism = 0	socialism = -25 }
 
 # navy_model
-law_merchant_navy		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_jeune_ecole			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_professional_navy	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_diplomatic_navy		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_merchant_navy		= { conservatism = 25	liberalism = 50	socialism = 0 }
+law_jeune_ecole			= { conservatism = 0	liberalism = 0	socialism = 25 }
+law_professional_navy	= { conservatism = 25	liberalism = 25	socialism = 0 }
+law_diplomatic_navy		= { conservatism = 25	liberalism = 25	socialism = 0 }
 
 # policing
 law_no_police			= { conservatism = -50	liberalism = -25	socialism = 25 }
@@ -373,45 +373,45 @@ law_militarized_police	= { conservatism = 50	liberalism = 0		socialism = -25 }
 
 # rights_of_women
 law_no_womens_rights		= { conservatism = 50	liberalism = 0	socialism = -50 }
-law_women_in_the_fields		= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_women_in_the_fields		= { conservatism = 50	liberalism = 0	socialism = -50 }
 law_women_own_property		= { conservatism = 25	liberalism = 25	socialism = -25 }
 law_women_in_the_workplace	= { conservatism = 0	liberalism = 25	socialism = 25 }
 law_womens_suffrage			= { conservatism = -25	liberalism = 50	socialism = 50 }
 
 # slavery
 law_slavery_banned		= { conservatism = 0	liberalism = 50		socialism = 50 }
-law_colonial_slavery	= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_colonial_slavery	= { conservatism = 25	liberalism = -25	socialism = -50 }
 law_debt_slavery		= { conservatism = 25	liberalism = 0		socialism = -25 }
 law_slave_trade			= { conservatism = 25	liberalism = -50	socialism = -50 }
 law_legacy_slavery		= { conservatism = 25	liberalism = -50	socialism = -50 }
 
 # taxation
 law_consumption_based_taxation	= { conservatism = 0	liberalism = 0	socialism = 0 }
-law_land_based_taxation			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_per_capita_based_taxation	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_proportional_taxation		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_graduated_taxation			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_land_based_taxation			= { conservatism = 50	liberalism = 0	socialism = -25 }
+law_per_capita_based_taxation	= { conservatism = 50	liberalism = 50	socialism = -25 }
+law_proportional_taxation		= { conservatism = 25	liberalism = 50	socialism = 25 }
+law_graduated_taxation			= { conservatism = -25	liberalism = 25	socialism = 75 }
 
 # trade_policy
 law_mercantilism	= { conservatism = 50	liberalism = 25		socialism = 0 }
 law_protectionism	= { conservatism = 50	liberalism = 50		socialism = 50 }
 law_free_trade		= { conservatism = 75	liberalism = 75		socialism = -50 }
 law_isolationism	= { conservatism = -50	liberalism = -75	socialism = -25 }
-law_canton_system	= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
-law_sakoku			= { conservatism = 0	liberalism = 0		socialism = 0 } # TBD
+law_canton_system	= { conservatism = -50	liberalism = -75	socialism = -25 }
+law_sakoku			= { conservatism = -50	liberalism = -75	socialism = -25 }
 
 # welfare
-law_no_social_security		= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_chiefs_distribute_aid	= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_poor_laws				= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_wage_subsidies			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
-law_old_age_pension			= { conservatism = 0	liberalism = 0	socialism = 0 } # TBD
+law_no_social_security		= { conservatism = 50	liberalism = 25	socialism = -75 }
+law_chiefs_distribute_aid	= { conservatism = 50	liberalism = 25	socialism = -75 }
+law_poor_laws				= { conservatism = 50	liberalism = 50	socialism = 0 }
+law_wage_subsidies			= { conservatism = 0	liberalism = 25	socialism = 50 }
+law_old_age_pension			= { conservatism = 25	liberalism = 50	socialism = 75 }
 }
 
 communism={
 # army_model
 law_peasant_levies		= { marxism = -100	leninism = 0	stalinism = 0	anti_revisionism = 25	anarchist_communism = 0 }
-law_warrior_caste		= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } #TBD
+law_warrior_caste		= { marxism = -100	leninism = 0	stalinism = 0	anti_revisionism = 25	anarchist_communism = 0 }
 law_professional_army	= { marxism = -50	leninism = 100	stalinism = 100	anti_revisionism = 100	anarchist_communism = -100 }
 law_national_militia	= { marxism = 100	leninism = 75	stalinism = 50	anti_revisionism = 50	anarchist_communism = 100 }
 law_mass_conscription	= { marxism = 75	leninism = 75	stalinism = 100	anti_revisionism = 100	anarchist_communism = 50 }
@@ -419,20 +419,20 @@ law_revolutionary_guard		= { marxism = 100	leninism = 100	stalinism = 75	anti_re
 
 # bureaucracy
 law_hereditary_bureaucrats	= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = 25	anarchist_communism = -100 }
-law_crownland_diets			= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_crownland_diets			= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = 25	anarchist_communism = -100 }
 law_appointed_bureaucrats	= { marxism = 0		leninism = 100	stalinism = 100		anti_revisionism = 100	anarchist_communism = -50 }
 law_elected_bureaucrats		= { marxism = 100	leninism = 0	stalinism = -25		anti_revisionism = -25	anarchist_communism = 100 }
 law_communal_administration		= { marxism = 100	leninism = 50	stalinism = 0	anti_revisionism = 0	anarchist_communism = 100 }
 law_military_bureaucrats		= { marxism = -50	leninism = 50	stalinism = 100	anti_revisionism = 100	anarchist_communism = -100 }
 
 # caste hegemony
-law_hindu_caste_enforced		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_hindu_caste_codified		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_hindu_caste_not_enforced	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_affirmative_action			= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_strict_edo_system			= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_intermediate_edo_system		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_lax_edo_system				= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_hindu_caste_enforced		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -75	anarchist_communism = -100 }
+law_hindu_caste_codified		= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = -50	anarchist_communism = -100 }
+law_hindu_caste_not_enforced	= { marxism = 50	leninism = 25	stalinism = 25	anti_revisionism = 25	anarchist_communism = 50 }
+law_affirmative_action			= { marxism = 75	leninism = 75	stalinism = 50	anti_revisionism = 50	anarchist_communism = 75 }
+law_strict_edo_system			= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -75	anarchist_communism = -100 }
+law_intermediate_edo_system		= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = -50	anarchist_communism = -100 }
+law_lax_edo_system				= { marxism = 50	leninism = 25	stalinism = 25	anti_revisionism = 25	anarchist_communism = 50 }
 
 # childrens_rights
 law_child_labor_allowed			= { marxism = -50	leninism = -50	stalinism = -25	anti_revisionism = 25	anarchist_communism = 0 }
@@ -441,42 +441,42 @@ law_compulsory_primary_school	= { marxism = 100	leninism = 100	stalinism = 100	a
 
 # church_and_state
 law_state_religion			= { marxism = -100	leninism = -100	stalinism = -50	anti_revisionism = -25	anarchist_communism = -100 }
-law_millet_system			= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_people_of_the_book		= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_millet_system			= { marxism = -100	leninism = -100	stalinism = -50	anti_revisionism = -25	anarchist_communism = -100 }
+law_people_of_the_book		= { marxism = -100	leninism = -100	stalinism = -50	anti_revisionism = -25	anarchist_communism = -100 }
 law_freedom_of_conscience	= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = 0	anarchist_communism = -75 }
 law_total_separation		= { marxism = 100	leninism = 100	stalinism = 100	anti_revisionism = 75	anarchist_communism = 100 }
-law_state_atheism			= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_state_atheism			= { marxism = 100	leninism = 100	stalinism = 100	anti_revisionism = 100	anarchist_communism = 50 }
 law_caesaropapism		= { marxism = -100	leninism = -100	stalinism = -50	anti_revisionism = -25	anarchist_communism = -100 }
 
 # citizenship
-law_subjecthood			= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_subjecthood			= { marxism = -75	leninism = -75	stalinism = -25	anti_revisionism = 0	anarchist_communism = -75 }
 law_ethnostate			= { marxism = -100	leninism = -100	stalinism = -75	anti_revisionism = -75	anarchist_communism = -100 }
 law_national_supremacy	= { marxism = -100	leninism = -100	stalinism = -50	anti_revisionism = -25	anarchist_communism = -100 }
 law_racial_segregation	= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = -25	anarchist_communism = -100 }
 law_cultural_exclusion	= { marxism = -50	leninism = -50	stalinism = 25	anti_revisionism = 50	anarchist_communism = -75 }
 law_multicultural		= { marxism = 100	leninism = 100	stalinism = 75	anti_revisionism = 50	anarchist_communism = 100 }
-law_official_nationality		= { marxism = -100	leninism = -100	stalinism = -50	anti_revisionism = -25	anarchist_communism = -100 }
+law_official_nationality		= { marxism = -75	leninism = -75	stalinism = -25	anti_revisionism = 0	anarchist_communism = -75 }
 
 # colonial_affairs
-law_no_colonial_affairs		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_frontier_colonization	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_colonial_resettlement	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_colonial_exploitation	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_no_colonial_affairs		= { marxism = 25	leninism = 25	stalinism = 0	anti_revisionism = 0	anarchist_communism = 25 }
+law_frontier_colonization	= { marxism = -50	leninism = -25	stalinism = 0	anti_revisionism = 0	anarchist_communism = -100 }
+law_colonial_resettlement	= { marxism = -50	leninism = -25	stalinism = 0	anti_revisionism = 0	anarchist_communism = -100 }
+law_colonial_exploitation	= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = -50	anarchist_communism = -100 }
 law_internal_colonization		= { marxism = -50	leninism = -25	stalinism = 0	anti_revisionism = 0	anarchist_communism = -100 }
 
 # distribution of power
 law_autocracy			= { marxism = 0			leninism = 50		stalinism = 100		anti_revisionism = 100		anarchist_communism = -100 }
-law_bakufu				= { marxism = 0			leninism = 0		stalinism = 0		anti_revisionism = 0		anarchist_communism = 0 } # TBD
-law_technocracy			= { marxism = 0			leninism = 0		stalinism = 0		anti_revisionism = 0		anarchist_communism = 0 } # TBD
-law_neo_absolutism		= { marxism = 0			leninism = 0		stalinism = 0		anti_revisionism = 0		anarchist_communism = 0 } # TBD
+law_bakufu				= { marxism = 0			leninism = 50		stalinism = 100		anti_revisionism = 100		anarchist_communism = -100 }
+law_technocracy			= { marxism = -25	leninism = 50	stalinism = 100	anti_revisionism = 75	anarchist_communism = -100 }
+law_neo_absolutism		= { marxism = 0			leninism = 50		stalinism = 100		anti_revisionism = 100		anarchist_communism = -100 }
 law_oligarchy			= { marxism = 25		leninism = 100		stalinism = 50		anti_revisionism = 75		anarchist_communism = -100 }
-law_organic_regulation	= { marxism = 0			leninism = 0		stalinism = 0		anti_revisionism = 0		anarchist_communism = 0 } # TBD
+law_organic_regulation	= { marxism = 25		leninism = 100		stalinism = 50		anti_revisionism = 75		anarchist_communism = -100 }
 law_landed_voting		= { marxism = -25		leninism = -50		stalinism = 0		anti_revisionism = 25		anarchist_communism = -100 }
 law_wealth_voting		= { marxism = -25		leninism = 0		stalinism = 0		anti_revisionism = 0		anarchist_communism = -100 }
 law_census_voting		= { marxism = 50		leninism = 25		stalinism = 0		anti_revisionism = 0		anarchist_communism = -50 }
 law_universal_suffrage	= { marxism = 100		leninism = 50		stalinism = 0		anti_revisionism = 25		anarchist_communism = 75 }
 law_anarchy				= { marxism = -10000	leninism = -10000	stalinism = -10000	anti_revisionism = -10000	anarchist_communism = 10000 }
-law_single_party_state	= { marxism = 0			leninism = 0		stalinism = 0		anti_revisionism = 0		anarchist_communism = 0 } # TBD
+law_single_party_state	= { marxism = 0	leninism = 100	stalinism = 100	anti_revisionism = 100	anarchist_communism = -100 }
 law_elder_council		= { marxism = 25		leninism = 100		stalinism = 50		anti_revisionism = 75		anarchist_communism = 0 }
 law_labour_suffrage		= { marxism = 100	leninism = 75	stalinism = 50	anti_revisionism = 50	anarchist_communism = 75 }
 
@@ -484,8 +484,8 @@ law_labour_suffrage		= { marxism = 100	leninism = 75	stalinism = 50	anti_revisio
 law_traditionalism			= { marxism = 0		leninism = -100	stalinism = -100	anti_revisionism = 0	anarchist_communism = 100 }
 law_interventionism			= { marxism = 25	leninism = 50	stalinism = 50		anti_revisionism = 50	anarchist_communism = -50 }
 law_agrarianism				= { marxism = -25	leninism = 0	stalinism = -50		anti_revisionism = 25	anarchist_communism = 50 }
-law_industry_banned			= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_extraction_economy		= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0 	anarchist_communism = 0} # TBD
+law_industry_banned			= { marxism = -50	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = 50 }
+law_extraction_economy		= { marxism = -100	leninism = -100	stalinism = -75	anti_revisionism = -50	anarchist_communism = -100 }
 law_laissez_faire			= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = 25 }
 law_cooperative_ownership	= { marxism = 100	leninism = 75	stalinism = 100		anti_revisionism = 100	anarchist_communism = 100 }
 law_command_economy			= { marxism = 50	leninism = 100	stalinism = 100		anti_revisionism = 100	anarchist_communism = -100 }
@@ -494,12 +494,12 @@ law_command_economy			= { marxism = 50	leninism = 100	stalinism = 100		anti_revi
 law_no_schools			= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = -100	}
 law_religious_schools	= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -75	anarchist_communism = -100	}
 law_private_schools		= { marxism = -75	leninism = -75	stalinism = -75		anti_revisionism = -50	anarchist_communism = -100	}
-law_terakoya			= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0		} #TBD
+law_terakoya			= { marxism = -75	leninism = -75	stalinism = -75		anti_revisionism = -50	anarchist_communism = -100	}
 law_public_schools		= { marxism = 100	leninism = 100	stalinism = 75		anti_revisionism = 50	anarchist_communism = 100	}
 
 # free_speech
 law_outlawed_dissent	= { marxism = 0		leninism = 75	stalinism = 100		anti_revisionism = 100	anarchist_communism = -100 }
-law_censorship			= { marxism = 0		leninism = 100	stalinism = 100		anti_revisionism = 100	anarchist_communism = 0 } # partial TBD
+law_censorship			= { marxism = 0	leninism = 50	stalinism = 75	anti_revisionism = 75	anarchist_communism = -100 }
 law_right_of_assembly	= { marxism = 100	leninism = -25	stalinism = -75		anti_revisionism = -75	anarchist_communism = 100 }
 law_protected_speech	= { marxism = 100	leninism = 0	stalinism = -100	anti_revisionism = -100	anarchist_communism = 100 }
 
@@ -510,9 +510,9 @@ law_presidential_republic	= { marxism = 0		leninism = 25	stalinism = 50	anti_rev
 law_parliamentary_republic	= { marxism = 25	leninism = 25	stalinism = 0	anti_revisionism = 25	anarchist_communism = 0 }
 law_theocracy				= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = -25	anarchist_communism = 0 }
 law_council_republic		= { marxism = 100	leninism = 100	stalinism = 100	anti_revisionism = 100	anarchist_communism = 100 }
-law_corporate_state			= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_colonial_administration	= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_social_monarchy			= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_corporate_state			= { marxism = -100	leninism = -50	stalinism = 0	anti_revisionism = 0	anarchist_communism = -100 }
+law_colonial_administration	= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = -50	anarchist_communism = -100 }
+law_social_monarchy			= { marxism = -50	leninism = -50	stalinism = -25	anti_revisionism = 0	anarchist_communism = -100 }
 
 # health_system
 law_no_health_system			= { marxism = -75	leninism = -75	stalinism = -50	anti_revisionism = -25	anarchist_communism = -50 }
@@ -524,7 +524,7 @@ law_public_health_insurance		= { marxism = 100	leninism = 100	stalinism = 100	an
 law_no_home_affairs			= { marxism = 75	leninism = 0	stalinism = -25	anti_revisionism = -50	anarchist_communism = 75 }
 law_national_guard			= { marxism = 50	leninism = 75	stalinism = 50	anti_revisionism = 75	anarchist_communism = 25 }
 law_secret_police			= { marxism = 0		leninism = 75	stalinism = 100	anti_revisionism = 100	anarchist_communism = -100 }
-law_shinsengumi				= { marxism = 0		leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } #TBD
+law_shinsengumi				= { marxism = 0		leninism = 75	stalinism = 100	anti_revisionism = 100	anarchist_communism = -100 }
 law_guaranteed_liberties	= { marxism = 100	leninism = 25	stalinism = -25	anti_revisionism = -50	anarchist_communism = 75 }
 law_third_section		= { marxism = 0		leninism = 75	stalinism = 100	anti_revisionism = 100	anarchist_communism = -100 }
 law_okhrana		= { marxism = 0		leninism = 75	stalinism = 100	anti_revisionism = 100	anarchist_communism = -100 }
@@ -533,28 +533,28 @@ law_extraordinary_commission		= { marxism = 0	leninism = 100	stalinism = 100	ant
 # labor_rights
 law_serfdom_banned		= { marxism = 100	leninism = 100	stalinism = 100		anti_revisionism = 75	anarchist_communism = 100 } # Pre 1.3
 #law_serfdom			= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = -100 } # Pre 1.3
-law_no_workers_rights	= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_no_workers_rights	= { marxism = -100	leninism = -100	stalinism = -75	anti_revisionism = -50	anarchist_communism = -100 }
 law_regulatory_bodies	= { marxism = 75	leninism = 75	stalinism = 75		anti_revisionism = 50	anarchist_communism = 75 }
 law_worker_protections	= { marxism = 100	leninism = 100	stalinism = 75		anti_revisionism = 50	anarchist_communism = 100 }
 
 # labour_associations
-law_guild_system		= { marxism = 0	leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_combination_acts	= { marxism = 0	leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_anti_strike_laws	= { marxism = 0	leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_right_to_associate	= { marxism = 0	leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_corporatized_unions	= { marxism = 0	leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_factory_councils	= { marxism = 0	leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_guild_system		= { marxism = -50	leninism = -50	stalinism = -50	anti_revisionism = 0	anarchist_communism = 0 }
+law_combination_acts	= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = -100 }
+law_anti_strike_laws	= { marxism = -100	leninism = -75	stalinism = -50	anti_revisionism = -50	anarchist_communism = -100 }
+law_right_to_associate	= { marxism = 75	leninism = 50	stalinism = 25	anti_revisionism = 0	anarchist_communism = 100 }
+law_corporatized_unions	= { marxism = -50	leninism = 25	stalinism = 75	anti_revisionism = 75	anarchist_communism = -100 }
+law_factory_councils	= { marxism = 100	leninism = 100	stalinism = 50	anti_revisionism = 50	anarchist_communism = 100 }
 
 # land_reform
 law_serfdom						= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = -100 }
-law_manorialism					= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } #TBD
-law_tenant_farmers				= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } #TBD
-law_commercialized_agriculture	= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } #TBD
-law_homesteading				= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } #TBD
-law_peasant_proprietorship		= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } #TBD
-law_collectivized_agriculture	= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } #TBD
-law_latifundias             	= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } #TBD
-law_expanded_latifundias		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = -100 }
+law_manorialism					= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = -100 }
+law_tenant_farmers				= { marxism = -100	leninism = -75	stalinism = -75	anti_revisionism = -50	anarchist_communism = -100 }
+law_commercialized_agriculture	= { marxism = -75	leninism = -50	stalinism = -50	anti_revisionism = -25	anarchist_communism = -50 }
+law_homesteading				= { marxism = 0	leninism = -25	stalinism = -50	anti_revisionism = 25	anarchist_communism = 50 }
+law_peasant_proprietorship		= { marxism = 0	leninism = -25	stalinism = -50	anti_revisionism = 25	anarchist_communism = 50 }
+law_collectivized_agriculture	= { marxism = 50	leninism = 100	stalinism = 100	anti_revisionism = 100	anarchist_communism = 75 }
+law_latifundias             	= { marxism = -100	leninism = -75	stalinism = -75	anti_revisionism = -50	anarchist_communism = -100 }
+law_expanded_latifundias		= { marxism = -100	leninism = -75	stalinism = -75	anti_revisionism = -50	anarchist_communism = -100 }
 
 # migration
 law_no_migration_controls	= { marxism = 100	leninism = 0	stalinism = -50	anti_revisionism = -50	anarchist_communism = 100 }
@@ -562,10 +562,10 @@ law_migration_controls		= { marxism = 0		leninism = 25	stalinism = 50	anti_revis
 law_closed_borders			= { marxism = -50	leninism = 25	stalinism = 75	anti_revisionism = 100	anarchist_communism = -100 }
 
 # navy_model
-law_merchant_navy		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_jeune_ecole			= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_professional_navy	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_diplomatic_navy		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_merchant_navy		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 25 }
+law_jeune_ecole			= { marxism = 25	leninism = 25	stalinism = 25	anti_revisionism = 25	anarchist_communism = 0 }
+law_professional_navy	= { marxism = 0	leninism = 25	stalinism = 25	anti_revisionism = 25	anarchist_communism = -50 }
+law_diplomatic_navy		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 }
 
 # policing
 law_no_police			= { marxism = 50	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = 100 }
@@ -575,45 +575,45 @@ law_militarized_police	= { marxism = -25	leninism = 50	stalinism = 75		anti_revi
 
 # rights_of_women
 law_no_womens_rights		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = -100 }
-law_women_in_the_fields		= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_women_in_the_fields		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = -100 }
 law_women_own_property		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -50	anarchist_communism = -75 }
 law_women_in_the_workplace	= { marxism = 100	leninism = 100	stalinism = 100		anti_revisionism = 75	anarchist_communism = 100 }
 law_womens_suffrage			= { marxism = 100	leninism = 100	stalinism = 100		anti_revisionism = 75	anarchist_communism = 100 }
 
 # slavery
 law_slavery_banned		= { marxism = 100	leninism = 100	stalinism = 100		anti_revisionism = 100	anarchist_communism = 100 }
-law_colonial_slavery	= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_colonial_slavery	= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = -100 }
 law_debt_slavery		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -75	anarchist_communism = -100 }
 law_slave_trade			= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = -100 }
 law_legacy_slavery		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = -100 }
 
 # taxation
-law_consumption_based_taxation	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_land_based_taxation			= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_per_capita_based_taxation	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_proportional_taxation		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_graduated_taxation			= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_consumption_based_taxation	= { marxism = -50	leninism = -50	stalinism = -50	anti_revisionism = -25	anarchist_communism = -50 }
+law_land_based_taxation			= { marxism = -50	leninism = -50	stalinism = -50	anti_revisionism = 0	anarchist_communism = -50 }
+law_per_capita_based_taxation	= { marxism = -25	leninism = -25	stalinism = -25	anti_revisionism = -25	anarchist_communism = -50 }
+law_proportional_taxation		= { marxism = 25	leninism = 25	stalinism = 25	anti_revisionism = 25	anarchist_communism = 0 }
+law_graduated_taxation			= { marxism = 100	leninism = 100	stalinism = 100	anti_revisionism = 100	anarchist_communism = 50 }
 
 # trade_policy
 law_mercantilism	= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -100	anarchist_communism = -75 }
 law_protectionism	= { marxism = -25	leninism = 25	stalinism = 25		anti_revisionism = 25	anarchist_communism = -100 }
 law_free_trade		= { marxism = 25	leninism = 25	stalinism = 0		anti_revisionism = 0	anarchist_communism = 100 }
 law_isolationism	= { marxism = 0		leninism = -25	stalinism = 0		anti_revisionism = 50	anarchist_communism = 0 }
-law_canton_system	= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_sakoku			= { marxism = 0		leninism = 0	stalinism = 0		anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_canton_system	= { marxism = 0		leninism = -25	stalinism = 0		anti_revisionism = 50	anarchist_communism = 0 }
+law_sakoku			= { marxism = 0		leninism = -25	stalinism = 0		anti_revisionism = 50	anarchist_communism = 0 }
 
 # welfare
-law_no_social_security		= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_chiefs_distribute_aid	= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_poor_laws				= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_wage_subsidies			= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
-law_old_age_pension			= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 } # TBD
+law_no_social_security		= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -75	anarchist_communism = -100 }
+law_chiefs_distribute_aid	= { marxism = -100	leninism = -100	stalinism = -100	anti_revisionism = -75	anarchist_communism = -100 }
+law_poor_laws				= { marxism = 0	leninism = 0	stalinism = 0	anti_revisionism = 0	anarchist_communism = 0 }
+law_wage_subsidies			= { marxism = 50	leninism = 50	stalinism = 50	anti_revisionism = 50	anarchist_communism = 25 }
+law_old_age_pension			= { marxism = 100	leninism = 100	stalinism = 100	anti_revisionism = 100	anarchist_communism = 50 }
 }
 
 fascism={
 # army_model
 law_peasant_levies		= { gen_nazism = -25	fascism_ideology = -25	falangism = 25	rexism = 25 }
-law_warrior_caste		= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 	} #TBD
+law_warrior_caste		= { gen_nazism = -25	fascism_ideology = -25	falangism = 25	rexism = 25 }
 law_professional_army	= { gen_nazism = 100	fascism_ideology = 100	falangism = 75	rexism = 75 }
 law_national_militia	= { gen_nazism = 25		fascism_ideology = 25	falangism = 50	rexism = 25 }
 law_mass_conscription	= { gen_nazism = 50		fascism_ideology = 75	falangism = 75	rexism = 75 }
@@ -621,20 +621,20 @@ law_revolutionary_guard		= { gen_nazism = -25	fascism_ideology = 0	falangism = 0
 
 # bureaucracy
 law_hereditary_bureaucrats	= { gen_nazism = -25	fascism_ideology = -25	falangism = 50	rexism = 75 }
-law_crownland_diets			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_crownland_diets			= { gen_nazism = -25	fascism_ideology = -25	falangism = 50	rexism = 75 }
 law_appointed_bureaucrats	= { gen_nazism = 100	fascism_ideology = 75	falangism = 75	rexism = 75 }
 law_elected_bureaucrats		= { gen_nazism = -25	fascism_ideology = 0	falangism = -25	rexism = -25 }
 law_communal_administration		= { gen_nazism = -25	fascism_ideology = -25	falangism = -25	rexism = -50 }
 law_military_bureaucrats		= { gen_nazism = 100	fascism_ideology = 100	falangism = 100	rexism = 75 }
 
 # caste hegemony
-law_hindu_caste_enforced		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_hindu_caste_codified		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_hindu_caste_not_enforced	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_affirmative_action			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_strict_edo_system			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_intermediate_edo_system		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_lax_edo_system				= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_hindu_caste_enforced		= { gen_nazism = 0	fascism_ideology = 25	falangism = 75	rexism = 50 }
+law_hindu_caste_codified		= { gen_nazism = 25	fascism_ideology = 25	falangism = 50	rexism = 50 }
+law_hindu_caste_not_enforced	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 }
+law_affirmative_action			= { gen_nazism = -50	fascism_ideology = -25	falangism = -25	rexism = -25 }
+law_strict_edo_system			= { gen_nazism = 0	fascism_ideology = 25	falangism = 75	rexism = 50 }
+law_intermediate_edo_system		= { gen_nazism = 25	fascism_ideology = 25	falangism = 50	rexism = 50 }
+law_lax_edo_system				= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 }
 
 # childrens_rights
 law_child_labor_allowed			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 }
@@ -643,42 +643,42 @@ law_compulsory_primary_school	= { gen_nazism = 50	fascism_ideology = 50	falangis
 
 # church_and_state
 law_state_religion			= { gen_nazism = -25	fascism_ideology = 0	falangism = 75	rexism = 50 }
-law_millet_system			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_people_of_the_book		= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_millet_system			= { gen_nazism = -25	fascism_ideology = 0	falangism = 75	rexism = 50 }
+law_people_of_the_book		= { gen_nazism = -25	fascism_ideology = 0	falangism = 75	rexism = 50 }
 law_freedom_of_conscience	= { gen_nazism = 0		fascism_ideology = 25	falangism = 50	rexism = 75 }
 law_total_separation		= { gen_nazism = 50		fascism_ideology = 50	falangism = -50	rexism = -25 }
-law_state_atheism			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_state_atheism			= { gen_nazism = 50	fascism_ideology = 25	falangism = -50	rexism = -25 }
 law_caesaropapism		= { gen_nazism = -25	fascism_ideology = 0	falangism = 75	rexism = 50 }
 
 # citizenship
-law_subjecthood			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_subjecthood			= { gen_nazism = 25	fascism_ideology = 50	falangism = 50	rexism = 75 }
 law_ethnostate			= { gen_nazism = 100	fascism_ideology = 50	falangism = 50	rexism = 0 }
 law_national_supremacy	= { gen_nazism = 75		fascism_ideology = 100	falangism = 100	rexism = 75 }
 law_racial_segregation	= { gen_nazism = 50		fascism_ideology = 50	falangism = 25	rexism = 0 }
 law_cultural_exclusion	= { gen_nazism = 25		fascism_ideology = 50	falangism = 50	rexism = 25 }
 law_multicultural		= { gen_nazism = -100	fascism_ideology = 0	falangism = -25	rexism = 0 }
-law_official_nationality		= { gen_nazism = 75		fascism_ideology = 100	falangism = 100	rexism = 75 }
+law_official_nationality		= { gen_nazism = 25	fascism_ideology = 50	falangism = 50	rexism = 75 }
 
 # colonial_affairs
-law_no_colonial_affairs		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_frontier_colonization	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_colonial_resettlement	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_colonial_exploitation	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_no_colonial_affairs		= { gen_nazism = -25	fascism_ideology = -25	falangism = -25	rexism = 0 }
+law_frontier_colonization	= { gen_nazism = 50	fascism_ideology = 50	falangism = 25	rexism = 25 }
+law_colonial_resettlement	= { gen_nazism = 75	fascism_ideology = 50	falangism = 50	rexism = 25 }
+law_colonial_exploitation	= { gen_nazism = 50	fascism_ideology = 75	falangism = 50	rexism = 50 }
 law_internal_colonization		= { gen_nazism = 75	fascism_ideology = 50	falangism = 50	rexism = 25 }
 
 # distribution of power
-law_autocracy			= { gen_nazism = 100	fascism_ideology = 010	falangism = 100		rexism = 100 }
-law_bakufu				= { gen_nazism = 0		fascism_ideology = 0	falangism = 0		rexism = 0 } # TBD
-law_neo_absolutism		= { gen_nazism = 0		fascism_ideology = 0	falangism = 0		rexism = 0 } # TBD
-law_technocracy			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0		rexism = 0 } # TBD
+law_autocracy			= { gen_nazism = 100	fascism_ideology = 100	falangism = 100		rexism = 100 }
+law_bakufu				= { gen_nazism = 100	fascism_ideology = 100	falangism = 100		rexism = 100 }
+law_neo_absolutism		= { gen_nazism = 100	fascism_ideology = 100	falangism = 100		rexism = 100 }
+law_technocracy			= { gen_nazism = 75	fascism_ideology = 100	falangism = 50	rexism = 50 }
 law_oligarchy			= { gen_nazism = 100	fascism_ideology = 100	falangism = 100		rexism = 100 }
-law_organic_regulation	= { gen_nazism = 0		fascism_ideology = 0	falangism = 0		rexism = 0 } # TBD
+law_organic_regulation	= { gen_nazism = 100	fascism_ideology = 100	falangism = 100		rexism = 100 }
 law_landed_voting		= { gen_nazism = 100	fascism_ideology = 100	falangism = 100		rexism = 100 }
 law_wealth_voting		= { gen_nazism = 75		fascism_ideology = 25	falangism = 25		rexism = 50 }
 law_census_voting		= { gen_nazism = 50		fascism_ideology = 75	falangism = 50		rexism = 50 }
 law_universal_suffrage	= { gen_nazism = -50	fascism_ideology = -25	falangism = -25		rexism = 0 }
 law_anarchy				= { gen_nazism = -100	fascism_ideology = -100	falangism = -100	rexism = -100 }
-law_single_party_state	= { gen_nazism = 0		fascism_ideology = 0	falangism = 0		rexism = 0 } # TBD
+law_single_party_state	= { gen_nazism = 100	fascism_ideology = 100	falangism = 100	rexism = 100 }
 law_elder_council		= { gen_nazism = -25	fascism_ideology = 25	falangism = 0		rexism = 25 }
 law_labour_suffrage		= { gen_nazism = -50	fascism_ideology = -25	falangism = -50	rexism = -50 }
 
@@ -686,8 +686,8 @@ law_labour_suffrage		= { gen_nazism = -50	fascism_ideology = -25	falangism = -50
 law_traditionalism			= { gen_nazism = -100	fascism_ideology = -100	falangism = 0	rexism = 0 }
 law_interventionism			= { gen_nazism = 100	fascism_ideology = 50	falangism = 75	rexism = 75 }
 law_agrarianism				= { gen_nazism = -25	fascism_ideology = -25	falangism = 0	rexism = 25 }
-law_industry_banned			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_extraction_economy		= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_industry_banned			= { gen_nazism = -50	fascism_ideology = -50	falangism = 0	rexism = 25 }
+law_extraction_economy		= { gen_nazism = 25	fascism_ideology = 50	falangism = 50	rexism = 50 }
 law_laissez_faire			= { gen_nazism = 50		fascism_ideology = 50	falangism = 25	rexism = 0 }
 law_cooperative_ownership	= { gen_nazism = -25	fascism_ideology = 25	falangism = 25	rexism = -25 }
 law_command_economy			= { gen_nazism = 75		fascism_ideology = 75	falangism = 75	rexism = 75 }
@@ -696,7 +696,7 @@ law_command_economy			= { gen_nazism = 75		fascism_ideology = 75	falangism = 75	
 law_no_schools			= { gen_nazism = -25	fascism_ideology = -25	falangism = -50	rexism = -50	}
 law_religious_schools	= { gen_nazism = -25	fascism_ideology = 0	falangism = 50	rexism = 25		}
 law_private_schools		= { gen_nazism = 50		fascism_ideology = 75	falangism = 50	rexism = 50		}
-law_terakoya			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0		}
+law_terakoya			= { gen_nazism = 50		fascism_ideology = 75	falangism = 50	rexism = 50		}
 law_public_schools		= { gen_nazism = 100	fascism_ideology = 100	falangism = 100	rexism = 100	}
 
 # free_speech
@@ -712,9 +712,9 @@ law_presidential_republic	= { gen_nazism = 75		fascism_ideology = 50	falangism =
 law_parliamentary_republic	= { gen_nazism = 75		fascism_ideology = 50	falangism = 0	rexism = -25 }
 law_theocracy				= { gen_nazism = -25	fascism_ideology = 0	falangism = 75	rexism = 50 }
 law_council_republic		= { gen_nazism = -50	fascism_ideology = 25	falangism = -75	rexism = -100 }
-law_corporate_state			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_colonial_administration	= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_social_monarchy			= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_corporate_state			= { gen_nazism = 50	fascism_ideology = 100	falangism = 75	rexism = 50 }
+law_colonial_administration	= { gen_nazism = -50	fascism_ideology = 25	falangism = 50	rexism = 75 }
+law_social_monarchy			= { gen_nazism = 0	fascism_ideology = 25	falangism = 50	rexism = 75 }
 
 # health_system
 law_no_health_system			= { gen_nazism = -25	fascism_ideology = -25	falangism = -25	rexism = -25 }
@@ -726,7 +726,7 @@ law_public_health_insurance		= { gen_nazism = 50		fascism_ideology = 75	falangis
 law_no_home_affairs			= { gen_nazism = -50	fascism_ideology = -50	falangism = -50	rexism = -50 }
 law_national_guard			= { gen_nazism = 50		fascism_ideology = 75	falangism = 75	rexism = 50 }
 law_secret_police			= { gen_nazism = 100	fascism_ideology = 75	falangism = 75	rexism = 50 }
-law_shinsengumi				= { gen_nazism = 0		fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
+law_shinsengumi				= { gen_nazism = 100	fascism_ideology = 75	falangism = 75	rexism = 50 }
 law_guaranteed_liberties	= { gen_nazism = -25	fascism_ideology = 25	falangism = 0	rexism = 25 }
 law_third_section		= { gen_nazism = 100	fascism_ideology = 75	falangism = 75	rexism = 50 }
 law_okhrana		= { gen_nazism = 100	fascism_ideology = 75	falangism = 75	rexism = 50 }
@@ -735,28 +735,28 @@ law_extraordinary_commission		= { gen_nazism = 75	fascism_ideology = 50	falangis
 # labor_rights
 law_serfdom_banned		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # Pre 1.3
 #law_serfdom			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 25 } # Pre 1.3
-law_no_workers_rights	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_no_workers_rights	= { gen_nazism = 0	fascism_ideology = 0	falangism = 25	rexism = 25 }
 law_regulatory_bodies	= { gen_nazism = 25	fascism_ideology = 25	falangism = 0	rexism = 25 }
 law_worker_protections	= { gen_nazism = 25	fascism_ideology = 50	falangism = 25	rexism = 25 }
 
 # labour_associations
-law_guild_system		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_combination_acts	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_anti_strike_laws	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_right_to_associate	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_corporatized_unions	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_factory_councils	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_guild_system		= { gen_nazism = 0	fascism_ideology = 25	falangism = 50	rexism = 75 }
+law_combination_acts	= { gen_nazism = 25	fascism_ideology = 25	falangism = 25	rexism = 25 }
+law_anti_strike_laws	= { gen_nazism = 50	fascism_ideology = 50	falangism = 50	rexism = 50 }
+law_right_to_associate	= { gen_nazism = -50	fascism_ideology = -25	falangism = -25	rexism = -25 }
+law_corporatized_unions	= { gen_nazism = 75	fascism_ideology = 100	falangism = 75	rexism = 75 }
+law_factory_councils	= { gen_nazism = -50	fascism_ideology = -25	falangism = -50	rexism = -50 }
 
 # land_reform
 law_serfdom						= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 25 }
-law_manorialism					= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
-law_tenant_farmers				= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
-law_commercialized_agriculture	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
-law_homesteading				= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
-law_peasant_proprietorship		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
-law_collectivized_agriculture	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
-law_latifundias             	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } #TBD
-law_expanded_latifundias		= { gen_nazism = 0	fascism_ideology = 25	falangism = 75	rexism = 50 }
+law_manorialism					= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 25 }
+law_tenant_farmers				= { gen_nazism = 25	fascism_ideology = 25	falangism = 50	rexism = 50 }
+law_commercialized_agriculture	= { gen_nazism = 50	fascism_ideology = 50	falangism = 25	rexism = 25 }
+law_homesteading				= { gen_nazism = 0	fascism_ideology = 0	falangism = 25	rexism = 50 }
+law_peasant_proprietorship		= { gen_nazism = 0	fascism_ideology = 0	falangism = 25	rexism = 50 }
+law_collectivized_agriculture	= { gen_nazism = 0	fascism_ideology = -25	falangism = -50	rexism = -50 }
+law_latifundias             	= { gen_nazism = 25	fascism_ideology = 25	falangism = 50	rexism = 50 }
+law_expanded_latifundias		= { gen_nazism = 25	fascism_ideology = 25	falangism = 50	rexism = 50 }
 
 # migration
 law_no_migration_controls	= { gen_nazism = -100	fascism_ideology = -75	falangism = -75	rexism = -75 }
@@ -764,10 +764,10 @@ law_migration_controls		= { gen_nazism = 0		fascism_ideology = 25	falangism = 0	
 law_closed_borders			= { gen_nazism = 50		fascism_ideology = 0	falangism = 25	rexism = 0 }
 
 # navy_model
-law_merchant_navy		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_jeune_ecole			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_professional_navy	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_diplomatic_navy		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_merchant_navy		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 }
+law_jeune_ecole			= { gen_nazism = 25	fascism_ideology = 25	falangism = 0	rexism = 0 }
+law_professional_navy	= { gen_nazism = 50	fascism_ideology = 50	falangism = 25	rexism = 25 }
+law_diplomatic_navy		= { gen_nazism = 25	fascism_ideology = 25	falangism = 0	rexism = 0 }
 
 # policing
 law_no_police			= { gen_nazism = -50	fascism_ideology = -50	falangism = -75	rexism = -50 }
@@ -777,45 +777,45 @@ law_militarized_police	= { gen_nazism = 75		fascism_ideology = 75	falangism = 75
 
 # rights_of_women
 law_no_womens_rights		= { gen_nazism = 100	fascism_ideology = 75	falangism = 100	rexism = 100 }
-law_women_in_the_fields		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_women_in_the_fields		= { gen_nazism = 100	fascism_ideology = 75	falangism = 100	rexism = 100 }
 law_women_own_property		= { gen_nazism = 100	fascism_ideology = 100	falangism = 75	rexism = 100 }
 law_women_in_the_workplace	= { gen_nazism = 0		fascism_ideology = 25	falangism = -50	rexism = -25 }
 law_womens_suffrage			= { gen_nazism = -50	fascism_ideology = 0	falangism = -75	rexism = -50 }
 
 # slavery
 law_slavery_banned		= { gen_nazism = 0	fascism_ideology = 0	falangism = 25	rexism = 0 }
-law_colonial_slavery	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_colonial_slavery	= { gen_nazism = 0	fascism_ideology = 0	falangism = -25	rexism = 0 }
 law_debt_slavery		= { gen_nazism = 25	fascism_ideology = 25	falangism = 0	rexism = 0 }
 law_slave_trade			= { gen_nazism = 0	fascism_ideology = 0	falangism = -25	rexism = 0 }
 law_legacy_slavery		= { gen_nazism = 0	fascism_ideology = 0	falangism = -25	rexism = 0 }
 
 # taxation
-law_consumption_based_taxation	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_land_based_taxation			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_per_capita_based_taxation	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_proportional_taxation		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_graduated_taxation			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_consumption_based_taxation	= { gen_nazism = 25	fascism_ideology = 25	falangism = 25	rexism = 25 }
+law_land_based_taxation			= { gen_nazism = 0	fascism_ideology = 0	falangism = 25	rexism = 25 }
+law_per_capita_based_taxation	= { gen_nazism = 25	fascism_ideology = 25	falangism = 25	rexism = 25 }
+law_proportional_taxation		= { gen_nazism = 25	fascism_ideology = 25	falangism = 25	rexism = 25 }
+law_graduated_taxation			= { gen_nazism = 25	fascism_ideology = 50	falangism = 25	rexism = 25 }
 
 # trade_policy
 law_mercantilism	= { gen_nazism = 25	fascism_ideology = 50	falangism = 50	rexism = 50 }
 law_protectionism	= { gen_nazism = 75	fascism_ideology = 75	falangism = 75	rexism = 75 }
 law_free_trade		= { gen_nazism = 0	fascism_ideology = 25	falangism = -25	rexism = -25 }
 law_isolationism	= { gen_nazism = 25	fascism_ideology = 0	falangism = 0	rexism = 0 }
-law_canton_system	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_sakoku			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_canton_system	= { gen_nazism = 25	fascism_ideology = 0	falangism = 0	rexism = 0 }
+law_sakoku			= { gen_nazism = 25	fascism_ideology = 0	falangism = 0	rexism = 0 }
 
 # welfare
-law_no_social_security		= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_chiefs_distribute_aid	= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_poor_laws				= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_wage_subsidies			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
-law_old_age_pension			= { gen_nazism = 0	fascism_ideology = 0	falangism = 0	rexism = 0 } # TBD
+law_no_social_security		= { gen_nazism = -25	fascism_ideology = -25	falangism = -25	rexism = -25 }
+law_chiefs_distribute_aid	= { gen_nazism = -25	fascism_ideology = -25	falangism = -25	rexism = -25 }
+law_poor_laws				= { gen_nazism = 25	fascism_ideology = 25	falangism = 50	rexism = 50 }
+law_wage_subsidies			= { gen_nazism = 50	fascism_ideology = 50	falangism = 50	rexism = 50 }
+law_old_age_pension			= { gen_nazism = 50	fascism_ideology = 75	falangism = 50	rexism = 50 }
 }
 
 neutrality={
 # army_model
 law_peasant_levies		= { despotism = 0	oligarchism = 25	anarchism = -100	moderatism = 0	centrism = 0 }
-law_warrior_caste		= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } # TBD
+law_warrior_caste		= { despotism = 0	oligarchism = 25	anarchism = -100	moderatism = 0	centrism = 0 }
 law_professional_army	= { despotism = 25	oligarchism = 25	anarchism = -100	moderatism = 25	centrism = 25 }
 law_national_militia	= { despotism = 0	oligarchism = 50	anarchism = 0		moderatism = 50	centrism = 0 }
 law_mass_conscription	= { despotism = 25	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 }
@@ -823,20 +823,20 @@ law_revolutionary_guard		= { despotism = -25	oligarchism = -25	anarchism = 50	mo
 
 # bureaucracy
 law_hereditary_bureaucrats	= { despotism = 100	oligarchism = 100	anarchism = -100	moderatism = -25	centrism = -25 }
-law_crownland_diets			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_crownland_diets			= { despotism = 100	oligarchism = 100	anarchism = -100	moderatism = -25	centrism = -25 }
 law_appointed_bureaucrats	= { despotism = 75	oligarchism = 50	anarchism = -100	moderatism = 50		centrism = 25 }
 law_elected_bureaucrats		= { despotism = -50	oligarchism = -25	anarchism = 25		moderatism = 25		centrism = 75 }
 law_communal_administration		= { despotism = -50	oligarchism = -50	anarchism = 75	moderatism = 0	centrism = 25 }
 law_military_bureaucrats		= { despotism = 100	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
 
 # caste hegemony
-law_hindu_caste_enforced		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_hindu_caste_codified		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_hindu_caste_not_enforced	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_affirmative_action			= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_strict_edo_system			= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_intermediate_edo_system		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_lax_edo_system				= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
+law_hindu_caste_enforced		= { despotism = 50	oligarchism = 75	anarchism = -100	moderatism = -25	centrism = 0 }
+law_hindu_caste_codified		= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 25 }
+law_hindu_caste_not_enforced	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 25	centrism = 50 }
+law_affirmative_action			= { despotism = -25	oligarchism = -25	anarchism = 25	moderatism = 50	centrism = 50 }
+law_strict_edo_system			= { despotism = 50	oligarchism = 75	anarchism = -100	moderatism = -25	centrism = 0 }
+law_intermediate_edo_system		= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 25 }
+law_lax_edo_system				= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 25	centrism = 50 }
 
 # childrens_rights
 law_child_labor_allowed			= { despotism = 0	oligarchism = 25	anarchism = -100	moderatism = -25	centrism = 0 }
@@ -845,42 +845,42 @@ law_compulsory_primary_school	= { despotism = 0	oligarchism = -25	anarchism = 0	
 
 # church_and_state
 law_state_religion			= { despotism = 50	oligarchism = 25	anarchism = -100	moderatism = 0	centrism = 0 }
-law_millet_system			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } # TBD
-law_people_of_the_book		= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } # TBD
+law_millet_system			= { despotism = 50	oligarchism = 25	anarchism = -100	moderatism = 0	centrism = 0 }
+law_people_of_the_book		= { despotism = 50	oligarchism = 25	anarchism = -100	moderatism = 0	centrism = 0 }
 law_freedom_of_conscience	= { despotism = 25	oligarchism = 25	anarchism = -100	moderatism = 75	centrism = 100 }
 law_total_separation		= { despotism = 0	oligarchism = 0		anarchism = 100		moderatism = 75	centrism = 50 }
-law_state_atheism			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } # TBD
+law_state_atheism			= { despotism = 25	oligarchism = 0	anarchism = 0	moderatism = -25	centrism = -25 }
 law_caesaropapism		= { despotism = 50	oligarchism = 25	anarchism = -100	moderatism = 0	centrism = 0 }
 
 # citizenship
-law_subjecthood			= { despotism = 0		oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_subjecthood			= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
 law_ethnostate			= { despotism = 0		oligarchism = 0		anarchism = -100	moderatism = -25	centrism = -25 }
 law_national_supremacy	= { despotism = 0		oligarchism = 0		anarchism = -100	moderatism = -25	centrism = 0 }
 law_racial_segregation	= { despotism = 0		oligarchism = 0		anarchism = -100	moderatism = -25	centrism = 0 }
 law_cultural_exclusion	= { despotism = 0		oligarchism = 0		anarchism = -100	moderatism = 0		centrism = 25 }
 law_multicultural		= { despotism = -100	oligarchism = -75	anarchism = 100		moderatism = 100	centrism = 100 }
-law_official_nationality		= { despotism = 0		oligarchism = 0		anarchism = -100	moderatism = -25	centrism = 0 }
+law_official_nationality		= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
 
 # colonial_affairs
-law_no_colonial_affairs		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_frontier_colonization	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_colonial_resettlement	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_colonial_exploitation	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
+law_no_colonial_affairs		= { despotism = 0	oligarchism = 0	anarchism = 25	moderatism = 25	centrism = 25 }
+law_frontier_colonization	= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
+law_colonial_resettlement	= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
+law_colonial_exploitation	= { despotism = 50	oligarchism = 75	anarchism = -100	moderatism = -25	centrism = 0 }
 law_internal_colonization		= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
 
 # distribution of power
 law_autocracy			= { despotism = 10000	oligarchism = 100	anarchism = -10000	moderatism = -50	centrism = -50 }
-law_bakufu				= { despotism = 0		oligarchism = 0		anarchism = -10000	moderatism = 0		centrism = 0 } # TBD
-law_technocracy			= { despotism = 0		oligarchism = 0		anarchism = -10000	moderatism = 0		centrism = 0 } # TBD
-law_neo_absolutism		= { despotism = 0		oligarchism = 0		anarchism = -10000	moderatism = 0		centrism = 0 } # TBD
+law_bakufu				= { despotism = 10000	oligarchism = 100	anarchism = -10000	moderatism = -50	centrism = -50 }
+law_technocracy			= { despotism = 50	oligarchism = 25	anarchism = -100	moderatism = 50	centrism = 75 }
+law_neo_absolutism		= { despotism = 10000	oligarchism = 100	anarchism = -10000	moderatism = -50	centrism = -50 }
 law_oligarchy			= { despotism = 100		oligarchism = 10000	anarchism = -10000	moderatism = 0		centrism = -25 }
-law_organic_regulation	= { despotism = 0		oligarchism = 0		anarchism = -10000	moderatism = 0		centrism = 0 } # TBD
+law_organic_regulation	= { despotism = 100		oligarchism = 10000	anarchism = -10000	moderatism = 0		centrism = -25 }
 law_landed_voting		= { despotism = 25		oligarchism = 75	anarchism = -10000	moderatism = 50		centrism = 25 }
-law_wealth_voting		= { despotism = 25		oligarchism = 75	anarchism = -10000	moderatism = 75		centrism = 50 } # Partial TBD
+law_wealth_voting		= { despotism = 0	oligarchism = 75	anarchism = -10000	moderatism = 75	centrism = 50 }
 law_census_voting		= { despotism = 0		oligarchism = 0		anarchism = -10000	moderatism = 100	centrism = 100 }
 law_universal_suffrage	= { despotism = -100	oligarchism = -75	anarchism = -10000	moderatism = 100	centrism = 100 }
 law_anarchy				= { despotism = -100	oligarchism = -100	anarchism = 10000	moderatism = -100	centrism = -100 }
-law_single_party_state	= { despotism = 0		oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_single_party_state	= { despotism = 100	oligarchism = 50	anarchism = -10000	moderatism = -50	centrism = -50 }
 law_elder_council		= { despotism = 50		oligarchism = 100	anarchism = -10000	moderatism = 75		centrism = 50 }
 law_labour_suffrage		= { despotism = -100	oligarchism = -100	anarchism = 50	moderatism = 25	centrism = 25 }
 
@@ -888,8 +888,8 @@ law_labour_suffrage		= { despotism = -100	oligarchism = -100	anarchism = 50	mode
 law_traditionalism			= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 0		centrism = 0 }
 law_interventionism			= { despotism = 50	oligarchism = 25	anarchism = -100	moderatism = 50		centrism = 75 }
 law_agrarianism				= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 0		centrism = 0 }
-law_industry_banned			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
-law_extraction_economy		= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0 		centrism = 0 } # TBD
+law_industry_banned			= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
+law_extraction_economy		= { despotism = 50	oligarchism = 75	anarchism = -100	moderatism = 0	centrism = 0 }
 law_laissez_faire			= { despotism = -50	oligarchism = -25	anarchism = 0		moderatism = 25		centrism = 0 }
 law_cooperative_ownership	= { despotism = -75	oligarchism = -100	anarchism = 25		moderatism = 25		centrism = 0 }
 law_command_economy			= { despotism = 75	oligarchism = 25	anarchism = -100	moderatism = -25	centrism = 0 }
@@ -898,7 +898,7 @@ law_command_economy			= { despotism = 75	oligarchism = 25	anarchism = -100	moder
 law_no_schools			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 25	centrism = 0 }
 law_religious_schools	= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 25	centrism = 25 }
 law_private_schools		= { despotism = 0	oligarchism = 25	anarchism = -100	moderatism = 25	centrism = 25 }
-law_terakoya			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } #TBD
+law_terakoya			= { despotism = 0	oligarchism = 25	anarchism = -100	moderatism = 25	centrism = 25 }
 law_public_schools		= { despotism = 0	oligarchism = -50	anarchism = 25		moderatism = 50	centrism = 25 }
 
 # free_speech
@@ -914,9 +914,9 @@ law_presidential_republic	= { despotism = 100	oligarchism = 75	anarchism = -100	
 law_parliamentary_republic	= { despotism = 75	oligarchism = 100	anarchism = 50		moderatism = 0	centrism = 0 }
 law_theocracy				= { despotism = 100	oligarchism = 100	anarchism = -100	moderatism = 0	centrism = 0 }
 law_council_republic		= { despotism = -50	oligarchism = -50	anarchism = 100		moderatism = 0	centrism = 0 }
-law_corporate_state			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } # TBD
-law_colonial_administration	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } # TBD
-law_social_monarchy			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 } # TBD
+law_corporate_state			= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = -25	centrism = 0 }
+law_colonial_administration	= { despotism = 100	oligarchism = 100	anarchism = -100	moderatism = 0	centrism = 0 }
+law_social_monarchy			= { despotism = 50	oligarchism = 25	anarchism = -100	moderatism = 50	centrism = 50 }
 
 # health_system
 law_no_health_system			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0	centrism = 0 }
@@ -928,7 +928,7 @@ law_public_health_insurance		= { despotism = 0	oligarchism = -25	anarchism = 0		
 law_no_home_affairs			= { despotism = 0	oligarchism = 0		anarchism = 100		moderatism = 0		centrism = 0 }
 law_national_guard			= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 50		centrism = 50 }
 law_secret_police			= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = -50	centrism = -50 }
-law_shinsengumi				= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
+law_shinsengumi				= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = -50	centrism = -50 }
 law_guaranteed_liberties	= { despotism = -50	oligarchism = -25	anarchism = 0		moderatism = 50		centrism = 25 }
 law_third_section		= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = -50	centrism = -50 }
 law_okhrana		= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = -50	centrism = -50 }
@@ -937,28 +937,28 @@ law_extraordinary_commission		= { despotism = 50	oligarchism = 0	anarchism = -10
 # labor_rights
 law_serfdom_banned		= { despotism = 0	oligarchism = -25	anarchism = 100		moderatism = 75		centrism = 50 } # Pre 1.3
 #law_serfdom			= { despotism = 50	oligarchism = 100	anarchism = -100	moderatism = -50	centrism = 0 } # Pre 1.3
-law_no_workers_rights	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_no_workers_rights	= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = -25	centrism = 0 }
 law_regulatory_bodies	= { despotism = 25	oligarchism = -25	anarchism = -100	moderatism = 25		centrism = 25 }
 law_worker_protections	= { despotism = 0	oligarchism = -50	anarchism = 0		moderatism = 25		centrism = 0 }
 
 # labour_associations
-law_guild_system		= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
-law_combination_acts	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
-law_anti_strike_laws	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
-law_right_to_associate	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
-law_corporatized_unions	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
-law_factory_councils	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_guild_system		= { despotism = 25	oligarchism = 75	anarchism = -100	moderatism = 0	centrism = 0 }
+law_combination_acts	= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
+law_anti_strike_laws	= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 25 }
+law_right_to_associate	= { despotism = -25	oligarchism = -25	anarchism = 50	moderatism = 50	centrism = 50 }
+law_corporatized_unions	= { despotism = 25	oligarchism = 0	anarchism = -100	moderatism = 0	centrism = 25 }
+law_factory_councils	= { despotism = -50	oligarchism = -75	anarchism = 100	moderatism = 0	centrism = 25 }
 
 # land_reform
 law_serfdom						= { despotism = 50	oligarchism = 100	anarchism = -100	moderatism = -50	centrism = 0 }
-law_manorialism					= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
-law_tenant_farmers				= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
-law_commercialized_agriculture	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
-law_homesteading				= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
-law_peasant_proprietorship		= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
-law_collectivized_agriculture	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
-law_latifundias	                = { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } #TBD
-law_expanded_latifundias		= { despotism = 50	oligarchism = 75	anarchism = -100	moderatism = -25	centrism = -25 }
+law_manorialism					= { despotism = 50	oligarchism = 100	anarchism = -100	moderatism = -50	centrism = 0 }
+law_tenant_farmers				= { despotism = 25	oligarchism = 75	anarchism = -100	moderatism = 0	centrism = 25 }
+law_commercialized_agriculture	= { despotism = 0	oligarchism = 25	anarchism = -100	moderatism = 50	centrism = 50 }
+law_homesteading				= { despotism = 0	oligarchism = 25	anarchism = 0	moderatism = 50	centrism = 50 }
+law_peasant_proprietorship		= { despotism = 0	oligarchism = 25	anarchism = 0	moderatism = 50	centrism = 50 }
+law_collectivized_agriculture	= { despotism = -50	oligarchism = -75	anarchism = 50	moderatism = -25	centrism = 0 }
+law_latifundias	                = { despotism = 25	oligarchism = 75	anarchism = -100	moderatism = 0	centrism = 25 }
+law_expanded_latifundias		= { despotism = 25	oligarchism = 75	anarchism = -100	moderatism = 0	centrism = 25 }
 
 # migration
 law_no_migration_controls	= { despotism = 0	oligarchism = 0		anarchism = 100		moderatism = 0		centrism = 0 }
@@ -966,10 +966,10 @@ law_migration_controls		= { despotism = 0	oligarchism = 0		anarchism = -100	mode
 law_closed_borders			= { despotism = 25	oligarchism = 25	anarchism = -100	moderatism = -25	centrism = 0 }
 
 # navy_model
-law_merchant_navy		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_jeune_ecole			= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_professional_navy	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_diplomatic_navy		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
+law_merchant_navy		= { despotism = 0	oligarchism = 25	anarchism = 0	moderatism = 25	centrism = 25 }
+law_jeune_ecole			= { despotism = 25	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 }
+law_professional_navy	= { despotism = 25	oligarchism = 25	anarchism = -100	moderatism = 0	centrism = 0 }
+law_diplomatic_navy		= { despotism = 0	oligarchism = 25	anarchism = 0	moderatism = 25	centrism = 25 }
 
 # policing
 law_no_police			= { despotism = -25	oligarchism = -50	anarchism = 100		moderatism = 0	centrism = -25 }
@@ -979,38 +979,38 @@ law_militarized_police	= { despotism = 50	oligarchism = 50	anarchism = -100	mode
 
 # rights_of_women
 law_no_womens_rights		= { despotism = 0	oligarchism = 0	anarchism = -100	moderatism = -25	centrism = -25 }
-law_women_in_the_fields		= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_women_in_the_fields		= { despotism = 0	oligarchism = 0	anarchism = -100	moderatism = -25	centrism = -25 }
 law_women_own_property		= { despotism = 0	oligarchism = 0	anarchism = -100	moderatism = 25		centrism = 25 }
 law_women_in_the_workplace	= { despotism = 0	oligarchism = 0	anarchism = -100	moderatism = 25		centrism = 25 }
 law_womens_suffrage			= { despotism = 0	oligarchism = 0	anarchism = 100		moderatism = 25		centrism = 0 }
 
 # slavery
 law_slavery_banned		= { despotism = 0	oligarchism = -25	anarchism = 100		moderatism = 50		centrism = 25 }
-law_colonial_slavery	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_colonial_slavery	= { despotism = 0	oligarchism = 50	anarchism = -100	moderatism = -25	centrism = 25 }
 law_debt_slavery		= { despotism = 25	oligarchism = 25	anarchism = -100	moderatism = 0		centrism = 50 }
 law_slave_trade			= { despotism = 0	oligarchism = 50	anarchism = -10000	moderatism = -50	centrism = 0 }
 law_legacy_slavery		= { despotism = 0	oligarchism = 25	anarchism = -100	moderatism = -25	centrism = 75 }
 
 # taxation
-law_consumption_based_taxation	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_land_based_taxation			= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_per_capita_based_taxation	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_proportional_taxation		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_graduated_taxation			= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
+law_consumption_based_taxation	= { despotism = 25	oligarchism = 50	anarchism = -100	moderatism = 0	centrism = 0 }
+law_land_based_taxation			= { despotism = 50	oligarchism = 75	anarchism = -100	moderatism = 0	centrism = 0 }
+law_per_capita_based_taxation	= { despotism = 25	oligarchism = 25	anarchism = -100	moderatism = 25	centrism = 25 }
+law_proportional_taxation		= { despotism = 0	oligarchism = 0	anarchism = -100	moderatism = 50	centrism = 50 }
+law_graduated_taxation			= { despotism = -25	oligarchism = -50	anarchism = -100	moderatism = 25	centrism = 25 }
 
 # trade_policy
 law_mercantilism	= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 25		centrism = 25 }
 law_protectionism	= { despotism = 50	oligarchism = 50	anarchism = -100	moderatism = 75		centrism = 50 }
 law_free_trade		= { despotism = -25	oligarchism = 0		anarchism = 0		moderatism = 25		centrism = 50 }
 law_isolationism	= { despotism = 25	oligarchism = 25	anarchism = -50		moderatism = -25	centrism = 0 }
-law_canton_system	= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
-law_sakoku			= { despotism = 0	oligarchism = 0		anarchism = 0		moderatism = 0		centrism = 0 } # TBD
+law_canton_system	= { despotism = 25	oligarchism = 25	anarchism = -50		moderatism = -25	centrism = 0 }
+law_sakoku			= { despotism = 25	oligarchism = 25	anarchism = -50		moderatism = -25	centrism = 0 }
 
 # welfare
-law_no_social_security		= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_chiefs_distribute_aid	= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_poor_laws				= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_wage_subsidies			= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
-law_old_age_pension			= { despotism = 0	oligarchism = 0	anarchism = 0	moderatism = 0	centrism = 0 } # TBD
+law_no_social_security		= { despotism = 25	oligarchism = 25	anarchism = 0	moderatism = -25	centrism = -25 }
+law_chiefs_distribute_aid	= { despotism = 25	oligarchism = 25	anarchism = 0	moderatism = -25	centrism = -25 }
+law_poor_laws				= { despotism = 25	oligarchism = 25	anarchism = -100	moderatism = 50	centrism = 25 }
+law_wage_subsidies			= { despotism = 0	oligarchism = -25	anarchism = -100	moderatism = 50	centrism = 50 }
+law_old_age_pension			= { despotism = -25	oligarchism = -25	anarchism = -100	moderatism = 50	centrism = 50 }
 }
 }
