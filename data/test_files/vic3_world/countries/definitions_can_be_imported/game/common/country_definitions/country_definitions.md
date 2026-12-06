@@ -1,6 +1,6 @@
 # Country Definition Format
 
 FOU = {
-	color = { 4 16 64 }
-	...
+   color = { 4 16 64 }
+   ...
 }
