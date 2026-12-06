@@ -4,7 +4,6 @@ mtg_ship_type = {
 	}
 	name = "1936 Carrier"
 	type = ship_hull_carrier_1
-	name_group = CV_HISTORICAL
 	modules = {
 		fixed_ship_deck_slot_1 = ship_deck_space
 		fixed_ship_deck_slot_2 = ship_deck_space
@@ -24,7 +23,6 @@ mtg_ship_type = {
 	}
 	name = "Early Submarine"
 	type = ship_hull_submarine_1
-	name_group = SS_HISTORICAL
 	modules = {
 		fixed_ship_torpedo_slot = ship_torpedo_sub_1
 		fixed_ship_engine_slot = sub_ship_engine_1
@@ -39,7 +37,6 @@ mtg_ship_type = {
 	}
 	name = "1936 Submarine"
 	type = ship_hull_submarine_2
-	name_group = SS_HISTORICAL
 	modules = {
 		fixed_ship_torpedo_slot = ship_torpedo_sub_2
 		fixed_ship_engine_slot = sub_ship_engine_2
@@ -54,7 +51,6 @@ mtg_ship_type = {
 	}
 	name = "Early Battleship"
 	type = ship_hull_heavy_1
-	name_group = BB_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_heavy_battery_1
 		fixed_ship_anti_air_slot = ship_anti_air_1
@@ -78,7 +74,6 @@ mtg_ship_type = {
 	}
 	name = "1936 Battleship"
 	type = ship_hull_heavy_2
-	name_group = BB_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_heavy_battery_2
 		fixed_ship_anti_air_slot = ship_anti_air_1
@@ -101,7 +96,6 @@ mtg_ship_type = {
 	}
 	name = "Early Destroyer"
 	type = ship_hull_light_1
-	name_group = DD_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_light_battery_1
 		fixed_ship_anti_air_slot = ship_anti_air_1
@@ -122,7 +116,6 @@ mtg_ship_type = {
 	}
 	name = "1936 Destroyer"
 	type = ship_hull_light_2
-	name_group = DD_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_light_battery_2
 		fixed_ship_anti_air_slot = ship_anti_air_2
@@ -142,7 +135,6 @@ mtg_ship_type = {
 	}
 	name = "Early Heavy Cruiser"
 	type = ship_hull_cruiser_1
-	name_group = CA_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_medium_battery_1
 		fixed_ship_anti_air_slot = ship_anti_air_1
@@ -165,7 +157,6 @@ mtg_ship_type = {
 	}
 	name = "1936 Heavy Cruiser"
 	type = ship_hull_cruiser_2
-	name_group = CA_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_medium_battery_2
 		fixed_ship_anti_air_slot = ship_anti_air_1
@@ -187,7 +178,6 @@ mtg_ship_type = {
 	}
 	name = "Early Light Cruiser"
 	type = ship_hull_cruiser_1
-	name_group = CL_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_light_battery_1
 		fixed_ship_anti_air_slot = ship_anti_air_1
@@ -210,7 +200,6 @@ mtg_ship_type = {
 	}
 	name = "1936 Light Cruiser"
 	type = ship_hull_cruiser_2
-	name_group = CL_HISTORICAL
 	modules = {
 		fixed_ship_battery_slot = ship_light_battery_2
 		fixed_ship_anti_air_slot = ship_anti_air_1
