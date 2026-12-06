@@ -1262,6 +1262,14 @@ ideas = {
 				production_cost_max_ship_hull_heavy = 10000
 				production_cost_max_ship_hull_carrier = 9500
 			}
+
+			on_add = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
+			}
+
+			on_remove = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
+			}
 		}
 		MTG_naval_treaty_adherent_reduced = {
 
@@ -1282,6 +1290,14 @@ ideas = {
 				production_cost_max_ship_hull_heavy = 12000
 				production_cost_max_ship_hull_carrier = 10500
 			}
+
+			on_add = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
+			}
+
+			on_remove = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
+			}
 		}
 		MTG_naval_treaty_cheating = {
 			name = MTG_naval_treaty_adherent
@@ -1298,9 +1314,17 @@ ideas = {
 			picture = MTG_naval_treaty_adherent
 			
 			modifier = {
-				production_cost_max_ship_hull_cruiser = 5700
-				production_cost_max_ship_hull_heavy = 11500
-				production_cost_max_ship_hull_carrier = 10250
+				production_cost_max_ship_hull_cruiser = 6200
+				production_cost_max_ship_hull_heavy = 12500
+				production_cost_max_ship_hull_carrier = 11000
+			}
+
+			on_add = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
+			}
+
+			on_remove = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
 			}
 		}
 		MTG_naval_treaty_cheating_reduced = {
@@ -1318,9 +1342,17 @@ ideas = {
 			picture = MTG_naval_treaty_adherent_reduced
 			
 			modifier = {
-				production_cost_max_ship_hull_cruiser = 6500
-				production_cost_max_ship_hull_heavy = 14000
-				production_cost_max_ship_hull_carrier = 10750
+				production_cost_max_ship_hull_cruiser = 7000
+				production_cost_max_ship_hull_heavy = 15000
+				production_cost_max_ship_hull_carrier = 12000
+			}
+
+			on_add = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
+			}
+
+			on_remove = {
+				MTG_naval_treaty_sync_ui_membership_effect = yes
 			}
 		}
 

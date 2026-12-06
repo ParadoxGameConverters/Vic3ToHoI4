@@ -3551,7 +3551,7 @@ leader_traits = {
 	}
 	
 	CHI_dubious_loyalty = {
-		type = { land }
+		type = { land navy }
 		trait_type = personality_trait
 		
 		new_commander_weight = {

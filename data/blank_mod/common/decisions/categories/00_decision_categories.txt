@@ -26,6 +26,7 @@ MTG_naval_treaties = {
 		}
 	}
 	priority = 10
+	scripted_gui = MTG_naval_treaties_ui
 }
 
 war_measures = {

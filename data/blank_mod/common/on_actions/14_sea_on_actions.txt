@@ -14,6 +14,8 @@ on_actions = {
 
 
 
+	# THIS is the admiral, From is owner country, FromFrom is the combatant
+	on_navy_leader_lost_combat = {
 
 
 }

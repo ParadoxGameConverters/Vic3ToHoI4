@@ -495,7 +495,22 @@ country_event = {
 # Generic invitaton to join major Alliance
 country_event = {
 	id = generic.5
-	title = generic.5.t
+	title = {
+		text = generic.5.t
+		trigger = {
+			FROM = {
+				is_in_faction = yes
+			}
+		}
+	}
+	title = {
+		text = generic.5.t.backup
+		trigger = {
+			FROM = {
+				is_in_faction = no
+			}
+		}
+	}
 	desc = { # FROM and ROOT are Democratic
 		text = generic.5.d.a
 		trigger = {

@@ -201,10 +201,9 @@ idea_SIA_agrarian_economical_policy = {
 	icon = GFX_idea_generic_agrarian_society
 
 	research_speed_factor = SIA_aep_research_speed_factor
-	production_factory_max_efficiency_factor = SIA_aep_production_factory_max_efficiency_factor
 	industrial_capacity_factory = SIA_aep_industrial_capacity_factory
 	industrial_capacity_dockyard = SIA_aep_industrial_capacity_dockyard
-	local_resources = SIA_aep_extraction
+	local_resources_factor = SIA_aep_extraction
 	factory_energy_consumption = SIA_aep_factory_energy_consumption
 	production_speed_arms_factory_factor = SIA_aep_production_speed_arms_factory_factor
 	surrender_limit	= SIA_aep_surrender_limit
@@ -289,11 +288,14 @@ idea_SIA_asian_democratic_compact = {
 	#The Hammers that strike
 	industrial_capacity_dockyard = SIA_acd_industrial_capacity_dockyard
 	industrial_capacity_factory =  SIA_acd_industrial_capacity_factory
-	
+
 	#Pan-Asian weapon standardization
 	equipment_conversion_speed = SIA_adc_equipment_conversion_speed
 	production_lack_of_resource_penalty_factor = SIA_adc_production_lack_of_resource_penalty_factor
 	production_factory_max_efficiency_factor = SIA_adc_production_factory_max_efficiency_factor
+
+	political_power_gain = 0.1 #static
+
 }
 
 idea_SIA_seri_thai_contacts = {
@@ -303,6 +305,8 @@ idea_SIA_seri_thai_contacts = {
 	democratic_drift = seri_thai_contacts_democratic_drift
 	max_command_power_mult = seri_thai_contacts_max_command_power_mult
 	command_power_gain = seri_thai_contacts_command_power_gain
+	experience_gain_air_factor = seri_thai_contacts_experience_gain_air_factor
+	air_weather_penalty = seri_thai_contacts_air_weather_penalty
 
 
 }
@@ -315,12 +319,10 @@ idea_SIA_the_army_of_siam = {
 	production_speed_arms_factory_factor = SIA_army_of_siam_production_speed_arms_factory_factor
 	supply_consumption_factor = SIA_army_of_siam_supply_consumption_factor
 
-	industrial_capacity_factory = SIA_army_of_siam_industrial_capacity_factory
 	production_speed_industrial_complex_factor = SIA_army_of_siam_production_speed_industrial_complex_factor
 
 	line_change_production_efficiency_factor = SIA_army_of_siam_line_change_production_efficiency_factor
 	production_factory_max_efficiency_factor = SIA_army_of_siam_production_factory_max_efficiency_factor
-	research_speed_factor = SIA_army_of_siam_research_speed_factor
 	land_mastery_gain_factor = SIA_army_of_siam_land_mastery_gain_factor
 
 	production_speed_infrastructure_factor = SIA_army_of_siam_production_speed_infrastructure_factor
@@ -438,7 +440,7 @@ AST_forging_australias_future_spirit = {
 	production_lack_of_resource_penalty_factor = AST_forging_australias_future_spirit_production_lack_of_resource_penalty_factor
 	industrial_capacity_factory = AST_forging_australias_future_spirit_industrial_capacity_factory
 	industrial_capacity_dockyard = AST_forging_australias_future_spirit_industrial_capacity_dockyard
-	political_power_cost = AST_forging_australias_future_spirit_political_power_cost
+	political_power_gain = AST_forging_australias_future_spirit_political_power_gain
 	cic_construction_boost_factor = AST_forging_australias_future_spirit_cic_construction_boost_factor
 	trade_opinion_factor = AST_forging_australias_future_spirit_trade_opinion_factor
 	overlord_trade_cost_factor = AST_forging_australias_future_spirit_overlord_trade_cost_factor

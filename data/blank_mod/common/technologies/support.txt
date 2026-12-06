@@ -273,7 +273,7 @@ technologies = {
 
 		light_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
 				attack = 0.1
@@ -281,7 +281,7 @@ technologies = {
 		}
 		medium_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
 				attack = 0.1
@@ -289,7 +289,7 @@ technologies = {
 		}
 		heavy_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
 				attack = 0.1
@@ -350,7 +350,7 @@ technologies = {
 		assault_engineer = {
 			breakthrough = 0.1
 			urban = {
-				attack = 0.15
+				attack = 0.1
 			}
 		}
 
@@ -364,7 +364,7 @@ technologies = {
 
 		light_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
 				attack = 0.1
@@ -372,7 +372,7 @@ technologies = {
 		}
 		medium_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
 				attack = 0.1
@@ -380,7 +380,7 @@ technologies = {
 		}
 		heavy_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
 				attack = 0.1
@@ -468,7 +468,7 @@ technologies = {
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1937.1.1"
 			}
 
@@ -519,7 +519,7 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1940.1.1"
 			}
 
@@ -570,7 +570,7 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1943.1.1"
 			}
 
@@ -611,7 +611,7 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1946.1.1"
 			}
 
@@ -841,12 +841,12 @@ technologies = {
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1938.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 3
 				date > "1939.1.1"
 			}
 		}
@@ -891,17 +891,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1940.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1941.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1942.1.1"
 			}
 		}
@@ -1062,12 +1062,12 @@ technologies = {
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1938.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 3
 				date > "1939.1.1"
 			}
 		}
@@ -1333,7 +1333,7 @@ technologies = {
 		}
 
 		helicopter_transport = {
-			supply_consumption_factor = -0.12
+			supply_consumption_factor = -0.15
 		}
 
 		path = {
@@ -1383,7 +1383,7 @@ technologies = {
 		}
 
 		helicopter_transport = {
-			supply_consumption_factor = -0.12
+			supply_consumption_factor = -0.15
 		}
 
 		helicopter_brigade = {
@@ -1559,17 +1559,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1937.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1938.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1939.1.1"
 			}
 		}
@@ -1611,17 +1611,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1943.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1944.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1945.1.1"
 			}
 		}
@@ -1658,17 +1658,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1946.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1947.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1948.1.1"
 			}
 		}
@@ -2118,17 +2118,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 2
+				factor = 1.2
 				is_major = yes
 			}
 
 			modifier = {
-				factor = 2
+				factor = 1.2
 				date > "1939.1.1"
 			}
 
 			modifier = {
-				factor = 4
+				factor = 1.2
 				date > "1940.1.1"
 			}
 		}
