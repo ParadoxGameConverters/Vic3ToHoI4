@@ -123,7 +123,6 @@ on_actions = {
 							FROM = { 
 								OR = {
 									has_idea = political_loyalty_spirit 
-									has_idea = CHI_whampoa_military_academy_spirit 
 								}
 								
 							} #done here instead of the trait file to avoid some oddness with generating assignable traits under certain circumstances, makes it easier to control probabilities
