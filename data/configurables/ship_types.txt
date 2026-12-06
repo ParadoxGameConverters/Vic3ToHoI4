@@ -161,7 +161,7 @@ mtg_ship_type = {
 mtg_ship_type = {
 	required_techs = {
 		basic_ship_hull_cruiser
-        basic_medium_battery
+        basic_heavy_battery
 	}
 	name = "1936 Heavy Cruiser"
 	type = ship_hull_cruiser_2
