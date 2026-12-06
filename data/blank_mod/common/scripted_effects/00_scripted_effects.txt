@@ -293,46 +293,6 @@ get_best_alliance_match_communism_effect = { #arguably a trigger, but it does st
 	}
 }
 
-# Sets the badge flag the signatory panel reads, bumping the refresh counter only when the state actually flips.
-MTG_naval_treaty_mark_over_allowance_effect = {
-	hidden_effect = {
-		if = {
-			limit = {
-				NOT = { has_country_flag = MTG_over_treaty_allowance }
-			}
-			set_country_flag = MTG_over_treaty_allowance
-			add_to_variable = { global.MTG_naval_treaty_ui_version = 1 }
-		}
-	}
-}
-
-MTG_naval_treaty_clear_over_allowance_effect = {
-	hidden_effect = {
-		if = {
-			limit = {
-				has_country_flag = MTG_over_treaty_allowance
-			}
-			clr_country_flag = MTG_over_treaty_allowance
-			add_to_variable = { global.MTG_naval_treaty_ui_version = 1 }
-		}
-	}
-}
-
-# Daily compliance check for one signatory, the benchmark selection mirrors the treaty missions rather than inventing a second rule.
-MTG_naval_treaty_sync_ui_compliance_effect = {
-	hidden_effect = {
-		if = {
-			limit = {
-				has_naval_treaty_over_allowance_trigger = yes
-			}
-			MTG_naval_treaty_mark_over_allowance_effect = yes
-		}
-		else = {
-			MTG_naval_treaty_clear_over_allowance_effect = yes
-		}
-	}
-}
-
 # Keeps the signatory list behind MTG_naval_treaties_ui in step with the treaty ideas, safe to call from anywhere.
 MTG_naval_treaty_sync_ui_membership_effect = {
 	hidden_effect = {
