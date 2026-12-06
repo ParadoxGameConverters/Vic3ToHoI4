@@ -51,6 +51,23 @@ struct Configuration
       {
          throw std::runtime_error(fmt::format("{} does not contain Hearts of Iron 4.", hoi4_directory.string()));
       }
+      if (std::ranges::any_of(targetGameModPath, [](const char c) {
+          return static_cast<unsigned char>(c) > 127;
+        }))
+      {
+		   Log(LogLevel::Warning) << "Your Hoi4 mod folder " << targetGameModPath
+					    				  << " has non-English characters in it. Hearts of Iron 4 may not load the converted mod"
+                                << " from there. If it doesn't show up in the launcher, publish it to Steam Workshop"
+                                << " as hidden and subscribe to it.";
+      }
+      auto lowerPath = targetGameModPath;
+      std::ranges::transform(lowerPath, lowerPath.begin(), [](const unsigned char c) {
+		return static_cast<char>(std::tolower(c));
+	});
+	if (lowerPath.find("onedrive") != std::string::npos)
+		Log(LogLevel::Warning) << "Your Vic3 mod folder " << targetGameModPath
+									  << " is in OneDrive. Victoria 3 may not load the converted mod from there. If it doesn't show up in the launcher, publish "
+										  "it to Steam Workshop as hidden and subscribe to it, or move your Documents out of OneDrive.";
    }
 
    void VerifyVic3Version(const commonItems::ConverterVersion& converter_version) const
