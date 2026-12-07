@@ -212,7 +212,6 @@ link = {
 	limit = R"(has_dlc = "Man the Guns")"
 	hoi4 = sonar
 	hoi4 = basic_light_battery
-	hoi4 = basic_medium_battery
 	hoi4 = basic_heavy_battery
 	hoi4 = smoke_generator
 }

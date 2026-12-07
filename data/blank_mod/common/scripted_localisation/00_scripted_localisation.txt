@@ -99,6 +99,84 @@ defined_text = {
 
 }
 
+# Collaboration government event picture, keyed off the occupied country's capital continent.
+defined_text = {
+	name = GetCollaborationGovernmentEventPicture
+	text = {
+		trigger = {
+			FROM.FROM = {
+				capital_scope = {
+					is_on_continent = europe
+				}
+			}
+		}
+		localization_key = GFX_report_event_generic_parliament
+	}
+	text = {
+		trigger = {
+			FROM.FROM = {
+				capital_scope = {
+					is_on_continent = north_america
+				}
+			}
+		}
+		localization_key = GFX_report_event_canada_treaty
+	}
+	text = {
+		trigger = {
+			FROM.FROM = {
+				capital_scope = {
+					is_on_continent = south_america
+				}
+			}
+		}
+		localization_key = GFX_report_event_ARG_coup_detat
+	}
+	text = {
+		trigger = {
+			FROM.FROM = {
+				capital_scope = {
+					is_on_continent = australia
+				}
+			}
+		}
+		localization_key = GFX_report_event_ast_parliament_house
+	}
+	text = {
+		trigger = {
+			FROM.FROM = {
+				capital_scope = {
+					is_on_continent = africa
+				}
+			}
+		}
+		localization_key = GFX_report_event_generic_african_unity
+	}
+	text = {
+		trigger = {
+			FROM.FROM = {
+				capital_scope = {
+					is_on_continent = asia
+				}
+			}
+		}
+		localization_key = GFX_report_event_asian_politicians
+	}
+	text = {
+		trigger = {
+			FROM.FROM = {
+				capital_scope = {
+					is_on_continent = middle_east
+				}
+			}
+		}
+		localization_key = GFX_report_event_generic_troops_in_iraq
+	}
+	text = {
+		localization_key = GFX_report_event_generic_conference
+	}
+}
+
 defined_text = {
 	name = GetOppositionPartySupportersName
 	text = {

@@ -98,7 +98,7 @@ technologies = {
 		}
 
 		category_vehicle_infantry = {
-			soft_attack = 0.05
+			soft_attack = 0.1
 		}
 
 		path = {
@@ -188,7 +188,7 @@ technologies = {
 		}
 
 		category_vehicle_infantry = {
-			soft_attack = 0.05
+			soft_attack = 0.1
 		}
 
 		path = {
@@ -1477,10 +1477,6 @@ technologies = {
 
 	support_weapons2 = {
 
-		field_guns = {
-			defense = 0.1
-			soft_attack = 0.1
-		}
 		fire_support = {
 			defense = 0.15
 			breakthrough = 0.15
@@ -1558,11 +1554,6 @@ technologies = {
 
 	support_weapons3 = {
 
-		field_guns = {
-			defense = 0.1
-			soft_attack = 0.1
-		}
-
 		fire_support = {
 			defense = 0.15
 			breakthrough = 0.15
@@ -1639,10 +1630,6 @@ technologies = {
 
 	support_weapons4 = {
 
-		field_guns = {
-			defense = 0.1
-			soft_attack = 0.1
-		}
 
 		fire_support = {
 			defense = 0.15

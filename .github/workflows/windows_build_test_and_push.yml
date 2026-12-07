@@ -78,8 +78,8 @@ jobs:
        echo 'minSource = "1.13"' | out-file data/version.txt -encoding ASCII -append
        echo 'maxSource = "1.13"' | out-file data/version.txt -encoding ASCII -append
        echo 'target = "HoI4"' | out-file data/version.txt -encoding ASCII -append
-       echo 'minTarget = "1.19"' | out-file data/version.txt -encoding ASCII -append
-       echo 'maxTarget = "1.19"' | out-file data/version.txt -encoding ASCII -append
+       echo 'minTarget = "1.20"' | out-file data/version.txt -encoding ASCII -append
+       echo 'maxTarget = "1.20"' | out-file data/version.txt -encoding ASCII -append
        cat data/version.txt
 
     - name: Build with cmake

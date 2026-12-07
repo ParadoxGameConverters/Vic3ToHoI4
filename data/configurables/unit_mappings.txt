@@ -41,7 +41,7 @@ combat_unit_type_siege_artillery = {
 }
 combat_unit_type_heavy_tank = {
   motorized = 0.1
-  light_tank = 0.2
+  light_armor = 0.2
 }
 
 combat_unit_type_hussars = {
@@ -58,7 +58,7 @@ combat_unit_type_lancers = {
 }
 combat_unit_type_light_tanks = {
   motorized = 0.1
-  light_tank = 0.1
+  light_armor = 0.1
 }
 
 combat_unit_type_low_tier_marines = {

@@ -1316,9 +1316,9 @@ BEL_belgian_resistance_state_dynamic_modifier = {
 	enable = { always = yes }
 	icon = GFX_modifiers_SOV_factory_worker_militias
 
-	resistance_growth = BEL_belgian_resistance_resistance_growth
-	resistance_damage_to_garrison = BEL_belgian_resistance_resistance_damage_to_garrison
-	resistance_target = BEL_belgian_resistance_resistance_target
+	resistance_growth = BEL.BEL_belgian_resistance_resistance_growth
+	resistance_damage_to_garrison = BEL.BEL_belgian_resistance_resistance_damage_to_garrison
+	resistance_target = BEL.BEL_belgian_resistance_resistance_target
 
 }
 
