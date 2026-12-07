@@ -10,8 +10,6 @@ namespace
 // civil wars that have not yet broken out have no uprisen country
 constexpr unsigned long long kNoUprisenCountry = 4294967295;
 
-// country references in civil wars may carry extra data in their high bits
-constexpr unsigned long long kCountryIdMask = 0xFFFFFF;
 
 }  // namespace
 
@@ -19,7 +17,7 @@ constexpr unsigned long long kCountryIdMask = 0xFFFFFF;
 vic3::CivilWarImporter::CivilWarImporter()
 {
    civil_war_parser_.registerKeyword("origin_country", [this](std::istream& input) {
-      origin_country_ = static_cast<int>(commonItems::getULlong(input) & kCountryIdMask);
+      origin_country_ = commonItems::getInt(input);
    });
    civil_war_parser_.registerKeyword("uprisen_country", [this](std::istream& input) {
       is_pending_ = commonItems::getULlong(input) == kNoUprisenCountry;

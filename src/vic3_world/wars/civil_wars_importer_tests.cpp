@@ -95,7 +95,7 @@ database={
 }
 
 
-TEST(Vic3WorldWarsCivilWarsImporter, ExtraBitsInCountryReferencesAreIgnored)  // NOLINT(cert-err58-cpp)
+TEST(Vic3WorldWarsCivilWarsImporter, LargeCountryIdsAreKept)  // NOLINT(cert-err58-cpp)
 {
    std::stringstream input;
    input << R"(
@@ -110,7 +110,7 @@ database={
 }
 )";
 
-   EXPECT_THAT(ImportPendingCivilWars(input), testing::UnorderedElementsAre(testing::Pair(449, 0.5F)));
+   EXPECT_THAT(ImportPendingCivilWars(input), testing::UnorderedElementsAre(testing::Pair(67109313, 0.5F)));
 }
 
 }  // namespace vic3

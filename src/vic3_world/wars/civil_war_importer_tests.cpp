@@ -73,7 +73,7 @@ TEST(Vic3WorldCivilWarImporter, MissingOriginCountryGivesNullopt)  // NOLINT(cer
 }
 
 
-TEST(Vic3WorldCivilWarImporter, ExtraBitsInOriginCountryAreIgnored)  // NOLINT(cert-err58-cpp)
+TEST(Vic3WorldCivilWarImporter, LargeOriginCountryIdsAreKept)  // NOLINT(cert-err58-cpp)
 {
    CivilWarImporter importer;
    std::stringstream input;
@@ -86,7 +86,7 @@ TEST(Vic3WorldCivilWarImporter, ExtraBitsInOriginCountryAreIgnored)  // NOLINT(c
 )";
    const std::optional<PendingCivilWar> civil_war = importer.ImportCivilWar(input);
    EXPECT_TRUE(civil_war.has_value());
-   EXPECT_EQ(civil_war.value_or(PendingCivilWar{}), (PendingCivilWar{.origin_country = 449, .progress = 0.5F}));
+   EXPECT_EQ(civil_war.value_or(PendingCivilWar{}), (PendingCivilWar{.origin_country = 67109313, .progress = 0.5F}));
 }
 
 
