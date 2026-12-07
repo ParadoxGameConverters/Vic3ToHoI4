@@ -678,19 +678,6 @@ std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::Possible
 }
 
 
-// Joins paths that simply continue each other, except where they meet at a victory point or naval base.
-std::vector<hoi4::PossiblePath> MergePaths(const std::vector<hoi4::PossiblePath>& paths,
-    const std::set<int>& naval_locations,
-    const std::set<int>& vp_locations,
-    const hoi4::States& states)
-{
-   std::set<int> endpoints = naval_locations;
-   endpoints.insert(vp_locations.begin(), vp_locations.end());
-
-   return CutNetworkAtEndpoints(paths, endpoints, states);
-}
-
-
 std::set<int> GatherVictoryPointLocations(const hoi4::States& hoi4_states)
 {
    std::set<int> victory_point_positions;
@@ -837,8 +824,8 @@ hoi4::Railways hoi4::ConvertRailways(const std::vector<std::vector<std::string>>
    ConnectTerminals(terminals, hoi4_states, hoi4_map_data, hoi4_province_definitions, all_paths);
 
    const std::vector<hoi4::PossiblePath> trimmed_paths = TrimToTerminals(all_paths, terminals, hoi4_map_data);
-   const std::vector<hoi4::PossiblePath> merged_paths =
-       MergePaths(trimmed_paths, naval_base_locations, vp_locations, hoi4_states);
+   // join paths that simply continue each other, except where they meet at a victory point or naval base
+   const std::vector<hoi4::PossiblePath> merged_paths = CutNetworkAtEndpoints(trimmed_paths, terminals, hoi4_states);
 
    const std::vector<Railway> railways = GetRailwaysFromPaths(merged_paths);
    const std::set<int> endpoints = GetSupplyNodesFromPaths(merged_paths, naval_base_locations);

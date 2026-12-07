@@ -287,11 +287,8 @@ class ProvinceImage
    {
       const int x = std::clamp(static_cast<int>(std::floor(point.x)), 0, width_ - 1);
       const int y = std::clamp(height_ - 1 - static_cast<int>(std::floor(point.y)), 0, height_ - 1);
-      const int pixel = (y * width_) + x;
-      return fmt::format("x{:0>2X}{:0>2X}{:0>2X}",
-          data_[pixel * depth_],
-          data_[(pixel * depth_) + 1],
-          data_[(pixel * depth_) + 2]);
+      const ptrdiff_t offset = ((static_cast<ptrdiff_t>(y) * width_) + x) * depth_;
+      return fmt::format("x{:0>2X}{:0>2X}{:0>2X}", data_[offset], data_[offset + 1], data_[offset + 2]);
    }
 
   private:
