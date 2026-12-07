@@ -283,7 +283,10 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
    std::future<hoi4::Railways> railways_future =
        std::async(std::launch::async, [&source_world, &world_mapper, &world_framework, &states]() {
           // convertRailways logs progress internally
-          return ConvertRailways(source_world.GetSplinePaths(),
+          return ConvertRailways(GetBuiltRailwayPaths(source_world.GetSplinePaths(),
+                                     source_world.GetStates(),
+                                     source_world.GetBuildings(),
+                                     source_world.GetProvinceDefinitions()),
               world_mapper.province_mapper,
               world_framework.map_data,
               world_framework.province_definitions,

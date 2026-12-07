@@ -30,6 +30,7 @@ class BuildingImporter
    float goods_sales_value_;
    float staffing_level_;
    std::vector<std::string> production_methods_;
+   int levels_ = 0;
 };
 
 }  // namespace vic3

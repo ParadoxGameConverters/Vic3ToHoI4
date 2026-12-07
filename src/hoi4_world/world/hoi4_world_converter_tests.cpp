@@ -738,11 +738,13 @@ TEST(Hoi4worldWorldHoi4worldconverter, RailwaysAreCreated)  // NOLINT(cert-err58
 
    const std::map<int, std::vector<vic3::Building>> buildings = {
        {1,
-           {vic3::Building(vic3::kBuildingTypeNavalBase,
-               1,
-               vic3::GoodsSalesValue{0.0F},
-               vic3::StaffingLevel{5.0F},
-               {})}},
+           {vic3::Building(vic3::kBuildingTypeNavalBase, 1, vic3::GoodsSalesValue{0.0F}, vic3::StaffingLevel{5.0F}, {}),
+               vic3::Building(vic3::kBuildingTypeRailway,
+                   1,
+                   vic3::GoodsSalesValue{0.0F},
+                   vic3::StaffingLevel{5.0F},
+                   {},
+                   1)}},
    };
 
    const vic3::World source_world({.states =

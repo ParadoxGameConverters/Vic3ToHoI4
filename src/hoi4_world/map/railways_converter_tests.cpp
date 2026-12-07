@@ -66,6 +66,45 @@ States MakeStates(const std::set<int>& provinces,
    return states;
 }
 
+
+std::map<int, vic3::State> MakeVic3States(const std::map<int, std::set<int>>& state_provinces)
+{
+   std::map<int, vic3::State> states;
+   for (const auto& [state_number, provinces]: state_provinces)
+   {
+      states.emplace(state_number, vic3::State({.id = state_number, .provinces = provinces}));
+   }
+   return states;
+}
+
+
+vic3::Buildings MakeVic3Railways(const std::map<int, int>& railway_levels)
+{
+   std::map<int, std::vector<vic3::Building>> buildings;
+   for (const auto& [state_number, levels]: railway_levels)
+   {
+      buildings[state_number].emplace_back(vic3::kBuildingTypeRailway,
+          state_number,
+          vic3::GoodsSalesValue{0.0F},
+          vic3::StaffingLevel{0.0F},
+          std::vector<std::string>{},
+          levels);
+   }
+   return vic3::Buildings{buildings};
+}
+
+
+// Vic3 province N is xN.
+vic3::ProvinceDefinitions MakeVic3ProvinceDefinitions(int num_provinces)
+{
+   std::vector<std::string> definitions;
+   for (int province = 1; province <= num_provinces; ++province)
+   {
+      definitions.push_back(fmt::format("x{}", province));
+   }
+   return vic3::ProvinceDefinitions{definitions};
+}
+
 }  // namespace
 
 
@@ -285,6 +324,46 @@ TEST(Hoi4worldMapRailwaysConverterTests, NoSupplyNodesInNavalBases)  // NOLINT(c
        MakeStates({1, 2, 3}, {{1, 1}, {2, 1}}, 3));
 
    EXPECT_THAT(railways.supply_nodes, testing::ElementsAre(1, 2));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, PathsThroughStatesWithRailwaysAreBuilt)  // NOLINT(cert-err58-cpp)
+{
+   const std::vector<std::vector<std::string>> built_paths =
+       GetBuiltRailwayPaths({{"x1", "x2"}, {"x2", "x3"}, {"x1", "x3"}},
+           MakeVic3States({{1, {1}}, {2, {2}}, {3, {3}}}),
+           MakeVic3Railways({{1, 1}, {2, 5}, {3, 2}}),
+           MakeVic3ProvinceDefinitions(3));
+
+   EXPECT_THAT(built_paths,
+       testing::ElementsAre(std::vector<std::string>{"x1", "x2"},
+           std::vector<std::string>{"x2", "x3"},
+           std::vector<std::string>{"x1", "x3"}));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, PathsThroughStatesWithoutRailwaysAreNotBuilt)  // NOLINT(cert-err58-cpp)
+{
+   // state 2 has a railway building with no levels, state 3 has none at all
+   const std::vector<std::vector<std::string>> built_paths =
+       GetBuiltRailwayPaths({{"x1", "x2"}, {"x1", "x3"}, {"x1", "x4"}},
+           MakeVic3States({{1, {1}}, {2, {2}}, {3, {3}}, {4, {4}}}),
+           MakeVic3Railways({{1, 1}, {2, 0}, {4, 1}}),
+           MakeVic3ProvinceDefinitions(4));
+
+   EXPECT_THAT(built_paths, testing::ElementsAre(std::vector<std::string>{"x1", "x4"}));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, ProvincesOutsideStatesDoNotStopRailways)  // NOLINT(cert-err58-cpp)
+{
+   // x2 is in no state, for example a strait between two states
+   const std::vector<std::vector<std::string>> built_paths = GetBuiltRailwayPaths({{"x1", "x2", "x3"}, {"x2"}},
+       MakeVic3States({{1, {1}}, {3, {3}}}),
+       MakeVic3Railways({{1, 1}, {3, 1}}),
+       MakeVic3ProvinceDefinitions(3));
+
+   EXPECT_THAT(built_paths, testing::ElementsAre(std::vector<std::string>{"x1", "x2", "x3"}));
 }
 
 }  // namespace hoi4

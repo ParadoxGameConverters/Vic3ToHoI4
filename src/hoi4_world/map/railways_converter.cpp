@@ -5,8 +5,11 @@
 
 #include <algorithm>
 #include <functional>
+#include <iterator>
 #include <limits>
+#include <map>
 #include <numeric>
+#include <optional>
 #include <queue>
 #include <ranges>
 #include <tuple>
@@ -804,6 +807,58 @@ std::set<int> GetSupplyNodesFromPaths(const std::vector<hoi4::PossiblePath>& pat
 }
 
 }  // namespace
+
+
+
+std::vector<std::vector<std::string>> hoi4::GetBuiltRailwayPaths(
+    const std::vector<std::vector<std::string>>& vic3_spline_paths,
+    const std::map<int, vic3::State>& vic3_states,
+    const vic3::Buildings& vic3_buildings,
+    const vic3::ProvinceDefinitions& vic3_province_definitions)
+{
+   std::map<std::string, bool> province_has_railway;
+   for (const auto& [state_number, state]: vic3_states)
+   {
+      const std::optional<vic3::Building> railway =
+          vic3_buildings.GetBuildingInState(state_number, vic3::kBuildingTypeRailway);
+      const bool has_railway = railway && railway->GetLevels() > 0;
+      for (const int province_number: state.GetProvinces())
+      {
+         if (std::optional<std::string> province = vic3_province_definitions.GetProvinceDefinition(province_number);
+             province)
+         {
+            province_has_railway.emplace(*province, has_railway);
+         }
+      }
+   }
+
+   // Provinces outside any state (sea, wasteland) neither allow nor forbid a railway.
+   std::vector<std::vector<std::string>> built_paths;
+   std::ranges::copy_if(vic3_spline_paths,
+       std::back_inserter(built_paths),
+       [&province_has_railway](const std::vector<std::string>& path) {
+          bool has_railway = false;
+          for (const std::string& province: path)
+          {
+             const auto itr = province_has_railway.find(province);
+             if (itr == province_has_railway.end())
+             {
+                continue;
+             }
+             if (!itr->second)
+             {
+                return false;
+             }
+             has_railway = true;
+          }
+          return has_railway;
+       });
+
+   Log(LogLevel::Info) << fmt::format("\t\t{} of {} Vic3 paths run through states with railways",
+       built_paths.size(),
+       vic3_spline_paths.size());
+   return built_paths;
+}
 
 
 

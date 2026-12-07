@@ -22,6 +22,7 @@ constexpr const char* kBuildingTypeNavalAdministration = "building_naval_adminis
 constexpr const char* kBuildingTypeNavalBase = "building_naval_base";
 constexpr const char* kBuildingTypeOilRig = "building_oil_rig";
 constexpr const char* kBuildingTypePort = "building_port";
+constexpr const char* kBuildingTypeRailway = "building_railway";
 constexpr const char* kBuildingTypeShipyards = "building_shipyards";
 constexpr const char* kBuildingTypeUrbanCenter = "building_urban_center";
 constexpr const char* kBuildingTypeWarMachineIndustry = "building_war_machine_industry";
@@ -39,12 +40,14 @@ class Building
        std::optional<int> state_number,
        GoodsSalesValue goods_sales_value,
        StaffingLevel staffing_level,
-       const std::vector<std::string>& production_methods):
+       const std::vector<std::string>& production_methods,
+       int levels = 0):
        type_(type),
        state_number_(state_number),
        goods_sales_value_(goods_sales_value),
        staffing_level_(staffing_level),
-       production_methods_(production_methods)
+       production_methods_(production_methods),
+       levels_(levels)
    {
    }
    Building(std::string type, std::optional<int> state_number, float goods_sales_value):
@@ -59,6 +62,7 @@ class Building
    [[nodiscard]] float GetGoodsSalesValues() const { return goods_sales_value_.Get(); }
    [[nodiscard]] float GetStaffingLevel() const { return staffing_level_.Get(); }
    [[nodiscard]] const std::vector<std::string>& GetProductionMethods() const { return production_methods_; }
+   [[nodiscard]] int GetLevels() const { return levels_; }
 
    auto operator<=>(const Building& other) const = default;
    bool operator==(const Building& other) const;
@@ -69,6 +73,7 @@ class Building
    GoodsSalesValue goods_sales_value_{0.0F};
    StaffingLevel staffing_level_{0.0F};
    std::vector<std::string> production_methods_;
+   int levels_ = 0;
 };
 
 }  // namespace vic3
