@@ -21,6 +21,7 @@
 namespace
 {
 
+// The Vic3 infrastructure of the state the HoI4 province is in.
 std::optional<float> GetInfrastructureLevel(int province, const hoi4::States& states)
 {
    const auto state_itr = states.province_to_state_id_map.find(province);
@@ -38,6 +39,7 @@ std::optional<float> GetInfrastructureLevel(int province, const hoi4::States& st
 }
 
 
+// The average Vic3 infrastructure along a railway, which decides its level.
 float DeterminePathDevelopment(const std::vector<int>& provinces, const hoi4::States& states)
 {
    float total_development = 0.F;
@@ -54,6 +56,8 @@ float DeterminePathDevelopment(const std::vector<int>& provinces, const hoi4::St
 }
 
 
+// Where a railway has to find its own way (to fill gaps in a Vic3 path or to reach a victory point or naval base), it
+// prefers easy terrain.
 constexpr float kUrbanCost = 1.F;
 constexpr float kPlainsCost = 2.F;
 constexpr float kForestCost = 3.F;
@@ -103,6 +107,7 @@ float GetCostForTerrainType(std::string_view terrain_type)
 }
 
 
+// Straight-line distance between the centers of two HoI4 provinces.
 double GetDistanceBetweenProvinces(const std::string& province_one,
     const std::string& province_two,
     const maps::MapData& hoi4_map_data)
@@ -125,6 +130,7 @@ double GetDistanceBetweenProvinces(const std::string& province_one,
 }
 
 
+// The cost of extending a railway from one province to its neighbor: terrain cost times distance.
 double DeterminePathCost(const maps::ProvinceDefinitions& hoi4_province_definitions,
     const std::string& neighbor_number,
     const std::string& last_province,
@@ -150,6 +156,7 @@ double DeterminePathCost(const maps::ProvinceDefinitions& hoi4_province_definiti
 }
 
 
+// Extends a railway being searched for into each allowed land neighbor of its last province.
 void FindNextPaths(const hoi4::PossiblePath& possible_railway_path,
     const maps::MapData& hoi4_map_data,
     const maps::ProvinceDefinitions& hoi4_province_definitions,
@@ -194,6 +201,7 @@ void FindNextPaths(const hoi4::PossiblePath& possible_railway_path,
 }
 
 
+// A railway that has to find its own way between two provinces may only run through their states.
 std::set<int> DetermineAllowedProvinces(int start_province, int end_province, const hoi4::States& states)
 {
    std::set<int> allowed_provinces;
@@ -227,6 +235,7 @@ struct Endpoints
 };
 
 
+// The cheapest railway between two provinces through the allowed land provinces (cheapest first), if there is one.
 std::optional<hoi4::PossiblePath> FindPath(const Endpoints& endpoints,
     const std::set<int>& allowed_provinces,
     const maps::MapData& hoi4_map_data,
@@ -263,6 +272,7 @@ std::optional<hoi4::PossiblePath> FindPath(const Endpoints& endpoints,
 }
 
 
+// The HoI4 province a Vic3 province on a path becomes. Only provinces in HoI4 states can carry railways.
 std::optional<int> GetHoi4Province(const std::string& vic3_province,
     const std::optional<int>& last_province,
     const mappers::ProvinceMapper& province_mapper,
@@ -301,6 +311,7 @@ std::optional<int> GetHoi4Province(const std::string& vic3_province,
 }
 
 
+// Ends the railway being followed. A railway needs at least two provinces.
 void FinishPath(std::optional<hoi4::PossiblePath>& path, std::vector<hoi4::PossiblePath>& paths)
 {
    if (path && path->GetProvinces().size() > 1)
@@ -384,6 +395,7 @@ std::vector<hoi4::PossiblePath> ConvertSplinePath(const std::vector<std::string>
 }
 
 
+// Step 1: follows every Vic3 path through HoI4 provinces.
 std::vector<hoi4::PossiblePath> ConvertSplinePaths(const std::vector<std::vector<std::string>>& spline_paths,
     const mappers::ProvinceMapper& province_mapper,
     const maps::MapData& hoi4_map_data,
@@ -412,8 +424,8 @@ std::vector<hoi4::PossiblePath> ConvertSplinePaths(const std::vector<std::vector
 }
 
 
-// The province a victory point or naval base ends up in is not always on a Vic3 path, so connect each one to the
-// nearest railway province in its state.
+// Step 2: the province a victory point or naval base ends up in is not always on a Vic3 path, so connect each one to
+// the nearest railway province in its state.
 void ConnectTerminals(const std::set<int>& terminals,
     const hoi4::States& states,
     const maps::MapData& hoi4_map_data,
@@ -466,15 +478,16 @@ void ConnectTerminals(const std::set<int>& terminals,
 }
 
 
+// A connection between two neighboring provinces, the same whichever way it is walked.
 std::pair<int, int> MakeConnection(int province_one, int province_two)
 {
    return std::minmax(province_one, province_two);
 }
 
 
-// Several paths may run through the same provinces. Gather every connection between neighboring provinces once, then
-// cut the network into pieces that run from endpoint to endpoint. Endpoints are the given provinces and every province
-// where the network branches or ends.
+// Step 4: several paths may run through the same provinces. Gather every connection between neighboring provinces once,
+// then cut the network into pieces that run from endpoint to endpoint. Endpoints are the given provinces and every
+// province where the network branches or ends.
 std::vector<hoi4::PossiblePath> CutNetworkAtEndpoints(const std::vector<hoi4::PossiblePath>& all_paths,
     std::set<int> endpoints,
     const hoi4::States& states)
@@ -555,9 +568,9 @@ std::vector<hoi4::PossiblePath> CutNetworkAtEndpoints(const std::vector<hoi4::Po
 }
 
 
-// Keeps only the parts of the network needed to connect the given provinces to each other along the shortest routes.
-// This is an approximate Steiner tree: regions grow outward from every given province, then the cheapest links between
-// regions are taken as in a minimum spanning tree.
+// Step 3: keeps only the parts of the network needed to connect the given provinces to each other along the shortest
+// routes. This is an approximate Steiner tree: regions grow outward from every given province, then the cheapest links
+// between regions are taken as in a minimum spanning tree.
 std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::PossiblePath>& paths,
     const std::set<int>& terminals,
     const maps::MapData& hoi4_map_data)
@@ -681,6 +694,7 @@ std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::Possible
 }
 
 
+// Victory points, capitals among them, are what railways connect.
 std::set<int> GatherVictoryPointLocations(const hoi4::States& hoi4_states)
 {
    std::set<int> victory_point_positions;
@@ -697,6 +711,7 @@ std::set<int> GatherVictoryPointLocations(const hoi4::States& hoi4_states)
 }
 
 
+// Naval bases are connected too, so supplies landed there can move inland.
 std::set<int> GatherNavalBaseLocations(const hoi4::States& hoi4_states)
 {
    std::set<int> naval_base_positions;
@@ -722,6 +737,9 @@ struct RailwayLevelRequirements
 };
 
 
+// Step 5: railway levels are relative to the whole world. The best 1% of railways by Vic3 infrastructure are level 4,
+// the next 3% level 3, the better half level 2, and all others level 1 unless their infrastructure is below a tenth of
+// the average. Level 0 railways are not written out.
 RailwayLevelRequirements DetermineRailwayLevelRequirements(const std::vector<hoi4::PossiblePath>& paths)
 {
    if (paths.empty())
@@ -786,6 +804,8 @@ std::vector<hoi4::Railway> GetRailwaysFromPaths(const std::vector<hoi4::Possible
 }
 
 
+// Step 6: supply nodes go at both ends of every railway, so at victory points, junctions and the ends of lines. Naval
+// bases get none, because a naval base already supplies units in HoI4.
 std::set<int> GetSupplyNodesFromPaths(const std::vector<hoi4::PossiblePath>& paths,
     const std::set<int>& naval_base_locations)
 {
@@ -869,20 +889,28 @@ hoi4::Railways hoi4::ConvertRailways(const std::vector<std::vector<std::string>>
     const States& hoi4_states)
 {
    Log(LogLevel::Info) << "\tCreating railways";
+
+   // 1. follow the Vic3 paths through HoI4 provinces
    std::vector<hoi4::PossiblePath> all_paths =
        ConvertSplinePaths(vic3_spline_paths, province_mapper, hoi4_map_data, hoi4_province_definitions, hoi4_states);
 
+   // 2. railways connect victory points (capitals among them) and naval bases; bring those off the paths onto them
    const std::set<int> vp_locations = GatherVictoryPointLocations(hoi4_states);
    const std::set<int> naval_base_locations = GatherNavalBaseLocations(hoi4_states);
    std::set<int> terminals = naval_base_locations;
    terminals.insert(vp_locations.begin(), vp_locations.end());
    ConnectTerminals(terminals, hoi4_states, hoi4_map_data, hoi4_province_definitions, all_paths);
 
+   // 3. keep only the shortest routes between victory points and naval bases
    const std::vector<hoi4::PossiblePath> trimmed_paths = TrimToTerminals(all_paths, terminals, hoi4_map_data);
-   // join paths that simply continue each other, except where they meet at a victory point or naval base
+
+   // 4. cut the network into railways at victory points, naval bases and junctions, joining what simply continues
    const std::vector<hoi4::PossiblePath> merged_paths = CutNetworkAtEndpoints(trimmed_paths, terminals, hoi4_states);
 
+   // 5. set railway levels from Vic3 infrastructure
    const std::vector<Railway> railways = GetRailwaysFromPaths(merged_paths);
+
+   // 6. railway ends become supply nodes, except at naval bases
    const std::set<int> endpoints = GetSupplyNodesFromPaths(merged_paths, naval_base_locations);
 
    return {.railways = railways, .supply_nodes = endpoints};
