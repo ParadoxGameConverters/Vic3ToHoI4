@@ -41,7 +41,10 @@ TEST(Vic3WorldCountriesCountryImporter, DefaultsAreDefaulted)  // NOLINT(cert-er
    EXPECT_EQ(country.value_or(Country({})).GetLastElection(), std::nullopt);
    EXPECT_EQ(country.value_or(Country({})).GetHeadOfStateId(), 0);
    EXPECT_FALSE(country.value_or(Country({})).IsCivilWarCountry());
-   EXPECT_EQ(country.value_or(Country({})).GetLegitimacy(), 0);
+   EXPECT_EQ(country.value_or(Country({})).GetPopulation(), 0);
+   EXPECT_EQ(country.value_or(Country({})).GetRadicals(), 0);
+   EXPECT_EQ(country.value_or(Country({})).GetLoyalists(), 0);
+   EXPECT_FLOAT_EQ(country.value_or(Country({})).GetPendingCivilWarProgress(), 0.0F);
 }
 
 
@@ -224,7 +227,7 @@ TEST(Vic3WorldCountriesCountryImporter, DeadCountriesAreImported)  // NOLINT(cer
    EXPECT_TRUE(country.value_or(Country({})).IsDead());
 }
 
-TEST(Vic3WorldCountriesCountryImporter, CountersSectionParsed)  // NOLINT(cert-err58-cpp)
+TEST(Vic3WorldCountriesCountryImporter, PopStatisticsCanBeImported)  // NOLINT(cert-err58-cpp)
 {
    CountryImporter country_importer;
 
@@ -232,15 +235,30 @@ TEST(Vic3WorldCountriesCountryImporter, CountersSectionParsed)  // NOLINT(cert-e
    input_one << "={\n";
    input_one << "\tdefinition=\"TAG\"";
    input_one << "\tcapital=12345\n";
-   input_one << "\tcounters={\n";
-   input_one << "\tbuildings=279\n";
-   input_one << "\tlegitimacy=48\n";
+   input_one << "\tpop_statistics={\n";
+   input_one << "\t\tpopulation_lower_strata=1000\n";
+   input_one << "\t\tpopulation_middle_strata=200\n";
+   input_one << "\t\tpopulation_upper_strata=30\n";
+   input_one << "\t\tpopulation_radicals=100\n";
+   input_one << "\t\tpopulation_loyalists=50\n";
+   input_one << "\t\tpopulation_political_participants=400\n";
    input_one << "\t}\n";
    input_one << "}";
    const auto country_one =
        country_importer.ImportCountry(144, input_one, {{"TAG", commonItems::Color(std::array{1, 2, 3})}});
 
-   EXPECT_EQ(country_one.value_or(Country({})).GetLegitimacy(), 48);
+   EXPECT_EQ(country_one.value_or(Country({})).GetPopulation(), 1230);
+   EXPECT_EQ(country_one.value_or(Country({})).GetRadicals(), 100);
+   EXPECT_EQ(country_one.value_or(Country({})).GetLoyalists(), 50);
+}
+
+
+TEST(Vic3WorldCountriesCountryImporter, PendingCivilWarProgressCanBeSet)  // NOLINT(cert-err58-cpp)
+{
+   Country country({});
+   country.SetPendingCivilWarProgress(0.75F);
+
+   EXPECT_FLOAT_EQ(country.GetPendingCivilWarProgress(), 0.75F);
 }
 
 

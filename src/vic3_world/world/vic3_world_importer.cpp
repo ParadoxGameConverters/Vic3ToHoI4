@@ -46,6 +46,7 @@
 #include "src/vic3_world/states/vic3_state.h"
 #include "src/vic3_world/states/vic3_states_importer.h"
 #include "src/vic3_world/technology/vic3_technology_importer.h"
+#include "src/vic3_world/wars/civil_wars_importer.h"
 #include "src/vic3_world/wars/wars_importer.h"
 
 
@@ -418,6 +419,19 @@ void ApplySubjectRelationships(const std::map<int, vic3::Pact>& pacts, std::map<
 }
 
 
+void AssignPendingCivilWarsToCountries(const std::map<int, float>& pending_civil_wars,
+    std::map<int, vic3::Country>& countries)
+{
+   for (const auto& [country_number, progress]: pending_civil_wars)
+   {
+      if (auto country_itr = countries.find(country_number); country_itr != countries.end())
+      {
+         country_itr->second.SetPendingCivilWarProgress(progress);
+      }
+   }
+}
+
+
 std::map<std::string, int> MapCountryTagsToId(std::map<int, vic3::Country>& countries)
 {
    std::map<std::string, int> tag_to_id_map;
@@ -538,6 +552,7 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    std::vector<CombatUnit> combat_units;
    std::map<int64_t, std::string> ship_versions;
    std::map<int64_t, std::vector<int64_t>> fleets_with_ship_versions;
+   std::map<int, float> pending_civil_wars;
 
    commonItems::parser save_parser;
    save_parser.registerKeyword("playthrough_id", [&world_options](std::istream& input_stream) {
@@ -606,6 +621,9 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    save_parser.registerKeyword("diplomatic_plays", [&world_options](std::istream& input_stream) {
       world_options.wars = ImportWars(input_stream);
    });
+   save_parser.registerKeyword("civil_war", [&pending_civil_wars](std::istream& input_stream) {
+      pending_civil_wars = ImportPendingCivilWars(input_stream);
+   });
    save_parser.registerKeyword("ship_templates_manager", [&ship_versions](std::istream& input_stream) {
       ship_versions = ImportShipVersions(input_stream);
    });
@@ -647,6 +665,7 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
        world_options.countries);
    ProgressManager::AddProgress(1);
    ApplySubjectRelationships(world_options.pacts, world_options.countries);
+   AssignPendingCivilWarsToCountries(pending_civil_wars, world_options.countries);
    ProgressManager::AddProgress(1);
    vic3::IdeologiesImporter ideologies_importer;
    world_options.ideologies = ideologies_importer.ImportIdeologies(mod_filesystem);

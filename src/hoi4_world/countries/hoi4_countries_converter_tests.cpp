@@ -293,6 +293,7 @@ TEST(Hoi4worldCountriesCountriesConverter, CountriesAreConverted)  // NOLINT(cer
                                     .spy_ids = {4},
                                     .starting_research_slots = 3,
                                     .units = {},
+                                    .stability = 0.3F,
                                     .convoys = 100,
                                     .task_forces = expected_task_forces,
                                 })),
@@ -314,6 +315,7 @@ TEST(Hoi4worldCountriesCountriesConverter, CountriesAreConverted)  // NOLINT(cer
                    .character_ids = {2},
                    .starting_research_slots = 3,
                    .units = {},
+                   .stability = 0.3F,
                    .convoys = 11,
                    .task_forces = {},
                }))));

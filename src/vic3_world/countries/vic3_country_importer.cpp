@@ -125,16 +125,22 @@ vic3::CountryImporter::CountryImporter()
       options_.is_dead = commonItems::getString(input_stream) == "yes";
    });
 
-   /// ---- counters parser ----
+   /// ---- pop statistics parser ----
 
-   counters_parser_.registerKeyword("legitimacy", [this](std::istream& input_stream) {
-      options_.legitimacy = commonItems::getInt(input_stream);
+   pop_statistics_parser_.registerRegex("population_(lower|middle|upper)_strata",
+       [this]([[maybe_unused]] const std::string& unused, std::istream& input_stream) {
+          options_.population += static_cast<int64_t>(commonItems::getDouble(input_stream));
+       });
+   pop_statistics_parser_.registerKeyword("population_radicals", [this](std::istream& input_stream) {
+      options_.radicals = static_cast<int64_t>(commonItems::getDouble(input_stream));
    });
+   pop_statistics_parser_.registerKeyword("population_loyalists", [this](std::istream& input_stream) {
+      options_.loyalists = static_cast<int64_t>(commonItems::getDouble(input_stream));
+   });
+   pop_statistics_parser_.IgnoreUnregisteredItems();
 
-   counters_parser_.IgnoreUnregisteredItems();
-
-   country_parser_.registerKeyword("counters", [this](std::istream& input_stream) {
-      counters_parser_.parseStream(input_stream);
+   country_parser_.registerKeyword("pop_statistics", [this](std::istream& input_stream) {
+      pop_statistics_parser_.parseStream(input_stream);
    });
 
    country_parser_.IgnoreUnregisteredItems();

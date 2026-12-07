@@ -203,6 +203,7 @@ TEST(Hoi4worldWorldHoi4worldconverter, CountriesAreConverted)  // NOLINT(cert-er
                                     .tank_variants = expected_tank_variants_one,
                                     .character_ids = {1},
                                     .starting_research_slots = 3,
+                                    .stability = 0.3F,
                                 })),
            testing::Pair("TWO",
                Country(CountryOptions{
@@ -218,6 +219,7 @@ TEST(Hoi4worldWorldHoi4worldconverter, CountriesAreConverted)  // NOLINT(cert-er
                    .character_ids = {3},
                    .spy_ids = {2},
                    .starting_research_slots = 3,
+                   .stability = 0.3F,
                }))));
 }
 
