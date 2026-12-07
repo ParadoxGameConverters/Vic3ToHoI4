@@ -5,9 +5,10 @@
 #include <external/stb/stb_image.h>
 
 #include <algorithm>
+#include <array>
+#include <bit>
 #include <cmath>
 #include <cstdint>
-#include <cstring>
 #include <fstream>
 #include <iterator>
 #include <map>
@@ -115,9 +116,9 @@ class BinaryReader
       {
          throw std::runtime_error("Unexpected end of spline network.");
       }
-      T value;
-      std::memcpy(&value, &data_[position], sizeof(T));
-      return value;
+      std::array<char, sizeof(T)> bytes{};
+      std::copy_n(data_.begin() + static_cast<std::ptrdiff_t>(position), sizeof(T), bytes.begin());
+      return std::bit_cast<T>(bytes);
    }
 
    template <typename T>
@@ -133,21 +134,31 @@ class BinaryReader
 };
 
 
-// Parses items until the end of the current block (or of the file) into node.
-void ParseBlock(BinaryReader& reader, Node& node)
+// Parses the whole file into a tree of nodes.
+Node ParseNetwork(BinaryReader& reader)
 {
+   Node root;
+
+   // the blocks that are open, innermost last. A node only gains children while it is innermost, so these pointers
+   // stay valid.
+   std::vector<Node*> open_nodes{&root};
    while (!reader.AtEnd())
    {
+      Node& node = *open_nodes.back();
+
       const uint16_t token = reader.ReadToken();
       if (token == kCloseToken)
       {
-         return;
+         if (open_nodes.size() == 1)
+         {
+            break;
+         }
+         open_nodes.pop_back();
+         continue;
       }
       if (token == kOpenToken)
       {
-         Node child;
-         ParseBlock(reader, child);
-         node.children.push_back(std::move(child));
+         open_nodes.push_back(&node.children.emplace_back());
          continue;
       }
       if (const std::optional<double> value = reader.ReadValue(token); value)
@@ -156,22 +167,23 @@ void ParseBlock(BinaryReader& reader, Node& node)
          continue;
       }
 
-      Node child{.key = token};
+      Node& child = node.children.emplace_back(Node{.key = token});
       if (reader.PeekToken() == kEqualsToken)
       {
          reader.ReadToken();
          const uint16_t value_token = reader.ReadToken();
          if (value_token == kOpenToken)
          {
-            ParseBlock(reader, child);
+            open_nodes.push_back(&child);
          }
          else if (const std::optional<double> value = reader.ReadValue(value_token); value)
          {
             child.values.push_back(*value);
          }
       }
-      node.children.push_back(std::move(child));
    }
+
+   return root;
 }
 
 
@@ -277,7 +289,7 @@ class ProvinceImage
       const int y = std::clamp(height_ - 1 - static_cast<int>(std::floor(point.y)), 0, height_ - 1);
       const int pixel = (y * width_) + x;
       return fmt::format("x{:0>2X}{:0>2X}{:0>2X}",
-          data_[(pixel * depth_) + 0],
+          data_[pixel * depth_],
           data_[(pixel * depth_) + 1],
           data_[(pixel * depth_) + 2]);
    }
@@ -311,8 +323,7 @@ std::vector<std::vector<vic3::ProvinceId>> vic3::ImportSplineNetwork(const commo
    std::ifstream spline_network_file(*spline_network_path, std::ios::binary);
    BinaryReader reader{
        std::vector<char>{std::istreambuf_iterator<char>(spline_network_file), std::istreambuf_iterator<char>()}};
-   Node root;
-   ParseBlock(reader, root);
+   const Node root = ParseNetwork(reader);
 
    const ProvinceImage province_image(*provinces_path);
    std::vector<std::vector<ProvinceId>> province_paths;

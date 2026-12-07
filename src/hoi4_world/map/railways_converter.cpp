@@ -418,10 +418,9 @@ void ConnectTerminals(const std::set<int>& terminals,
     std::vector<hoi4::PossiblePath>& paths)
 {
    std::set<int> network_provinces;
-   for (const hoi4::PossiblePath& path: paths)
-   {
+   std::ranges::for_each(paths, [&network_provinces](const hoi4::PossiblePath& path) {
       network_provinces.insert(path.GetProvinces().begin(), path.GetProvinces().end());
-   }
+   });
 
    for (const int terminal: terminals)
    {
