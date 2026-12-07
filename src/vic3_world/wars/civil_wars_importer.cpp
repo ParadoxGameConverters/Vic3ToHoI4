@@ -6,68 +6,8 @@
 #include <external/commonItems/ParserHelpers.h>
 #include <external/fmt/include/fmt/format.h>
 
-#include <optional>
+#include "src/vic3_world/wars/civil_war_importer.h"
 
-
-
-namespace
-{
-
-// civil wars that have not yet broken out have no uprisen country
-constexpr unsigned long long kNoUprisenCountry = 4294967295;
-
-// country references in civil wars may carry extra data in their high bits
-constexpr unsigned long long kCountryIdMask = 0xFFFFFF;
-
-
-struct PendingCivilWar
-{
-   int origin_country = 0;
-   float progress = 0.0F;
-};
-
-
-class CivilWarImporter
-{
-  public:
-   CivilWarImporter()
-   {
-      civil_war_parser_.registerKeyword("origin_country", [this](std::istream& input_stream) {
-         origin_country_ = static_cast<int>(commonItems::getULlong(input_stream) & kCountryIdMask);
-      });
-      civil_war_parser_.registerKeyword("uprisen_country", [this](std::istream& input_stream) {
-         is_pending_ = commonItems::getULlong(input_stream) == kNoUprisenCountry;
-      });
-      civil_war_parser_.registerKeyword("progress", [this](std::istream& input_stream) {
-         progress_ = static_cast<float>(commonItems::getDouble(input_stream));
-      });
-      civil_war_parser_.IgnoreUnregisteredItems();
-   }
-
-   // Returns the civil war if it has not yet broken out
-   std::optional<PendingCivilWar> ImportCivilWar(std::istream& input_stream)
-   {
-      origin_country_.reset();
-      is_pending_ = true;
-      progress_ = 0.0F;
-      civil_war_parser_.parseStream(input_stream);
-
-      if (!origin_country_ || !is_pending_)
-      {
-         return std::nullopt;
-      }
-      return PendingCivilWar{.origin_country = *origin_country_, .progress = progress_};
-   }
-
-  private:
-   commonItems::parser civil_war_parser_;
-
-   std::optional<int> origin_country_;
-   bool is_pending_ = true;
-   float progress_ = 0.0F;
-};
-
-}  // namespace
 
 
 std::map<int, float> vic3::ImportPendingCivilWars(std::istream& input_stream)
