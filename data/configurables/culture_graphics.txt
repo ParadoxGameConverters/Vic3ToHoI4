@@ -437,7 +437,7 @@ ethnicities = { african african_diaspora central_african east_african }
 
 #WIP(2)
 asian_group = {
-ethnicities = { asian central_asian circumpolar polynesian south_east_asian }
+ethnicities = { asian asian_east central_asian circumpolar polynesian south_east_asian }
 
     army_portraits = {
         GFX_Portrait_Asia_Generic_land_1
