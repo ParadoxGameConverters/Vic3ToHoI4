@@ -60,6 +60,53 @@ std::optional<commonItems::LocalizationBlock> GetAdjectiveLocalizationBlock(cons
 }
 
 
+std::optional<commonItems::LocalizationBlock> GetPrimaryCultureLocalizationBlock(const vic3::Country& country,
+    const commonItems::LocalizationDatabase& vic3_localizations)
+{
+   for (const std::string& culture: country.GetPrimaryCultures())
+   {
+      if (const auto culture_block = vic3_localizations.GetLocalizationBlock(culture); culture_block.has_value())
+      {
+         return culture_block;
+      }
+   }
+
+   return std::nullopt;
+}
+
+
+// Dynamic countries (such as revolutionaries) can lack both a localized definition and a dynamic name. Build a name
+// like "French Anarchist Commune" from their primary culture and government so every country gets a real name.
+std::optional<commonItems::LocalizationBlock> BuildFallbackNameBlock(const vic3::Country& country,
+    const commonItems::LocalizationDatabase& vic3_localizations)
+{
+   const std::optional<commonItems::LocalizationBlock> culture_block =
+       GetPrimaryCultureLocalizationBlock(country, vic3_localizations);
+   const std::optional<commonItems::LocalizationBlock> government_block =
+       GetLocalizationBlock(country.GetGovernment(), vic3_localizations);
+   if (!government_block.has_value())
+   {
+      return culture_block;
+   }
+   if (!culture_block.has_value())
+   {
+      return government_block;
+   }
+
+   commonItems::LocalizationBlock name_block = *culture_block;
+   // NOLINTBEGIN
+   // bugprone-easily-swappable-parameters: The parameters are defined in commonItems
+   name_block.ModifyForEveryLanguage(*government_block,
+       [](const std::string& culture_localization,
+           const std::string& government_localization,
+           [[maybe_unused]] const std::string& language) {
+          return fmt::format("{} {}", culture_localization, government_localization);
+       });
+   // NOLINTEND
+   return name_block;
+}
+
+
 using Placeholder = NamedType<std::string, struct PlaceholderParameter>;
 using BaseLocalization = NamedType<std::string, struct BaseLocalizationParameter>;
 using ModifyingLocalization = NamedType<std::string, struct ModifyingLocalizationParameter>;
@@ -213,6 +260,18 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
       {
          name_block = *country_localization_block;
       }
+      else if (const std::optional<commonItems::LocalizationBlock> fallback_name_block =
+                   BuildFallbackNameBlock(vic3_country, vic3_localizations);
+          fallback_name_block.has_value())
+      {
+         name_block = *fallback_name_block;
+      }
+      else
+      {
+         Log(LogLevel::Warning) << fmt::format("Could not find a name for {} ({}).", hoi4_country, vic3_country_tag);
+      }
+
+      const commonItems::LocalizationBlock unprefixed_name_block = name_block;
 
       if (vic3_country.GetUseOverlordPrefix() && overlord_adjective_block.has_value())
       {
@@ -294,6 +353,16 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
       else if (adjective_localization_block.has_value())
       {
          adjective_block = *adjective_localization_block;
+      }
+      else if (const std::optional<commonItems::LocalizationBlock> culture_block =
+                   GetPrimaryCultureLocalizationBlock(vic3_country, vic3_localizations);
+          culture_block.has_value())
+      {
+         adjective_block = *culture_block;
+      }
+      else
+      {
+         adjective_block = unprefixed_name_block;
       }
 
       if (vic3_country.GetUseOverlordPrefix() && overlord_adjective_block.has_value())

@@ -91,6 +91,9 @@ vic3::CountryImporter::CountryImporter()
    country_parser_.registerKeyword("country_type", [this](std::istream& input_stream) {
       options_.country_type = commonItems::getString(input_stream);
    });
+   country_parser_.registerKeyword("government", [this](std::istream& input_stream) {
+      options_.government = commonItems::getString(input_stream);
+   });
    country_parser_.registerKeyword("tax_level", [this](std::istream& input_stream) {
       options_.tax_level = ParseBudgetLevel(commonItems::getString(input_stream));
    });

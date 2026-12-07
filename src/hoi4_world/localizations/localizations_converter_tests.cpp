@@ -262,6 +262,124 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, DynamicCountryLocalizationsCa
 }
 
 
+// NOLINTNEXTLINE(cert-err58-cpp)
+TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesAreNamedFromCultureAndGovernment)
+{
+   commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});
+   commonItems::LocalizationBlock culture_block("french", "english");
+   culture_block.ModifyLocalization("english", "French");
+   culture_block.ModifyLocalization("spanish", "Francés");
+   vic3_localizations.AddOrModifyLocalizationBlock("french", culture_block);
+   commonItems::LocalizationBlock government_block("gov_anarchist_commune", "english");
+   government_block.ModifyLocalization("english", "Anarchist Commune");
+   government_block.ModifyLocalization("spanish", "Comuna Anarquista");
+   vic3_localizations.AddOrModifyLocalizationBlock("gov_anarchist_commune", government_block);
+
+   const Localizations hoi4_localizations = ConvertLocalizations(vic3_localizations,
+       {
+           {1, "Z01"},
+       },
+       {},
+       {},
+       mappers::ProvinceMapper({}, {}),
+       {
+           {1, vic3::Country({.tag = "D01", .government = "gov_anarchist_commune", .primary_cultures = {"french"}})},
+       },
+       {},
+       {},
+       {});
+
+   const std::optional<commonItems::LocalizationBlock> name_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01");
+   EXPECT_THAT(name_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "French Anarchist Commune"),
+           testing::Pair("spanish", "Francés Comuna Anarquista")));
+
+   const std::optional<commonItems::LocalizationBlock> def_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01_DEF");
+   EXPECT_THAT(def_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "French Anarchist Commune"),
+           testing::Pair("spanish", "Francés Comuna Anarquista")));
+
+   const std::optional<commonItems::LocalizationBlock> adjective_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01_ADJ");
+   EXPECT_THAT(adjective_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "French"), testing::Pair("spanish", "Francés")));
+}
+
+
+// NOLINTNEXTLINE(cert-err58-cpp)
+TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesWithoutGovernmentAreNamedFromCulture)
+{
+   commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});
+   commonItems::LocalizationBlock culture_block("french", "english");
+   culture_block.ModifyLocalization("english", "French");
+   culture_block.ModifyLocalization("spanish", "Francés");
+   vic3_localizations.AddOrModifyLocalizationBlock("french", culture_block);
+
+   const Localizations hoi4_localizations = ConvertLocalizations(vic3_localizations,
+       {
+           {1, "Z01"},
+       },
+       {},
+       {},
+       mappers::ProvinceMapper({}, {}),
+       {
+           {1, vic3::Country({.tag = "D01", .government = "gov_missing", .primary_cultures = {"french"}})},
+       },
+       {},
+       {},
+       {});
+
+   const std::optional<commonItems::LocalizationBlock> name_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01");
+   EXPECT_THAT(name_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "French"), testing::Pair("spanish", "Francés")));
+
+   const std::optional<commonItems::LocalizationBlock> adjective_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01_ADJ");
+   EXPECT_THAT(adjective_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "French"), testing::Pair("spanish", "Francés")));
+}
+
+
+// NOLINTNEXTLINE(cert-err58-cpp)
+TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesWithoutCultureAreNamedFromGovernment)
+{
+   commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});
+   commonItems::LocalizationBlock government_block("gov_anarchist_commune", "english");
+   government_block.ModifyLocalization("english", "Anarchist Commune");
+   government_block.ModifyLocalization("spanish", "Comuna Anarquista");
+   vic3_localizations.AddOrModifyLocalizationBlock("gov_anarchist_commune", government_block);
+
+   const Localizations hoi4_localizations = ConvertLocalizations(vic3_localizations,
+       {
+           {1, "Z01"},
+       },
+       {},
+       {},
+       mappers::ProvinceMapper({}, {}),
+       {
+           {1, vic3::Country({.tag = "D01", .government = "gov_anarchist_commune"})},
+       },
+       {},
+       {},
+       {});
+
+   const std::optional<commonItems::LocalizationBlock> name_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01");
+   EXPECT_THAT(name_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Anarchist Commune"),
+           testing::Pair("spanish", "Comuna Anarquista")));
+
+   const std::optional<commonItems::LocalizationBlock> adjective_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01_ADJ");
+   EXPECT_THAT(adjective_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Anarchist Commune"),
+           testing::Pair("spanish", "Comuna Anarquista")));
+}
+
+
 TEST(Hoi4worldLocalizationsLocalizationsconverter, NoStateNameMappingsNoStateLocalizations)  // NOLINT(cert-err58-cpp)
 {
    commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});

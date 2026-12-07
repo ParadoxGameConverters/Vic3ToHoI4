@@ -45,6 +45,7 @@ struct CountryOptions
    std::set<int> owned_states;
    std::optional<int> capital_state;
    std::string country_type;
+   std::optional<std::string> government;
    bool is_civil_war = false;
    std::set<std::string> active_laws;
    std::set<int> primary_culture_ids;
@@ -88,6 +89,7 @@ class Country
        owned_states_(std::move(options.owned_states)),
        capital_state_(options.capital_state),
        country_type_(std::move(options.country_type)),
+       government_(std::move(options.government)),
        is_civil_war_(options.is_civil_war),
        active_laws_(std::move(options.active_laws)),
        primary_cultures_(std::move(options.primary_cultures)),
@@ -121,6 +123,7 @@ class Country
    [[nodiscard]] bool IsRecognized() const { return !IsDecentralized() && country_type_ != "unrecognized"; }
    // are these rebels
    [[nodiscard]] bool IsCivilWarCountry() const { return is_civil_war_; }
+   [[nodiscard]] const std::optional<std::string>& GetGovernment() const { return government_; }
    [[nodiscard]] const std::set<std::string>& GetActiveLaws() const { return active_laws_; }
    [[nodiscard]] const std::set<std::string>& GetPrimaryCultures() const { return primary_cultures_; }
    [[nodiscard]] const std::set<int>& GetPrimaryCultureIds() const { return primary_culture_ids_; }
@@ -171,6 +174,7 @@ class Country
    std::set<int> owned_states_;
    std::optional<int> capital_state_;
    std::string country_type_;
+   std::optional<std::string> government_;
    bool is_civil_war_;
    std::set<std::string> active_laws_;
    std::set<std::string> primary_cultures_;
