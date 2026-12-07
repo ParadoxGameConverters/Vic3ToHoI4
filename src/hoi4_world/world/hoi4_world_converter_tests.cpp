@@ -760,6 +760,7 @@ TEST(Hoi4worldWorldHoi4worldconverter, RailwaysAreCreated)  // NOLINT(cert-err58
                {"state", vic3_state_region},
            },
        .province_definitions = province_definitions,
+       .spline_paths = {{"x000001", "x000002", "x000003"}},
        .buildings = vic3::Buildings(buildings)});
 
    const mappers::WorldMapper world_mapper = mappers::WorldMapperBuilder::CreateNullMapper()
