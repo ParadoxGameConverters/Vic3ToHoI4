@@ -26,7 +26,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, NoCountryMappingsNoCountryLoc
 
 
    const Localizations hoi4_localizations =
-       ConvertLocalizations(vic3_localizations, {}, {}, {}, mappers::ProvinceMapper({}, {}), {}, {}, {}, {});
+       ConvertLocalizations(vic3_localizations, {}, {}, {}, mappers::ProvinceMapper({}, {}), {}, {}, {}, {}, {});
 
    EXPECT_EQ(hoi4_localizations.GetCountryLocalizations().size(), 0);
 }
@@ -45,6 +45,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, NoVic3LocalizationsNoHoi4Coun
        {},
        {},
        mappers::ProvinceMapper({}, {}),
+       {},
        {},
        {},
        {},
@@ -87,6 +88,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, CountryLocalizationsCanBeConv
            {1, vic3::Country({.tag = "VIC"})},
            {2, vic3::Country({.tag = "TWO"})},
        },
+       {},
        {},
        {},
        {});
@@ -204,6 +206,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, DynamicCountryLocalizationsCa
        },
        {},
        {},
+       {},
        {});
 
    const std::optional<commonItems::LocalizationBlock> hoi_localization_block =
@@ -263,6 +266,63 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, DynamicCountryLocalizationsCa
 
 
 // NOLINTNEXTLINE(cert-err58-cpp)
+TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesAreNamedFromCapitalState)
+{
+   commonItems::LocalizationDatabase vic3_localizations("english", {"german"});
+   commonItems::LocalizationBlock state_block("STATE_WESTERN_SERBIA", "english");
+   state_block.ModifyLocalization("english", "Western Serbia");
+   state_block.ModifyLocalization("german", "Westserbien");
+   vic3_localizations.AddOrModifyLocalizationBlock("STATE_WESTERN_SERBIA", state_block);
+   commonItems::LocalizationBlock culture_block("serb", "english");
+   culture_block.ModifyLocalization("english", "Serbian");
+   culture_block.ModifyLocalization("german", "Serbisch");
+   vic3_localizations.AddOrModifyLocalizationBlock("serb", culture_block);
+   commonItems::LocalizationBlock government_block("gov_council_republic", "english");
+   government_block.ModifyLocalization("english", "Council Republic");
+   government_block.ModifyLocalization("german", "Räterepublik");
+   vic3_localizations.AddOrModifyLocalizationBlock("gov_council_republic", government_block);
+
+   const Localizations hoi4_localizations = ConvertLocalizations(vic3_localizations,
+       {
+           {1, "Z01"},
+       },
+       {},
+       {},
+       mappers::ProvinceMapper({}, {}),
+       {
+           {1,
+               vic3::Country({.tag = "D01",
+                   .capital_state = 830,
+                   .government = "gov_council_republic",
+                   .primary_cultures = {"serb"}})},
+       },
+       {},
+       {},
+       {},
+       {
+           {830, vic3::State({.id = 830, .region = "STATE_WESTERN_SERBIA"})},
+       });
+
+   const std::optional<commonItems::LocalizationBlock> name_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01");
+   EXPECT_THAT(name_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Western Serbia"),
+           testing::Pair("german", "Westserbien")));
+
+   const std::optional<commonItems::LocalizationBlock> def_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01_DEF");
+   EXPECT_THAT(def_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Western Serbia"),
+           testing::Pair("german", "Westserbien")));
+
+   const std::optional<commonItems::LocalizationBlock> adjective_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("Z01_ADJ");
+   EXPECT_THAT(adjective_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Serbian"), testing::Pair("german", "Serbisch")));
+}
+
+
+// NOLINTNEXTLINE(cert-err58-cpp)
 TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesAreNamedFromCultureAndGovernment)
 {
    commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});
@@ -285,6 +345,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesAreNamedF
        {
            {1, vic3::Country({.tag = "D01", .government = "gov_anarchist_commune", .primary_cultures = {"french"}})},
        },
+       {},
        {},
        {},
        {});
@@ -329,6 +390,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesWithoutGo
        },
        {},
        {},
+       {},
        {});
 
    const std::optional<commonItems::LocalizationBlock> name_block =
@@ -364,6 +426,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesWithoutCu
        },
        {},
        {},
+       {},
        {});
 
    const std::optional<commonItems::LocalizationBlock> name_block =
@@ -394,7 +457,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, NoStateNameMappingsNoStateLoc
 
 
    const Localizations hoi4_localizations =
-       ConvertLocalizations(vic3_localizations, {}, {}, {}, mappers::ProvinceMapper({}, {}), {}, {}, {}, {});
+       ConvertLocalizations(vic3_localizations, {}, {}, {}, mappers::ProvinceMapper({}, {}), {}, {}, {}, {}, {});
 
    EXPECT_EQ(hoi4_localizations.GetStateLocalizations().size(), 0);
 }
@@ -413,6 +476,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, NoVic3LocalizationsNoHoi4Stat
        },
        {},
        mappers::ProvinceMapper({}, {}),
+       {},
        {},
        {},
        {},
@@ -442,6 +506,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, StateLocalizationsCanBeConver
        },
        {},
        mappers::ProvinceMapper({}, {}),
+       {},
        {},
        {},
        {},
@@ -484,6 +549,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, NoRegionsNoVictoryPointLocali
        {},
        {},
        {},
+       {},
        {});
 
    EXPECT_EQ(hoi4_localizations.GetVictoryPointLocalizations().size(), 0);
@@ -515,6 +581,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, NoSignificantProvincesNoVicto
                {"x2468AC", {2}},
            },
            {}),
+       {},
        {},
        {},
        {},
@@ -554,6 +621,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, VictoryPointLocalizationsCanB
        {},
        {},
        {},
+       {},
        {});
 
    const std::optional<commonItems::LocalizationBlock> one_localization_block =
@@ -590,6 +658,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, SkippedVictoryPointLocalizati
        {},
        {},
        {},
+       {},
        {});
 
    std::cout.rdbuf(cout_buffer);
@@ -622,6 +691,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, CharacterLocalizationsCanBeCo
        {
            {1, vic3::Character({.first_name = "Doug", .last_name = "Romney1"})},
        },
+       {},
        {},
        {});
 
@@ -680,7 +750,8 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, IdeaLocalizationsCanBeConvert
        {
            {1, character_one},
            {2, character_two},
-       });
+       },
+       {});
 
    EXPECT_EQ(hoi4_localizations.GetIdeaLocalizations().size(), 4);
 

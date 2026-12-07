@@ -75,11 +75,39 @@ std::optional<commonItems::LocalizationBlock> GetPrimaryCultureLocalizationBlock
 }
 
 
-// Dynamic countries (such as revolutionaries) can lack both a localized definition and a dynamic name. Build a name
+std::optional<commonItems::LocalizationBlock> GetCapitalLocalizationBlock(const vic3::Country& country,
+    const commonItems::LocalizationDatabase& vic3_localizations,
+    const std::map<int, vic3::State>& vic3_states)
+{
+   if (!country.GetCapitalState().has_value())
+   {
+      return std::nullopt;
+   }
+
+   const auto state_itr = vic3_states.find(*country.GetCapitalState());
+   if (state_itr == vic3_states.end())
+   {
+      return std::nullopt;
+   }
+
+   return vic3_localizations.GetLocalizationBlock(state_itr->second.GetRegion());
+}
+
+
+// Dynamic countries (such as successful revolutionaries) can lack both a localized definition and a dynamic name.
+// Vic3 names them after their capital state (e.g. "Western Serbia"), so do the same. Without a capital, build a name
 // like "French Anarchist Commune" from their primary culture and government so every country gets a real name.
 std::optional<commonItems::LocalizationBlock> BuildFallbackNameBlock(const vic3::Country& country,
-    const commonItems::LocalizationDatabase& vic3_localizations)
+    const commonItems::LocalizationDatabase& vic3_localizations,
+    const std::map<int, vic3::State>& vic3_states)
 {
+   if (std::optional<commonItems::LocalizationBlock> capital_block =
+           GetCapitalLocalizationBlock(country, vic3_localizations, vic3_states);
+       capital_block.has_value())
+   {
+      return capital_block;
+   }
+
    const std::optional<commonItems::LocalizationBlock> culture_block =
        GetPrimaryCultureLocalizationBlock(country, vic3_localizations);
    const std::optional<commonItems::LocalizationBlock> government_block =
@@ -167,7 +195,8 @@ std::string OverlordModificationFunction(const BaseLocalization& base_localizati
 commonItems::LocalizationDatabase ConvertCountryLocalizations(
     const commonItems::LocalizationDatabase& vic3_localizations,
     const std::map<int, std::string>& country_mappings,
-    const std::map<int, vic3::Country>& vic3_countries)
+    const std::map<int, vic3::Country>& vic3_countries,
+    const std::map<int, vic3::State>& vic3_states)
 {
    commonItems::LocalizationDatabase country_localizations("english",
        {"braz_por", "french", "german", "japanese", "polish", "russian", "spanish"});
@@ -261,7 +290,7 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
          name_block = *country_localization_block;
       }
       else if (const std::optional<commonItems::LocalizationBlock> fallback_name_block =
-                   BuildFallbackNameBlock(vic3_country, vic3_localizations);
+                   BuildFallbackNameBlock(vic3_country, vic3_localizations, vic3_states);
                fallback_name_block.has_value())
       {
          name_block = *fallback_name_block;
@@ -692,11 +721,12 @@ hoi4::Localizations hoi4::ConvertLocalizations(const commonItems::LocalizationDa
     const std::map<int, vic3::Country>& vic3_countries,
     const std::map<int, vic3::Character>& vic3_characters,
     const std::map<std::string, hoi4::Country>& hoi4_countries,
-    const std::map<int, hoi4::Character>& hoi4_characters)
+    const std::map<int, hoi4::Character>& hoi4_characters,
+    const std::map<int, vic3::State>& vic3_states)
 {
    Log(LogLevel::Info) << "\tConverting localizations";
    commonItems::LocalizationDatabase country_localizations =
-       ConvertCountryLocalizations(vic3_localizations, country_mappings, vic3_countries);
+       ConvertCountryLocalizations(vic3_localizations, country_mappings, vic3_countries, vic3_states);
    commonItems::LocalizationDatabase state_localizations =
        ConvertStateLocalizations(vic3_localizations, hoi4_state_names_to_vic3_state_names);
    commonItems::LocalizationDatabase victory_point_localizations =

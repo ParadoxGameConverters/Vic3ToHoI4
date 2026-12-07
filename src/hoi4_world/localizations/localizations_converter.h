@@ -13,6 +13,7 @@
 #include "src/vic3_world/characters/vic3_character.h"
 #include "src/vic3_world/countries/vic3_country.h"
 #include "src/vic3_world/states/state_region.h"
+#include "src/vic3_world/states/vic3_state.h"
 
 
 
@@ -27,7 +28,8 @@ Localizations ConvertLocalizations(const commonItems::LocalizationDatabase& vic3
     const std::map<int, vic3::Country>& vic3_countries,
     const std::map<int, vic3::Character>& vic3_characters,
     const std::map<std::string, hoi4::Country>& hoi4_countries,
-    const std::map<int, hoi4::Character>& hoi4_characters);
+    const std::map<int, hoi4::Character>& hoi4_characters,
+    const std::map<int, vic3::State>& vic3_states);
 
 }  // namespace hoi4
 
