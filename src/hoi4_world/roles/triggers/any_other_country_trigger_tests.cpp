@@ -25,8 +25,10 @@ TEST(Hoi4worldRolesTriggersAnyOtherCountryTriggerTests, IsValidReturnsTrueIfAnyO
    children.push_back(std::move(one_trigger));
    const AnyOtherCountryTrigger any_other_country_trigger(std::move(children));
 
-   const Scope from_scope = CountryScope{.country = Country({.tag = "FRO"})};
-   const Scope this_scope = CountryScope{.country = Country({.tag = "ONE"})};
+   const Country from_country({.tag = "FRO"});
+   const Country this_country({.tag = "ONE"});
+   const Scope from_scope = CountryScope{.country = from_country};
+   const Scope this_scope = CountryScope{.country = this_country};
    const hoi4::World world({
        .countries =
            {
@@ -88,7 +90,8 @@ TEST(Hoi4worldRolesTriggersAnyOtherCountryTriggerTests, FindAllValidReturnsCount
    any_other_children.push_back(std::move(or_trigger));
    const AnyOtherCountryTrigger any_other_country_trigger(std::move(any_other_children));
 
-   const Scope from_scope = CountryScope{.country = Country({.tag = "FRO"})};
+   const Country from_country({.tag = "FRO"});
+   const Scope from_scope = CountryScope{.country = from_country};
    const hoi4::World world({
        .countries =
            {
