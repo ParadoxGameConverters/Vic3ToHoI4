@@ -262,7 +262,7 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
       }
       else if (const std::optional<commonItems::LocalizationBlock> fallback_name_block =
                    BuildFallbackNameBlock(vic3_country, vic3_localizations);
-          fallback_name_block.has_value())
+               fallback_name_block.has_value())
       {
          name_block = *fallback_name_block;
       }
@@ -356,7 +356,7 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
       }
       else if (const std::optional<commonItems::LocalizationBlock> culture_block =
                    GetPrimaryCultureLocalizationBlock(vic3_country, vic3_localizations);
-          culture_block.has_value())
+               culture_block.has_value())
       {
          adjective_block = *culture_block;
       }
