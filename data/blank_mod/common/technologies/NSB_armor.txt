@@ -1422,33 +1422,6 @@ technologies = {
 		special_project_specialization = { specialization_land }
 	}
 
-	NOR_rikstanken_tech = {
-
-		allow = { always = no } #Only obtained through Rikstanken Event
-
-		enable_equipment_modules = {
-			NOR_rikstanken_turret
-			NOR_tank_rikstanken_armor
-		}
-
-		path = {
-		}
-
-		on_research_complete = {
-
-		}
-
-		show_effect_as_desc = no
-
-		research_cost = 1
-		start_year = 1936
-
-
-		categories = {
-			armor
-		}
-	}
-
 
 	########################
 	### SPECIAL PROJECTS ###
