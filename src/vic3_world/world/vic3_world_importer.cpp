@@ -40,6 +40,7 @@
 #include "src/vic3_world/military/military_formations_importer.h"
 #include "src/vic3_world/military/ship_versions_importer.hpp"
 #include "src/vic3_world/pacts/pacts_importer.h"
+#include "src/vic3_world/provinces/spline_network_importer.h"
 #include "src/vic3_world/provinces/vic3_province_definitions.h"
 #include "src/vic3_world/provinces/vic3_province_definitions_loader.h"
 #include "src/vic3_world/states/state_regions_importer.h"
@@ -510,6 +511,8 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    Log(LogLevel::Info) << "->   Loading province definitions.";
    world_options.province_definitions = LoadProvinceDefinitions(state_regions, mod_filesystem);
    world_options.state_regions = state_regions.name_to_region_map;
+   Log(LogLevel::Info) << "->   Importing spline network.";
+   world_options.spline_paths = ImportSplineNetwork(mod_filesystem);
    Log(LogLevel::Info) << "->   Scraping localizations";
    commonItems::LocalizationDatabase localizations("english",
        {"braz_por",

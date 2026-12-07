@@ -6,6 +6,7 @@
 
 #include <map>
 #include <set>
+#include <vector>
 
 #include "src/vic3_world/buildings/buildings.h"
 #include "src/vic3_world/characters/vic3_character.h"
@@ -31,6 +32,7 @@ struct WorldOptions
    std::map<int, State> states;
    std::map<std::string, vic3::StateRegion> state_regions;
    ProvinceDefinitions province_definitions;
+   std::vector<std::vector<ProvinceId>> spline_paths;
    std::map<int, std::set<std::string>> acquired_technologies;
    Buildings buildings;
    CountryRankings country_rankings;
@@ -54,6 +56,7 @@ class World
        states_(std::move(world_options.states)),
        state_regions_(std::move(world_options.state_regions)),
        province_definitions_(world_options.province_definitions),
+       spline_paths_(std::move(world_options.spline_paths)),
        acquired_technologies_(std::move(world_options.acquired_technologies)),
        buildings_(std::move(world_options.buildings)),
        country_rankings_(std::move(world_options.country_rankings)),
@@ -73,6 +76,7 @@ class World
    [[nodiscard]] const std::map<int, State>& GetStates() const { return states_; }
    [[nodiscard]] const std::map<std::string, vic3::StateRegion>& GetStateRegions() const { return state_regions_; }
    [[nodiscard]] const ProvinceDefinitions& GetProvinceDefinitions() const { return province_definitions_; }
+   [[nodiscard]] const std::vector<std::vector<ProvinceId>>& GetSplinePaths() const { return spline_paths_; }
    [[nodiscard]] const std::map<int, std::set<std::string>>& GetAcquiredTechnologies() const
    {
       return acquired_technologies_;
@@ -105,6 +109,7 @@ class World
    std::map<int, State> states_;
    std::map<std::string, vic3::StateRegion> state_regions_;
    ProvinceDefinitions province_definitions_;
+   std::vector<std::vector<ProvinceId>> spline_paths_;
    std::map<int, std::set<std::string>> acquired_technologies_;
    Buildings buildings_;
    CountryRankings country_rankings_;
