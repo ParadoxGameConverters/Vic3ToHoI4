@@ -293,6 +293,18 @@ get_best_alliance_match_communism_effect = { #arguably a trigger, but it does st
 	}
 }
 
+MTG_naval_treaty_clear_over_allowance_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = MTG_over_treaty_allowance
+			}
+			clr_country_flag = MTG_over_treaty_allowance
+			add_to_variable = { global.MTG_naval_treaty_ui_version = 1 }
+		}
+	}
+}
+
 # Keeps the signatory list behind MTG_naval_treaties_ui in step with the treaty ideas, safe to call from anywhere.
 MTG_naval_treaty_sync_ui_membership_effect = {
 	hidden_effect = {
