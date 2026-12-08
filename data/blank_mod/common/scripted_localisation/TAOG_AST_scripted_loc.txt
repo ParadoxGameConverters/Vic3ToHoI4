@@ -625,32 +625,6 @@ defined_text = { #Democratic Votes TT
 }
 
 defined_text = { #Democratic Votes TT
-	name = GET_AST_COUNTRY_PARTY_SUPPORT_UAP
-	text = {
-		trigger = {
-			has_idea = AST_country_party_influence_uap
-		}
-		localization_key = AST_country_party_support_uap
-	}
-	text = {
-		localization_key = ""
-	}
-}
-
-defined_text = { #Democratic Votes TT
-	name = GET_AST_COUNTRY_PARTY_SUPPORT_ALP
-	text = {
-		trigger = {
-			has_idea = AST_country_party_influence_alp
-		}
-		localization_key = AST_country_party_support_alp
-	}
-	text = {
-		localization_key = ""
-	}
-}
-
-defined_text = { #Democratic Votes TT
 	name = GET_UAP_VOTES_DAILY_IMPACT
 	text = {
 		trigger = {
