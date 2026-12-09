@@ -15,6 +15,8 @@ jobs:
     name: Build, test and publish local
     if: github.repository_owner == 'ParadoxGameConverters'
     runs-on: [self-hosted, windows]
+    outputs:
+      is_latest: ${{ steps.main_head.outputs.is_latest }}
 
     steps:
     - name: work around permission issue
@@ -105,8 +107,17 @@ jobs:
         c:\"Program Files (x86)\Inno Setup 6\iscc" Vic3ToHoI4-Installer.iss
         cp $Env:GITHUB_WORKSPACE\Output\Vic3ToHoI4-latest-win-x64.exe $Env:GITHUB_WORKSPACE\Output\Vic3ToHoI4-1.0-win-x64.exe
 
-    - name: "Upload binaries to named release"
+    - name: "Check that this commit is still the tip of main"
       if: ${{ github.event_name == 'push' }}
+      id: main_head
+      run: |
+        $head = (git ls-remote origin refs/heads/main) -split '\s+' | Select-Object -First 1
+        $isLatest = if ($head -eq '${{ github.sha }}') { 'true' } else { 'false' }
+        Write-Output "main is at $head, this run built ${{ github.sha }}, is_latest=$isLatest"
+        Add-Content -Path $env:GITHUB_OUTPUT -Value "is_latest=$isLatest"
+
+    - name: "Upload binaries to named release"
+      if: ${{ github.event_name == 'push' && steps.main_head.outputs.is_latest == 'true' }}
       uses: ncipollo/release-action@v1
       with:
         tag: 1.0.0
@@ -117,7 +128,7 @@ jobs:
         token: ${{ secrets.API_TOKEN_GITHUB }}
 
     # - name: "Upload binaries to latest release"
-      # if: ${{ github.event_name == 'push' }}
+      # if: ${{ github.event_name == 'push' && steps.main_head.outputs.is_latest == 'true' }}
       # uses: ncipollo/release-action@v1
       # with:
         # tag: latest
@@ -143,6 +154,33 @@ jobs:
       if: always()
       run: |
         Get-ChildItem -Path $Env:GITHUB_WORKSPACE -Recurse -Force | Remove-Item -force -recurse
+
+  publish_commit_id:
+    name: Publish commit id
+    needs: build_test_and_publish
+    if: ${{ github.repository_owner == 'ParadoxGameConverters' && github.event_name == 'push' && needs.build_test_and_publish.outputs.is_latest == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+    - name: work around permission issue
+      run: git config --global --add safe.directory /github/workspace
+
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    # - name: Publish commit id
+      # uses: ParadoxGameConverters/publish_commit_id@main
+      # env:
+        # API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
+      # with:
+        # destination_file: 'Vic3ToHoI4.txt'
+        # user_email: 'idhrendur@hotmail.com'
+        # user_name: 'idhrendur'
+        # destination_branch: 'main'
+        # commit_message: "Publish Vic3ToHoI4's commit id"
+
+    - name: Cleanup
+      uses: colpal/actions-clean@v1
+      if: always()
 
   build_test:
     name: Build and test foreign
