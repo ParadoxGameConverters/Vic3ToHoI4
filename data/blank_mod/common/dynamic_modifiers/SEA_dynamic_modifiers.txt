@@ -454,48 +454,6 @@ JAP_east_asia_co_prosperity_sphere_dm = {
 
 }
 
-JAP_first_strike_principle_dm = {
-	icon = GFX_idea_generic_japanese_conflict 
-	enable = { always = yes }
-
-	remove_trigger = {
-		ROOT = { 
-			NOT = {
-				has_idea = JAP_first_strike_principle_1
-			}
-			NOT = {
-				has_idea = JAP_first_strike_principle_2
-			}
-			NOT = {
-				has_idea = JAP_first_strike_principle_3
-			}
-		}
-	}
-
-	custom_modifier_tooltip = JAP_first_strike_principle_dm_tt
-}
-
-JAP_kantai_kessen_dm = {
-	icon = GFX_idea_generic_navy_cruiser_warfare 
-	enable = { always = yes }
-
-	remove_trigger = {
-		ROOT = { 
-			NOT = {
-				has_idea = JAP_kantai_kessen_1
-			}
-			NOT = {
-				has_idea = JAP_kantai_kessen_2
-			}
-			NOT = {
-				has_idea = JAP_kantai_kessen_3
-			}
-		}
-	}
-
-	custom_modifier_tooltip = JAP_kantai_kessen_dm_tt
-}
-
 JAP_advanced_weapon_projects_dm = {
 	icon = GFX_idea_JAP_advanced_weapons_programs 
 	enable = { always = yes }

@@ -293,6 +293,18 @@ get_best_alliance_match_communism_effect = { #arguably a trigger, but it does st
 	}
 }
 
+MTG_naval_treaty_clear_over_allowance_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = MTG_over_treaty_allowance
+			}
+			clr_country_flag = MTG_over_treaty_allowance
+			add_to_variable = { global.MTG_naval_treaty_ui_version = 1 }
+		}
+	}
+}
+
 # Keeps the signatory list behind MTG_naval_treaties_ui in step with the treaty ideas, safe to call from anywhere.
 MTG_naval_treaty_sync_ui_membership_effect = {
 	hidden_effect = {
@@ -713,10 +725,6 @@ remove_fascist_spirits_effect = {
 		limit = { has_idea = fascist_influence }
 		remove_ideas = fascist_influence
 	}
-	if = {
-		limit = { has_idea = american_influence_drift_fascism }
-		remove_ideas = american_influence_drift_fascism
-	}
 }
 
 #Should remove any and all communist foreign influence
@@ -724,34 +732,6 @@ remove_communist_spirits_effect = {
 	if = {
 		limit = { has_idea = communist_pressure }
 		remove_ideas = communist_pressure
-	}
-	if = {
-		limit = { has_idea = american_influence_drift_communism }
-		remove_ideas = american_influence_drift_communism
-	}
-	if = {
-		limit = { has_idea = comintern_influence }
-		remove_ideas = comintern_influence
-	}
-	if = {
-		limit = { has_idea = pan_slavic_propaganda }
-		remove_ideas = pan_slavic_propaganda
-	}
-	if = {
-		limit = { has_idea = agitated_peasants }
-		remove_ideas = agitated_peasants
-	}
-	if = {
-		limit = { has_idea = armed_communist_militants }
-		remove_ideas = armed_communist_militants
-	}
-	if = {
-		limit = { has_idea = BALTIC_communist_propaganda }
-		remove_ideas = BALTIC_communist_propaganda
-	}
-	if = {
-		limit = { has_idea = BALTIC_communist_militancy }
-		remove_ideas = BALTIC_communist_militancy
 	}
 }
 
