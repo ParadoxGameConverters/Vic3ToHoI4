@@ -14,7 +14,13 @@
 namespace
 {
 
-const std::regex kVoiceSoundEffectRegex("(.+)_(infantry_(idle|neutral_combat|positive_combat|retreat|move_out))");
+// Infantry voice sound effects, such as GER_infantry_idle: the voice, then the sound effect type.
+const std::regex& GetVoiceSoundEffectRegex()
+{
+   static const std::regex kVoiceSoundEffectRegex(
+       "(.+)_(infantry_(idle|neutral_combat|positive_combat|retreat|move_out))");
+   return kVoiceSoundEffectRegex;
+}
 
 }  // namespace
 
@@ -65,7 +71,7 @@ hoi4::Voices hoi4::ImportVoices(const std::vector<std::filesystem::path>& sound_
       std::vector<std::string> sound_effect_sounds = std::exchange(sounds, {});
 
       if (std::smatch match;
-          std::regex_match(sound_effect_name, match, kVoiceSoundEffectRegex) && !sound_effect_sounds.empty())
+          std::regex_match(sound_effect_name, match, GetVoiceSoundEffectRegex()) && !sound_effect_sounds.empty())
       {
          voices[match[1].str()][match[2].str()] = std::move(sound_effect_sounds);
       }
