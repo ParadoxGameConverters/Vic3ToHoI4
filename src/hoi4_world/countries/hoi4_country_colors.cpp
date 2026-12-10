@@ -69,7 +69,8 @@ commonItems::Color Shift(const commonItems::Color& color, const int step)
 {
    const auto& [hue, saturation, value] = color.getHsvComponents();
    const float direction = step % 2 == 0 ? 1.0F : -1.0F;
-   const float amount = static_cast<float>((step + 1) / 2);
+   const int rung = (step + 1) / 2;
+   const auto amount = static_cast<float>(rung);
    float new_hue = hue + (direction * 0.02F * amount);
    new_hue -= std::floor(new_hue);
    const float new_value = std::clamp(value + (direction * 0.07F * amount), 0.35F, 1.0F);
