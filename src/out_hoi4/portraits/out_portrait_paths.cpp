@@ -2,6 +2,9 @@
 
 #include <external/fmt/include/fmt/format.h>
 
+#include <algorithm>
+#include <iterator>
+
 namespace
 {
 std::string GetIndentation(const int indentation)
@@ -70,13 +73,11 @@ void OutPortraitCategory(std::ostream& out,
     const std::vector<std::string>& genders)
 {
    std::vector<std::string> genders_with_paths;
-   for (const auto& gender: genders)
-   {
-      if (HasPaths(portrait_paths, fmt::format("{}_{}", out_name, gender)))
-      {
-         genders_with_paths.push_back(gender);
-      }
-   }
+   std::ranges::copy_if(genders,
+       std::back_inserter(genders_with_paths),
+       [&portrait_paths, &out_name](const std::string& gender) {
+          return HasPaths(portrait_paths, fmt::format("{}_{}", out_name, gender));
+       });
    if (genders_with_paths.empty())
    {
       return;
@@ -92,14 +93,13 @@ void OutPortraitCategory(std::ostream& out,
 
 void OutPoliticalCategories(std::ostream& out, const mappers::PortraitPaths& portrait_paths)
 {
+   const std::vector<std::string> ideologies{"communism", "democratic", "fascism", "neutrality"};
    std::vector<std::string> ideologies_with_paths;
-   for (const auto& ideology: {"communism", "democratic", "fascism", "neutrality"})
-   {
-      if (HasPaths(portrait_paths, fmt::format("leader_{}", ideology)))
-      {
-         ideologies_with_paths.emplace_back(ideology);
-      }
-   }
+   std::ranges::copy_if(ideologies,
+       std::back_inserter(ideologies_with_paths),
+       [&portrait_paths](const std::string& ideology) {
+          return HasPaths(portrait_paths, fmt::format("leader_{}", ideology));
+       });
    if (ideologies_with_paths.empty())
    {
       return;
