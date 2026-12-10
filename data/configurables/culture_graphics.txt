@@ -141,11 +141,24 @@ ethnicities = { caucasian north_caucasian slavic promethean_ethnicity }
         GFX_portrait_europe_generic_land_15
         GFX_portrait_europe_generic_land_16
         GFX_portrait_europe_generic_land_18
+        GFX_portrait_por_jose_vicente_de_freitas
+        GFX_portrait_por_luis_augusto_ferreira_martins
+        GFX_portrait_POR_raul_augusto_esteves
+        GFX_portrait_SPR_valentin_gonzalez
+        GFX_portrait_SPR_enrique_lister
+        GFX_portrait_SPR_juan_modesto
+        GFX_portrait_SPR_antonio_cordon_garcia
+        GFX_portrait_SPR_janos_galicz
+        GFX_portrait_SPA_mohamed_meziane
+        GFX_portrait_SPA_gonzalo_queipo_de_llano
+        GFX_portrait_SPA_jose_millan_astray
+        GFX_portrait_SPR_mate_zalka
     }
     navy_portraits = {
         GFX_Portrait_Europe_Generic_navy_1
         GFX_Portrait_Europe_Generic_navy_2
         GFX_Portrait_Europe_Generic_navy_3
+        GFX_portrait_por_jose_mendes_cabecadas
     }
     scientist_portraits = {
         female = {
@@ -191,9 +204,12 @@ ethnicities = { caucasian north_caucasian slavic promethean_ethnicity }
                 GFX_Portrait_Europe_Generic_1
                 GFX_portrait_GER_weli_kayum_chan
                 GFX_portrait_GER_wilhelm_pieck
+                GFX_portrait_Yakov_Borisovich_Bykin
+                GFX_portrait_POR_bento_goncalves
             }
             minister = {
                 GFX_Portrait_Europe_Generic_1_small
+                GFX_portrait_SPA_jose_antonio_primo_de_rivera_small
             }
         }
         democratic = {
@@ -201,11 +217,13 @@ ethnicities = { caucasian north_caucasian slavic promethean_ethnicity }
                 GFX_Portrait_Europe_Generic_2
                 GFX_portrait_europe_generic_5
                 GFX_portrait_europe_generic_4
+                GFX_portrait_CAT_lluis_companys
             }
             minister = {
                 GFX_Portrait_Europe_Generic_2_small
                 GFX_portrait_europe_generic_5_small
                 GFX_portrait_europe_generic_4_small
+                GFX_portrait_SPA_jose_antonio_primo_de_rivera_small
             }
         }
         fascism = {
@@ -213,10 +231,12 @@ ethnicities = { caucasian north_caucasian slavic promethean_ethnicity }
                 GFX_Portrait_Europe_Generic_3
                 GFX_portrait_europe_generic_land_17
                 GFX_portrait_GER_josef_grohe
+                GFX_portrait_SPA_jose_antonio_primo_de_rivera
             }
             minister = {
                 GFX_Portrait_Europe_Generic_3_small
                 GFX_portrait_europe_generic_land_17_small
+                GFX_portrait_SPA_jose_antonio_primo_de_rivera_small
             }
         }
         neutrality = {
@@ -224,11 +244,16 @@ ethnicities = { caucasian north_caucasian slavic promethean_ethnicity }
                 GFX_Portrait_Europe_Generic_2
                 GFX_portrait_europe_generic_5
                 GFX_portrait_europe_generic_4
+                GFX_portrait_POR_antonio_de_oliveira_salazar
+                GFX_portrait_SPR_alejandro_lerroux
+                GFX_portrait_SPA_manuel_fal_conde
+                GFX_portrait_SPR_anarchist_commune
             }
             minister = {
                 GFX_Portrait_Europe_Generic_2_small
                 GFX_portrait_europe_generic_5_small
                 GFX_portrait_europe_generic_4_small
+                GFX_portrait_SPA_jose_antonio_primo_de_rivera_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -304,6 +329,40 @@ ethnicities = { african african_diaspora central_african east_african }
         GFX_portrait_africa_generic_land_5
         GFX_portrait_africa_generic_land_6
         GFX_portrait_africa_generic_land_7
+        GFX_portrait_AFA_mohamed_yayyo
+        GFX_portrait_BRD_mwambutsa_iv
+        GFX_portrait_COG_pedro_vii_alfonso
+        GFX_portrait_COG_mbop_mabiinc_mambeky
+        GFX_portrait_COG_moe_poaty_III
+        GFX_portrait_RWA_yuhi_musinga
+        GFX_portrait_COG_louis_bobozo
+        GFX_portrait_COG_justin_kokolo
+        GFX_portrait_COG_christophe_gbenye
+        GFX_portrait_COG_paul_ermens
+        GFX_portrait_COG_auguste_gilliaert
+        GFX_portrait_COG_emile_janssens
+        GFX_portrait_COG_frederic_vandewalle
+        GFX_portrait_COG_joseph_beernaert
+        GFX_portrait_COG_armand_huyghe
+        GFX_portrait_COG_leopold_de_koninck
+        GFX_portrait_COG_charles_tombeur
+        GFX_portrait_COG_fredrik_olsen
+        GFX_portrait_ETH_haile_selassie_field_marshal
+        GFX_portrait_ETH_hailu_tekle_haymanot
+        GFX_portrait_ETH_abba_jofir
+        GFX_portrait_ETH_seyoum_mengesha
+        GFX_portrait_ETH_mulugeta_yeggazu_of_illubabor
+        GFX_portrait_ETH_ayalew_birru
+        GFX_portrait_ETH_beyene_merid
+        GFX_portrait_ETH_nasibu_zeamanuel
+        GFX_portrait_ETH_balcha_safo
+        GFX_portrait_ETH_generic_male_1
+        GFX_portrait_ETH_generic_female_1
+        GFX_portrait_ETH_generic_male_2
+        GFX_portrait_ETH_generic_female_2
+        GFX_portrait_ETH_generic_male_3
+        GFX_portrait_ETH_generic_female_3
+        GFX_portrait_RWA_mutara_rudahigwa
     }
     navy_portraits = {
         GFX_Portrait_Africa_Generic_navy_1
@@ -336,20 +395,31 @@ ethnicities = { african african_diaspora central_african east_african }
         communism = {
             leader = {
                 GFX_Portrait_Africa_Generic_1
+                GFX_portrait_COG_cyrille_adoula
+                GFX_portrait_ETH_anarchist_council
+                GFX_portrait_ETH_military_communists
+                GFX_portrait_ETH_amare_makonnen
+                GFX_portrait_Jacques_Roumain
             }
             minister = {
                 GFX_Portrait_Africa_Generic_1_small
+                GFX_portrait_COG_cyrille_adoula_small
+                GFX_portrait_RWA_yuhi_musinga_small
+                GFX_portrait_COG_armand_huyghe_small
+                GFX_portrait_ETH_haile_selassie_small
             }
         }
         democratic = {
             leader = {
                 GFX_Portrait_Africa_Generic_2
                 GFX_Portrait_Africa_Generic_3
-                GFX_portrait_ITA_hamid_idris_awate
-                GFX_portrait_ITA_ibrahim_farag_mohammed
                 GFX_portrait_lib_edwin_barclay
                 GFX_Portrait_South_Africa_Political_Leader_Generic
                 GFX_Portrait_South_Africa_Political_Leader_Generic_2
+                GFX_portrait_COG_joseph_kasa_vubu
+                GFX_portrait_ETH_fitawrari_yeebio_woldai
+                GFX_portrait_GHA_kwame_nkrumah
+                GFX_portrait_haiti_stenio_vincent
             }
             minister = {
                 GFX_portrait_lib_edwin_barclay_small
@@ -357,27 +427,45 @@ ethnicities = { african african_diaspora central_african east_african }
                 GFX_Portrait_Africa_Generic_3_small
                 GFX_Portrait_South_Africa_Political_Leader_Generic_small
                 GFX_Portrait_South_Africa_Political_Leader_Generic_2_small
+                GFX_portrait_COG_cyrille_adoula_small
+                GFX_portrait_RWA_yuhi_musinga_small
+                GFX_portrait_COG_armand_huyghe_small
+                GFX_portrait_ETH_haile_selassie_small
             }
         }
         fascism = {
             leader = {
                 GFX_Portrait_South_Africa_Army_Generic
                 GFX_Portrait_South_Africa_Army_Generic_2
+                GFX_portrait_ETH_haile_mariam
+                GFX_portrait_Vilbrum_Soulouque
             }
             minister = {
                 GFX_Portrait_South_Africa_Army_Generic_small
                 GFX_Portrait_South_Africa_Army_Generic_2_small
+                GFX_portrait_COG_cyrille_adoula_small
+                GFX_portrait_RWA_yuhi_musinga_small
+                GFX_portrait_COG_armand_huyghe_small
+                GFX_portrait_ETH_haile_selassie_small
             }
         }
         neutrality = {
             leader = {
                 GFX_Portrait_Africa_Generic_2
                 GFX_Portrait_Africa_Generic_3
-                GFX_portrait_ITA_hamid_idris_awate
-                GFX_portrait_ITA_ibrahim_farag_mohammed
                 GFX_portrait_lib_edwin_barclay
                 GFX_Portrait_South_Africa_Political_Leader_Generic
                 GFX_Portrait_South_Africa_Political_Leader_Generic_2
+                GFX_portrait_AFA_mohamed_yayyo
+                GFX_portrait_BAR_yeta_iii
+                GFX_portrait_BIA_akenzua_ii
+                GFX_portrait_BRD_mwambutsa_iv
+                GFX_portrait_COG_pierre_ryckmans
+                GFX_portrait_ETH_haile_selassie
+                GFX_portrait_Jacques_Soulouque
+                GFX_portrait_KAT_moise_tshombe
+                GFX_portrait_RWA_mutara_rudahigwa
+                GFX_portrait_SOK_siddiq_abubakar
             }
             minister = {
                 GFX_portrait_lib_edwin_barclay_small
@@ -385,6 +473,10 @@ ethnicities = { african african_diaspora central_african east_african }
                 GFX_Portrait_Africa_Generic_3_small
                 GFX_Portrait_South_Africa_Political_Leader_Generic_small
                 GFX_Portrait_South_Africa_Political_Leader_Generic_2_small
+                GFX_portrait_COG_cyrille_adoula_small
+                GFX_portrait_RWA_yuhi_musinga_small
+                GFX_portrait_COG_armand_huyghe_small
+                GFX_portrait_ETH_haile_selassie_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -454,11 +546,155 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
         GFX_portrait_asia_generic_land_12
         GFX_portrait_asia_generic_land_13
         GFX_portrait_asia_generic_land_14
+        GFX_portrait_chi_xue_yue
+        GFX_portrait_chi_wang_yaowu
+        GFX_portrait_chi_hu_zongnan
+        GFX_portrait_chi_wei_lihuang
+        GFX_portrait_chi_gu_zhutong
+        GFX_portrait_chi_fu_zuoyi
+        GFX_portrait_CHI_zhang_fakui
+        GFX_portrait_CHI_feng_yuxiang
+        GFX_portrait_CHI_jiang_guangnai
+        GFX_portrait_CHI_cai_tingkai
+        GFX_portrait_CHI_chen_mingxu
+        GFX_portrait_CHI_wan_fulin
+        GFX_portrait_CHI_zhu_shaoliang
+        GFX_portrait_CHI_jiang_dingwen
+        GFX_portrait_chi_he_yingqin
+        GFX_portrait_INS_geradus_berenschot
+        GFX_portrait_INS_tjalling_bakker
+        GFX_portrait_INS_gustav_adolf
+        GFX_portrait_INS_jacob_pesman
+        GFX_portrait_INS_pierre_antoine
+        GFX_portrait_INS_gatot_soebroto
+        GFX_portrait_JAP_emperor_yasuhito
+        GFX_portrait_JAP_senjuro_hayashi
+        GFX_portrait_JAP_tsuneyoshi_takeda
+        GFX_portrait_JAP_yasuhiko_asaka
+        GFX_portrait_JAP_masakazu_kawabe
+        GFX_portrait_JAP_tadaichi_wacamatsu
+        GFX_portrait_JAP_masanobu_tsuji
+        GFX_portrait_JAP_hayao_tada
+        GFX_portrait_JAP_isamu_cho
+        GFX_portrait_JAP_michitaro_komatsubara
+        GFX_portrait_JAP_tomoyuki_yamashita
+        GFX_portrait_JAP_hisaichi_terauchi
+        GFX_portrait_JAP_shunroku_hata
+        GFX_portrait_JAP_akira_muto
+        GFX_portrait_JAP_kanji_ishiwara
+        GFX_portrait_JAP_shizuichi_tanaka
+        GFX_portrait_JAP_yasuji_okamura
+        GFX_portrait_JAP_toshizo_nishio
+        GFX_portrait_JAP_rikichi_ando
+        GFX_portrait_JAP_naruhiko_higashikuni
+        GFX_portrait_JAP_seishiro_itagaki
+        GFX_portrait_JAP_takashi_sakai
+        GFX_portrait_JAP_kenji_doihara
+        GFX_portrait_JAP_kenkichi_ueda
+        GFX_portrait_JAP_shigeru_honjo
+        GFX_portrait_JAP_yoshijiro_umezu
+        GFX_portrait_JAP_otozo_yamada
+        GFX_portrait_JAP_hatazo_adachi
+        GFX_portrait_JAP_iwane_matsui
+        GFX_portrait_JAP_sadao_araki
+        GFX_portrait_JAP_saburo_aizawa
+        GFX_portrait_JAP_yoshiyuki_kawashima
+        GFX_portrait_JAP_shiro_nonaka
+        GFX_portrait_JAP_asaichi_isobe
+        GFX_portrait_JAP_kiyosada_koda
+        GFX_portrait_JAP_yasuhide_kurihara
+        GFX_portrait_JAP_takaji_muranaka
+        GFX_portrait_JAP_teruzo_ando
+        GFX_portrait_JAP_jinzaburo_masaki
+        GFX_portrait_JAP_keisuke_fujie
+        GFX_portrait_JAP_kiichiro_higuchi
+        GFX_portrait_JAP_masaharu_homma
+        GFX_portrait_JAP_harukichi_hyakutake
+        GFX_portrait_JAP_jo_iimura
+        GFX_portrait_JAP_hitoshi_imamura
+        GFX_portrait_JAP_masatane_kanda
+        GFX_portrait_JAP_kuniaki_koiso
+        GFX_portrait_JAP_hideo_iwakuro
+        GFX_portrait_JAP_yoshitoshi_tokugawa
+        GFX_portrait_JAP_kanin_kotohito
+        GFX_portrait_JAP_nashimoto_morimasa
+        GFX_portrait_JAP_hideki_tojo
+        GFX_Portrait_Japan_Generic_land_3
+        GFX_Portrait_Japan_Generic_land_1
+        GFX_Portrait_Japan_Generic_land_4
+        GFX_portrait_Syngman_Rhee
+        GFX_portrait_man_zhang_haipeng
+        GFX_portrait_MAN_urzhin_garmaev
+        GFX_portrait_MAN_jonjurjab
+        GFX_portrait_man_zhang_jinghui
+        GFX_portrait_MAN_yu_zhishan
+        GFX_portrait_man_yoshiko_kawashima
+        GFX_portrait_MAN_ma_zhanshan
+        GFX_portrait_men_demchugdongrub
+        GFX_portrait_MEN_li_shouxin
+        GFX_portrait_MEN_jodbajab
+        GFX_portrait_MEN_altanochir
+        GFX_portrait_MON_khorloogiin_choibalsan
+        GFX_portrait_PRC_zhang_guotao
+        GFX_portrait_PRC_bo_gu
+        GFX_portrait_PRC_deng_zihui
+        GFX_portrait_PRC_li_zhen
+        GFX_portrait_PRC_he_long
+        GFX_portrait_PRC_zhang_zongxun
+        GFX_portrait_MEN_ulanhu
+        GFX_portrait_PRC_zhang_dingcheng
+        GFX_portrait_PRC_lu_sheng
+        GFX_portrait_PRC_zhang_yunyi
+        GFX_portrait_PRC_xiao_ke
+        GFX_portrait_PRC_ye_ting
+        GFX_portrait_PRC_luo_ronghuan
+        GFX_portrait_PRC_cheng_zihua
+        GFX_portrait_PRC_zhang_qinqiu
+        GFX_portrait_SIA_phraya_songsuradet
+        GFX_portrait_SIA_prince_boworadet
+        GFX_portrait_SIA_rangsit_prayurasakdi
+        GFX_portrait_SIA_luang_chawengsaksongkhram
+        GFX_portrait_SIA_prince_aditya_dibabha
+        GFX_portrait_SIA_mangkorn_phromyothi
+        GFX_portrait_SIA_luang_haansongkhram
+        GFX_portrait_SIA_adul_aduldejajaras
+        GFX_portrait_SIA_charun_rattanakun_seriroengrit
+        GFX_portrait_SIA_phichit_kriangsakphichit
+        GFX_portrait_SIA_prince_subhasvasti
+        GFX_portrait_SIA_jira_wicithhitsongkhram
+        GFX_portrait_SIA_phin_choonhavan
+        GFX_portrait_SIA_tiang_sirikhan
+        GFX_portrait_TIB_tsarong_dzasa
     }
     navy_portraits = {
         GFX_Portrait_Asia_Generic_navy_1
         GFX_Portrait_Asia_Generic_navy_2
         GFX_Portrait_Asia_Generic_navy_3
+        GFX_portrait_CHI_jiang_dingwen
+        GFX_portrait_CHI_chan_chak
+        GFX_portrait_JAP_isoroku_yamamoto
+        GFX_portrait_JAP_yuzuru_hiraga_civilian
+        GFX_portrait_JAP_masafumi_arima
+        GFX_portrait_JAP_teijiro_toyoda
+        GFX_portrait_JAP_chuichi_nagumo
+        GFX_portrait_JAP_tamon_yamaguchi
+        GFX_portrait_JAP_mineichi_koga
+        GFX_portrait_JAP_kiyoshi_hasegawa
+        GFX_portrait_JAP_shigeyoshi_inoue
+        GFX_portrait_JAP_nobutake_kondo
+        GFX_portrait_JAP_takeo_takagi
+        GFX_portrait_JAP_soemu_toyoda
+        GFX_portrait_JAP_jisaburo_ozawa
+        GFX_portrait_JAP_zengo_yoshida
+        GFX_portrait_JAP_hiroaki_abe
+        GFX_portrait_JAP_tadashige_daigo
+        GFX_portrait_JAP_gengo_hyakutake
+        GFX_portrait_PHI_king_juan_III
+        GFX_portrait_PRC_rao_shoukun
+        GFX_portrait_PRC_su_zhenhua
+        GFX_portrait_SIA_sindh_kamalanavin
+        GFX_portrait_SIA_prayoon_yuthasastrkosol
+        GFX_portrait_SIA_luang_subhachalasai
     }
     scientist_portraits = {
         female = {
@@ -480,6 +716,24 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
         GFX_portrait_generic_asia_male_06
         GFX_portrait_generic_asia_male_07
         GFX_portrait_generic_asia_male_08
+        GFX_portrait_CHI_wang_ganchang
+        GFX_portrait_CHI_wong_tsu
+        GFX_portrait_CHI_xu_tingyao
+        GFX_portrait_CHI_chu_chia_jen
+        GFX_portrait_JAP_yuzuru_hiraga_scientist
+        GFX_portrait_JAP_hideo_iwakuro_scientist
+        GFX_portrait_JAP_yoshitoshi_tokugawa_scientist
+        GFX_portrait_JAP_yoshio_nishina
+        GFX_portrait_JAP_hideo_itokawa
+        GFX_portrait_JAP_kijiro_nambu
+        GFX_portrait_JAP_keiji_fukuda
+        GFX_portrait_JAP_jiro_horikoshi
+        GFX_portrait_JAP_hideki_yukawa
+        GFX_portrait_JAP_yoji_ito
+        GFX_portrait_PHI_emma_rotor
+        GFX_portrait_PRC_qian_sanqiang
+        GFX_portrait_PRC_qian_xuesan
+        GFX_portrait_PRC_wang_shusheng
         }
     }
      political_portraits = {
@@ -487,10 +741,66 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
             leader = {
                 GFX_Portrait_Asia_Generic_1
                 GFX_portrait_prc_mao_zedong
+                GFX_portrait_Samuil_Yufit
+                GFX_portrait_BRM_ne_win
+                GFX_portrait_Polat_Usmon_Khodzhayev
+                GFX_portrait_Seymon_Ignatyev
+                GFX_portrait_Pol_Pot
+                GFX_portrait_CHI_chen_mingxu
+                GFX_portrait_CHI_zhang_guotao
+                GFX_portrait_INS_tan_malaka
+                GFX_Portrait_kyuichi_tokuda
+                GFX_portrait_IM_Badmayev
+                GFX_portrait_Nedirbay_Aytakov
+                GFX_portrait_Islam_Sadyk-ogly_Aliyev
+                GFX_portrait_KOR_kim_il_sung
+                GFX_portrait_Sisavang_Vong
+                GFX_portrait_Lai_Teck
+                GFX_portrait_MAN_zhao_shangzhi
+                GFX_portrait_MAN_changlin_linge
+                GFX_portrait_MEN_serengdongrub
+                GFX_portrait_Zhao_Zhanshan
+                GFX_portrait_mon_anandyn_amar
+                GFX_portrait_PHI_cristanto_evangelista
+                GFX_portrait_Pedro_P_Baguisa
+                GFX_portrait_PRC_zhang_wentian
+                GFX_portrait_Chao_Phonphayuhasena
+                GFX_portrait_Salchak_Toka
+                GFX_portrait_TIB_phuntsok_wangyal
+                GFX_portrait_Ho_Chi_Minh
+                GFX_portrait_Pavel_Pevznyak
             }
             minister = {
                 GFX_Portrait_Asia_Generic_1_small
                 GFX_portrait_PRC_mao_zedong_small
+                GFX_portrait_INS_tan_malaka_small
+                GFX_portrait_INS_musso_small
+                GFX_portrait_INS_dewa_geg_small
+                GFX_portrait_INS_alauddin_syah_small
+                GFX_portrait_INS_syarif_muhammad_alkadrie_small
+                GFX_portrait_INS_sultan_muhibuddin_small
+                GFX_portrait_INS_iskandar_sjah_small
+                GFX_portrait_INS_syarif_kasim_small
+                GFX_portrait_JAP_giro_senoo_small
+                GFX_portrait_MAN_zhang_jinghui_civilian_small
+                GFX_portrait_MEN_jin_yongchang_small
+                GFX_portrait_PHI_manuel_roxas_small
+                GFX_portrait_PHI_pedro_abad_santos_small
+                GFX_portrait_PHI_cristanto_evangelista_small
+                GFX_portrait_PHI_artemio_ricarte_small
+                GFX_portrait_PRC_wang_ming_small
+                GFX_portrait_PRC_bo_gu_small
+                GFX_portrait_PRC_zhang_wentian_small
+                GFX_portrait_PRC_deng_zihui_small
+                GFX_portrait_RAP_juan_tepano_small
+                GFX_portrait_SIA_rambhai_barni_small
+                GFX_portrait_SIA_prince_boworadet_small
+                GFX_portrait_SIA_rangsit_prayurasakdi_small
+                GFX_portrait_SIA_prince_aditya_dibabha_small
+                GFX_portrait_SIA_adul_aduldejajaras_small
+                GFX_portrait_SIA_charun_rattanakun_seriroengrit_small
+                GFX_portrait_SIA_prince_subhasvasti_small
+                GFX_portrait_SIA_khuang_aphaiwong_small
             }
         }
         democratic = {
@@ -499,11 +809,60 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
                 GFX_Portrait_Asia_Generic_3
                 GFX_portrait_chi_weng_wenhao
                 GFX_portrait_men_demchugdongrub
+                GFX_portrait_BRM_archibald_cochrane
+                GFX_portrait_BRM_u_nu
+                GFX_portrait_Sisowath_Youtevong
+                GFX_portrait_CHI_carsun_chang
+                GFX_portrait_INS_bonifacius_jonge
+                GFX_portrait_INS_alauddin_syah
+                GFX_Portrait_tetsu_katayama
+                GFX_portrait_KAL_nikolai_tundutov
+                GFX_portrait_Syngman_Rhee
+                GFX_portrait_Kou_Voragong
+                GFX_portrait_Onn_Jaafar
+                GFX_portrait_malaya_shenton_thomas
+                GFX_portrait_MAN_ma_zhanshan
+                GFX_portrait_Sonin_Xiangying
+                GFX_portrait_MEN_jin_yongchang
+                GFX_portrait_Mingzhu_Zhanshan
+                GFX_portrait_PRC_kwong_hu
+                GFX_portrait_RAP_juan_tepano
+                GFX_portrait_Nangklao_Chichalerm
+                GFX_portrait_Namgang_Rinpoche
+                GFX_portrait_Ngo_Đinh_Diem
             }
             minister = {
                 GFX_Portrait_Asia_Generic_2_small
                 GFX_Portrait_Asia_Generic_3_small
                 GFX_portrait_men_demchugdongrub_small
+                GFX_portrait_INS_tan_malaka_small
+                GFX_portrait_INS_musso_small
+                GFX_portrait_INS_dewa_geg_small
+                GFX_portrait_INS_alauddin_syah_small
+                GFX_portrait_INS_syarif_muhammad_alkadrie_small
+                GFX_portrait_INS_sultan_muhibuddin_small
+                GFX_portrait_INS_iskandar_sjah_small
+                GFX_portrait_INS_syarif_kasim_small
+                GFX_portrait_JAP_giro_senoo_small
+                GFX_portrait_MAN_zhang_jinghui_civilian_small
+                GFX_portrait_MEN_jin_yongchang_small
+                GFX_portrait_PHI_manuel_roxas_small
+                GFX_portrait_PHI_pedro_abad_santos_small
+                GFX_portrait_PHI_cristanto_evangelista_small
+                GFX_portrait_PHI_artemio_ricarte_small
+                GFX_portrait_PRC_wang_ming_small
+                GFX_portrait_PRC_bo_gu_small
+                GFX_portrait_PRC_zhang_wentian_small
+                GFX_portrait_PRC_deng_zihui_small
+                GFX_portrait_RAP_juan_tepano_small
+                GFX_portrait_SIA_rambhai_barni_small
+                GFX_portrait_SIA_prince_boworadet_small
+                GFX_portrait_SIA_rangsit_prayurasakdi_small
+                GFX_portrait_SIA_prince_aditya_dibabha_small
+                GFX_portrait_SIA_adul_aduldejajaras_small
+                GFX_portrait_SIA_charun_rattanakun_seriroengrit_small
+                GFX_portrait_SIA_prince_subhasvasti_small
+                GFX_portrait_SIA_khuang_aphaiwong_small
             }
         }
         fascism = {
@@ -511,11 +870,28 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
                 GFX_portrait_PRC_lin_biao
                 GFX_portrait_Phan_Boi_Chau
                 GFX_portrait_CHI_chiang_kaishek
-                GFX_portrait_li_zongren
                 GFX_portrait_yan_xishan
                 GFX_portrait_sheng_shicai
                 GFX_portrait_xsm_ma_bufang
                 GFX_portrait_yun_long_yun
+                GFX_portrait_BRM_ba_maw
+                GFX_portrait_CAM_norodom_sihanouk
+                GFX_portrait_JAP_adachi_kenzo
+                GFX_portrait_Junaid_Khan_Muhammet-Kurban_Serdar
+                GFX_portrait_KOR_yi_un
+                GFX_portrait_LAO_sisavang_vong
+                GFX_portrait_Winston_Tyron
+                GFX_portrait_MAN_zhang_jinghui_civilian
+                GFX_portrait_men_demchugdongrub
+                GFX_portrait_Fu_Shangzhi
+                GFX_portrait_PHI_artemio_ricarte
+                GFX_portrait_PHI_back_soon
+                GFX_portrait_Deodato_Jacinto
+                GFX_portrait_PRC_luo_zhao
+                GFX_portrait_RNG_sun_dianying
+                GFX_portrait_Nangklao_Suriyawongse
+                GFX_portrait_TIB_thubten_kunphela
+                GFX_portrait_VIN_emperor_bao_dai
             }
             minister = {
                 GFX_portrait_PRC_lin_biao_small
@@ -524,6 +900,34 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
                 GFX_portrait_sheng_shicai_small
                 GFX_portrait_xsm_ma_bufang_small
                 GFX_portrait_yun_long_yun_small
+                GFX_portrait_INS_tan_malaka_small
+                GFX_portrait_INS_musso_small
+                GFX_portrait_INS_dewa_geg_small
+                GFX_portrait_INS_alauddin_syah_small
+                GFX_portrait_INS_syarif_muhammad_alkadrie_small
+                GFX_portrait_INS_sultan_muhibuddin_small
+                GFX_portrait_INS_iskandar_sjah_small
+                GFX_portrait_INS_syarif_kasim_small
+                GFX_portrait_JAP_giro_senoo_small
+                GFX_portrait_MAN_zhang_jinghui_civilian_small
+                GFX_portrait_MEN_jin_yongchang_small
+                GFX_portrait_PHI_manuel_roxas_small
+                GFX_portrait_PHI_pedro_abad_santos_small
+                GFX_portrait_PHI_cristanto_evangelista_small
+                GFX_portrait_PHI_artemio_ricarte_small
+                GFX_portrait_PRC_wang_ming_small
+                GFX_portrait_PRC_bo_gu_small
+                GFX_portrait_PRC_zhang_wentian_small
+                GFX_portrait_PRC_deng_zihui_small
+                GFX_portrait_RAP_juan_tepano_small
+                GFX_portrait_SIA_rambhai_barni_small
+                GFX_portrait_SIA_prince_boworadet_small
+                GFX_portrait_SIA_rangsit_prayurasakdi_small
+                GFX_portrait_SIA_prince_aditya_dibabha_small
+                GFX_portrait_SIA_adul_aduldejajaras_small
+                GFX_portrait_SIA_charun_rattanakun_seriroengrit_small
+                GFX_portrait_SIA_prince_subhasvasti_small
+                GFX_portrait_SIA_khuang_aphaiwong_small
             }
         }
         neutrality = {
@@ -532,11 +936,71 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
                 GFX_Portrait_Asia_Generic_3
                 GFX_portrait_chi_weng_wenhao
                 GFX_portrait_men_demchugdongrub
+                GFX_portrait_Grigory_Gurkin
+                GFX_portrait_BRM_myat_phaya_lat
+                GFX_portrait_TAJ_alim_khan
+                GFX_portrait_Chakravartin_Bidia_Dandarovitch_Dandaron
+                GFX_portrait_CAM_norodom_sihanouk
+                GFX_portrait_Sisowath_Youtevong
+                GFX_portrait_chi_wang_jingwei
+                GFX_portrait_INS_bonifacius_jonge
+                GFX_portrait_INS_dewa_geg
+                GFX_portrait_INS_alauddin_syah
+                GFX_portrait_INS_syarif_muhammad_alkadrie
+                GFX_portrait_INS_sultan_muhibuddin
+                GFX_portrait_INS_iskandar_sjah
+                GFX_portrait_INS_syarif_kasim
+                GFX_portrait_JAP_keisuke_okada
+                GFX_Portrait_Japan_Generic_land_3
+                GFX_portrait_KAL_nikolai_tundutov
+                GFX_portrait_Yi_Kang
+                GFX_portrait_LAO_sisavang_vong
+                GFX_portrait_Ibrahim_Hj_Yaacob
+                GFX_portrait_MAN_aisin_gioro_puyi
+                GFX_portrait_MEN_yondonwangchug
+                GFX_portrait_Songgotu_Shangzhi
+                GFX_portrait_Songgotu_Kangan
+                GFX_portrait_Hermano_Jacinto
+                GFX_portrait_PRC_liang_ma
+                GFX_portrait_RAP_valentino_riroroko_tuki_council
+                GFX_portrait_RNG_sun_dianying
+                GFX_portrait_SIA_phraya_phahon
+                GFX_portrait_Jamphel_Yeshe_Gyaltsen
+                GFX_portrait_VIN_emperor_bao_dai
+                GFX_portrait_Anatoly_Pepelyayev
             }
             minister = {
                 GFX_Portrait_Asia_Generic_2_small
                 GFX_Portrait_Asia_Generic_3_small
                 GFX_portrait_men_demchugdongrub_small
+                GFX_portrait_INS_tan_malaka_small
+                GFX_portrait_INS_musso_small
+                GFX_portrait_INS_dewa_geg_small
+                GFX_portrait_INS_alauddin_syah_small
+                GFX_portrait_INS_syarif_muhammad_alkadrie_small
+                GFX_portrait_INS_sultan_muhibuddin_small
+                GFX_portrait_INS_iskandar_sjah_small
+                GFX_portrait_INS_syarif_kasim_small
+                GFX_portrait_JAP_giro_senoo_small
+                GFX_portrait_MAN_zhang_jinghui_civilian_small
+                GFX_portrait_MEN_jin_yongchang_small
+                GFX_portrait_PHI_manuel_roxas_small
+                GFX_portrait_PHI_pedro_abad_santos_small
+                GFX_portrait_PHI_cristanto_evangelista_small
+                GFX_portrait_PHI_artemio_ricarte_small
+                GFX_portrait_PRC_wang_ming_small
+                GFX_portrait_PRC_bo_gu_small
+                GFX_portrait_PRC_zhang_wentian_small
+                GFX_portrait_PRC_deng_zihui_small
+                GFX_portrait_RAP_juan_tepano_small
+                GFX_portrait_SIA_rambhai_barni_small
+                GFX_portrait_SIA_prince_boworadet_small
+                GFX_portrait_SIA_rangsit_prayurasakdi_small
+                GFX_portrait_SIA_prince_aditya_dibabha_small
+                GFX_portrait_SIA_adul_aduldejajaras_small
+                GFX_portrait_SIA_charun_rattanakun_seriroengrit_small
+                GFX_portrait_SIA_prince_subhasvasti_small
+                GFX_portrait_SIA_khuang_aphaiwong_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -544,7 +1008,6 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
-                GFX_portrait_Phraya_Phahon
                 GFX_portrait_buthan_jigme_wangchuk
             }
             female = {
@@ -599,11 +1062,42 @@ ethnicities = { arab }
         GFX_portrait_arabia_generic_land_5
         GFX_portrait_arabia_generic_land_6
         GFX_portrait_arabia_generic_land_7
+        GFX_portrait_AFG_abdur_rahim_khan
+        GFX_portrait_AFG_mahmud_tarzi
+        GFX_portrait_AFG_generic_land_1
+        GFX_portrait_AFG_generic_land_2
+        GFX_portrait_AFG_generic_land_3
+        GFX_portrait_AFG_generic_land_4
+        GFX_portrait_AFG_faqir_of_ipi
+        GFX_portrait_AFG_mazrak_zadran
+        GFX_portrait_GER_oskar_von_nidermayer
+        GFX_portrait_IRQ_abd_al_ilah
+        GFX_portrait_IRQ_ahmed_barzani
+        GFX_portrait_IRQ_mustafa_barzani
+        GFX_portrait_IRQ_taha_al_hashemi
+        GFX_portrait_IRQ_salah_al_din_al_sabbagh
+        GFX_portrait_IRQ_hussein_fawzi
+        GFX_portrait_kur_ihsan_nuri
+        GFX_portrait_Ferzende_Bege_Heseni
+        GFX_portrait_KUW_ahmad_al_sabah
+        GFX_portrait_PER_bahram_aryana
+        GFX_portrait_PER_gholam_ali_oveissi
+        GFX_portrait_PER_ahmad_amir_ahmadi
+        GFX_portrait_PER_ali_akbar_derakshani
+        GFX_portrait_PER_ghulam_yahya_daneshian
+        GFX_portrait_PER_jafar_kavian
+        GFX_portrait_PER_assadollah_hosseinpoor
+        GFX_portrait_PER_haj_ali_razmara
     }
     navy_portraits = {
         GFX_Portrait_Arabia_Generic_navy_1
         GFX_Portrait_Arabia_Generic_navy_2
         GFX_Portrait_Arabia_Generic_navy_3
+        GFX_portrait_AFG_generic_navy_1
+        GFX_portrait_AFG_generic_navy_2
+        GFX_portrait_PER_gholamali_bayandor
+        GFX_portrait_PER_abdollah_zelli
+        GFX_portrait_PER_generic_navy_1
     }
     scientist_portraits = {
         female = {
@@ -625,15 +1119,34 @@ ethnicities = { arab }
         GFX_portrait_generic_arabia_male_06
         GFX_portrait_generic_arabia_male_07
         GFX_portrait_generic_arabia_male_08
+        GFX_portrait_PER_kazem_hasibi
+        GFX_portrait_PER_ahmad_zirakzadeh
         }
     }
      political_portraits = {
         communism = {
             leader = {
                 GFX_Portrait_Arabia_Generic_1
+                GFX_portrait_Yaqub_Khan
+                GFX_portrait_AFG_nisar_muhammad_yousafzai
+                GFX_portrait_ASY_benjamin_arsanis
+                GFX_portrait_PER_qazi_muhammad
+                GFX_portrait_Halil_ibn_Halil
+                GFX_portrait_PER_iraj_eskandari
+                GFX_portrait_PER_soleiman_eskandari
+                GFX_portrait_PER_ruhollah_khomeini
+                GFX_portrait_Soleyman_Mirza_Eskandari
+                GFX_portrait_Mustafa_ibn_Umar
             }
             minister = {
                 GFX_Portrait_Arabia_Generic_1_small
+                GFX_portrait_AFG_sardar_shah_mahmud_khan_small
+                GFX_portrait_AFG_nisar_muhammad_yousafzai_small
+                GFX_portrait_IRQ_abd_al_ilah_small
+                GFX_portrait_IRQ_hikmat_suleiman_small
+                GFX_portrait_PAL_amin_al_husseini_small
+                GFX_portrait_PER_mohammad_mosaddegh_small
+                GFX_portrait_PER_teymur_bakhtiar_small
             }
         }
         democratic = {
@@ -641,11 +1154,30 @@ ethnicities = { arab }
                 GFX_Portrait_Arabia_Generic_2
                 GFX_Portrait_Arabia_Generic_3
                 GFX_portrait_yemen_imam_yahya
+                GFX_portrait_Akram_Sattari
+                GFX_portrait_Abd_al-Malik_ibn_Hisham
+                GFX_portrait_kur_seyid_riza
+                GFX_portrait_LEB_abdallah_beyhum
+                GFX_portrait_Ahmad_ibn_Jafar
+                GFX_portrait_PER_mohammad_ali_foroughi
+                GFX_portrait_PER_zia_ol_din_tabatabee
+                GFX_portrait_PER_mohammad_mosaddegh
+                GFX_portrait_Dalir_Pesyan
+                GFX_portrait_SYR_mehemed_ali_abed
+                GFX_portrait_Chandler_ibn_Khalid
             }
             minister = {
                 GFX_Portrait_Arabia_Generic_2_small
                 GFX_Portrait_Arabia_Generic_3_small
                 GFX_portrait_yemen_imam_yahya_small
+                GFX_portrait_AFG_sardar_shah_mahmud_khan_small
+                GFX_portrait_AFG_nisar_muhammad_yousafzai_small
+                GFX_portrait_IRQ_abd_al_ilah_small
+                GFX_portrait_IRQ_hikmat_suleiman_small
+                GFX_Portrait_Arabia_Generic_1_small
+                GFX_portrait_PAL_amin_al_husseini_small
+                GFX_portrait_PER_mohammad_mosaddegh_small
+                GFX_portrait_PER_teymur_bakhtiar_small
             }
         }
         fascism = {
@@ -653,11 +1185,26 @@ ethnicities = { arab }
                 GFX_Portrait_Arabia_Generic_land_1
                 GFX_Portrait_Arabia_Generic_land_2
                 GFX_Portrait_Arabia_Generic_land_3
+                GFX_portrait_Mihrdil_Shahnawaz
+                GFX_portrait_AFG_amanullah_khan
+                GFX_portrait_kur_ihsan_nuri
+                GFX_Portrait_Arabia_Generic_2
+                GFX_portrait_Iskandar_ibn_Ali
+                GFX_portrait_Sohrab_Tahmasebi
+                GFX_portrait_Fuad_ibn_Yusuf
             }
             minister = {
                 GFX_Portrait_Arabia_Generic_land_1_small
                 GFX_Portrait_Arabia_Generic_land_2_small
                 GFX_Portrait_Arabia_Generic_land_3_small
+                GFX_portrait_AFG_sardar_shah_mahmud_khan_small
+                GFX_portrait_AFG_nisar_muhammad_yousafzai_small
+                GFX_portrait_IRQ_abd_al_ilah_small
+                GFX_portrait_IRQ_hikmat_suleiman_small
+                GFX_Portrait_Arabia_Generic_1_small
+                GFX_portrait_PAL_amin_al_husseini_small
+                GFX_portrait_PER_mohammad_mosaddegh_small
+                GFX_portrait_PER_teymur_bakhtiar_small
             }
         }
         neutrality = {
@@ -665,11 +1212,30 @@ ethnicities = { arab }
                 GFX_Portrait_Arabia_Generic_2
                 GFX_Portrait_Arabia_Generic_3
                 GFX_portrait_yemen_imam_yahya
+                GFX_portrait_AFG_mohammad_hashim_khan
+                GFX_portrait_ASY_shimun_eshai
+                GFX_portrait_JOR_abdullah_bin_al_hussein
+                GFX_portrait_Sheikh_Mahmud_Barzanji
+                GFX_portrait_KUW_ahmad_al_sabah
+                GFX_portrait_oman_said_bin_taimur
+                GFX_portrait_PAL_harold_macmichael
+                GFX_portrait_PER_mohammad_hassan_mirza_qajar
+                GFX_portrait_RIF_abd_el_kri
+                GFX_portrait_Abdulaziz_Ibn_Saud
+                GFX_portrait_SYR_hashim_al_atassi
             }
             minister = {
                 GFX_Portrait_Arabia_Generic_2_small
                 GFX_Portrait_Arabia_Generic_3_small
                 GFX_portrait_yemen_imam_yahya_small
+                GFX_portrait_AFG_sardar_shah_mahmud_khan_small
+                GFX_portrait_AFG_nisar_muhammad_yousafzai_small
+                GFX_portrait_IRQ_abd_al_ilah_small
+                GFX_portrait_IRQ_hikmat_suleiman_small
+                GFX_Portrait_Arabia_Generic_1_small
+                GFX_portrait_PAL_amin_al_husseini_small
+                GFX_portrait_PER_mohammad_mosaddegh_small
+                GFX_portrait_PER_teymur_bakhtiar_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -679,7 +1245,6 @@ ethnicities = { arab }
             male = {
                 GFX_portrait_Mohammed_Zahir_Shah
                 GFX_portrait_egy_faud_i
-                GFX_portrait_Reza_Shah_Pahlavi
                 GFX_portrait_oman_said_bin_taimur
             }
             female = {
@@ -726,10 +1291,36 @@ ethnicities = { indian }
         GFX_RAJ_kodendera_subayya_thimayya
         GFX_Portrait_The_Raj_Army_Generic
         GFX_Portrait_The_Raj_Army_Generic_2
+        GFX_RAJ_noel_beresford_peirse
+        GFX_portrait_RAJ_frank_messervy
+        GFX_portrait_RAJ_douglas_gracey
+        GFX_portrait_RAJ_montagu_stopford
+        GFX_portrait_RAJ_francis_tuker
+        GFX_portrait_RAJ_ishar_singh
+        GFX_portrait_RAJ_parkash_singh
+        GFX_portrait_RAJ_arcot_doraiswamy_loganadan
+        GFX_portrait_RAJ_mohammed_zaman_kiani
+        GFX_portrait_RAJ_shah_nawaz_khan
+        GFX_portrait_RAJ_rajendrasinhji_jadeja
+        GFX_portrait_RAJ_mohammad_usman
+        GFX_portrait_RAJ_kodandera_subayya_thimayya
+        GFX_portrait_RAJ_sam_manekshaw
+        GFX_portrait_RAJ_muhammad_ayub_khan
+        GFX_portrait_RAJ_yahya_khan
+        GFX_portrait_RAJ_muhammad_musa
+        GFX_portrait_RAJ_mir_osman_ali_khan
+        GFX_portrait_RAJ_chithira_thirunal_balarama_varma
+        GFX_portrait_RAJ_ahmad_yar_khan
+        GFX_portrait_RAJ_huseyn_shaheed_suhrawardy
+        GFX_portrait_RAJ_maharaja_hari_singh
+        GFX_portrait_RAJ_umed_singh
+        GFX_portrait_RAJ_pratap_singh_rao_gaekwad
+        GFX_portrait_RAJ_maharaja_jayachamarajendra_wadiyar
     }
     navy_portraits = {
         GFX_Portrait_The_Raj_Generic_navy_1
         GFX_Portrait_The_Raj_Generic_navy_2
+        GFX_RAJ_herbert_fitzherbert
     }
     scientist_portraits = {
         female = {
@@ -747,15 +1338,32 @@ ethnicities = { indian }
         GFX_portrait_generic_india_male_04
         GFX_portrait_generic_india_male_05
         GFX_portrait_generic_india_male_06
+        GFX_portrait_RAJ_homi_j_bhabha
         }
     }
      political_portraits = {
         communism = {
             leader = {
                 #WIP
+                GFX_portrait_Gendun_Rinpoche
+                GFX_portrait_Bir_Shamsher_Singh_Thapa
+                GFX_RAJ_krishna_pillai
             }
             minister = {
                 #WIP
+                GFX_portrait_RAJ_arcot_doraiswamy_loganadan_small
+                GFX_portrait_RAJ_jawaharlal_nehru_small
+                GFX_portrait_RAJ_muhammad_ali_jinnah_small
+                GFX_portrait_RAJ_tara_singh_small
+                GFX_portrait_RAJ_mir_osman_ali_khan_small
+                GFX_portrait_RAJ_chithira_thirunal_balarama_varma_small
+                GFX_portrait_RAJ_ahmad_yar_khan_small
+                GFX_portrait_RAJ_huseyn_shaheed_suhrawardy_small
+                GFX_portrait_RAJ_maharaja_hari_singh_small
+                GFX_portrait_RAJ_bodh_chandra_singh_small
+                GFX_portrait_RAJ_umed_singh_small
+                GFX_portrait_RAJ_pratap_singh_rao_gaekwad_small
+                GFX_portrait_RAJ_maharaja_jayachamarajendra_wadiyar_small
             }
         }
         democratic = {
@@ -764,19 +1372,50 @@ ethnicities = { indian }
                 GFX_RAJ_pattabhi_sitaramayya
                 GFX_Portrait_The_Raj_Political_Leader_Generic
                 GFX_Portrait_The_Raj_Political_Leader_Generic_2
+                GFX_portrait_BAN_a_k_fazlul_huq
+                GFX_portrait_Tsarong_Wangyal
+                GFX_portrait_Bhakti_Thapa
             }
             minister = {
                 GFX_Portrait_The_Raj_Political_Leader_Generic_small
                 GFX_Portrait_The_Raj_Political_Leader_Generic_2_small
+                GFX_portrait_RAJ_arcot_doraiswamy_loganadan_small
+                GFX_portrait_RAJ_jawaharlal_nehru_small
+                GFX_portrait_RAJ_muhammad_ali_jinnah_small
+                GFX_portrait_RAJ_tara_singh_small
+                GFX_portrait_RAJ_mir_osman_ali_khan_small
+                GFX_portrait_RAJ_chithira_thirunal_balarama_varma_small
+                GFX_portrait_RAJ_ahmad_yar_khan_small
+                GFX_portrait_RAJ_huseyn_shaheed_suhrawardy_small
+                GFX_portrait_RAJ_maharaja_hari_singh_small
+                GFX_portrait_RAJ_bodh_chandra_singh_small
+                GFX_portrait_RAJ_umed_singh_small
+                GFX_portrait_RAJ_pratap_singh_rao_gaekwad_small
+                GFX_portrait_RAJ_maharaja_jayachamarajendra_wadiyar_small
             }
         }
         fascism = {
             leader = {
                 GFX_RAJ_veer_savarkar
+                GFX_portrait_Andruk_Tashi
+                GFX_portrait_Amar_Thapa
             }
             minister = {
                 GFX_Portrait_The_Raj_Political_Leader_Generic_small
                 GFX_Portrait_The_Raj_Political_Leader_Generic_2_small
+                GFX_portrait_RAJ_arcot_doraiswamy_loganadan_small
+                GFX_portrait_RAJ_jawaharlal_nehru_small
+                GFX_portrait_RAJ_muhammad_ali_jinnah_small
+                GFX_portrait_RAJ_tara_singh_small
+                GFX_portrait_RAJ_mir_osman_ali_khan_small
+                GFX_portrait_RAJ_chithira_thirunal_balarama_varma_small
+                GFX_portrait_RAJ_ahmad_yar_khan_small
+                GFX_portrait_RAJ_huseyn_shaheed_suhrawardy_small
+                GFX_portrait_RAJ_maharaja_hari_singh_small
+                GFX_portrait_RAJ_bodh_chandra_singh_small
+                GFX_portrait_RAJ_umed_singh_small
+                GFX_portrait_RAJ_pratap_singh_rao_gaekwad_small
+                GFX_portrait_RAJ_maharaja_jayachamarajendra_wadiyar_small
             }
         }
         neutrality = {
@@ -785,10 +1424,35 @@ ethnicities = { indian }
                 GFX_RAJ_pattabhi_sitaramayya
                 GFX_Portrait_The_Raj_Political_Leader_Generic
                 GFX_Portrait_The_Raj_Political_Leader_Generic_2
+                GFX_portrait_buthan_jigme_wangchuk
+                GFX_portrait_nepal_portrait_juddah_rana
+                GFX_portrait_RAJ_freeman_freeman_thomas
+                GFX_portrait_RAJ_mir_osman_ali_khan
+                GFX_portrait_RAJ_chithira_thirunal_balarama_varma
+                GFX_portrait_RAJ_ahmad_yar_khan
+                GFX_portrait_RAJ_huseyn_shaheed_suhrawardy
+                GFX_portrait_RAJ_maharaja_hari_singh
+                GFX_portrait_RAJ_bodh_chandra_singh
+                GFX_portrait_RAJ_umed_singh
+                GFX_portrait_RAJ_pratap_singh_rao_gaekwad
+                GFX_portrait_RAJ_maharaja_jayachamarajendra_wadiyar
             }
             minister = {
                 GFX_Portrait_The_Raj_Political_Leader_Generic_small
                 GFX_Portrait_The_Raj_Political_Leader_Generic_2_small
+                GFX_portrait_RAJ_arcot_doraiswamy_loganadan_small
+                GFX_portrait_RAJ_jawaharlal_nehru_small
+                GFX_portrait_RAJ_muhammad_ali_jinnah_small
+                GFX_portrait_RAJ_tara_singh_small
+                GFX_portrait_RAJ_mir_osman_ali_khan_small
+                GFX_portrait_RAJ_chithira_thirunal_balarama_varma_small
+                GFX_portrait_RAJ_ahmad_yar_khan_small
+                GFX_portrait_RAJ_huseyn_shaheed_suhrawardy_small
+                GFX_portrait_RAJ_maharaja_hari_singh_small
+                GFX_portrait_RAJ_bodh_chandra_singh_small
+                GFX_portrait_RAJ_umed_singh_small
+                GFX_portrait_RAJ_pratap_singh_rao_gaekwad_small
+                GFX_portrait_RAJ_maharaja_jayachamarajendra_wadiyar_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -838,8 +1502,6 @@ ethnicities = { south_american native_american }
     army_portraits = {
         GFX_portrait_Agustin_Pedro_Justo
         GFX_portrait_BRA_mascarenhas_de_morais
-        GFX_portrait_el_salvador_maximiliano_hernandez_martinez
-        GFX_portrait_nicaragua_portrait_anastasio_somoza_garcia
         GFX_Portrait_South_America_Generic_land_1
         GFX_Portrait_South_America_Generic_land_2
         GFX_Portrait_South_America_Generic_land_3
@@ -850,11 +1512,87 @@ ethnicities = { south_american native_american }
         GFX_portrait_south_america_generic_land_8
         GFX_portrait_south_america_generic_land_9
         GFX_portrait_south_america_generic_land_10
+        GFX_portrait_ARG_rodolfo_ghioldi
+        GFX_portrait_ARG_antonio_soto
+        GFX_portrait_ARG_carlos_marquez
+        GFX_portrait_ARG_eduardo_avalos
+        GFX_portrait_ARG_juan_tonazzi
+        GFX_portrait_ARG_juan_peron
+        GFX_portrait_ARG_alberto_gilbert
+        GFX_portrait_ARG_diego_mason
+        GFX_portrait_BOL_carlos_quintanilla
+        GFX_portrait_BOL_carlos_blanco_galindo
+        GFX_portrait_BOL_enrique_penaranda
+        GFX_portrait_BRA_olga_benario_prestes-export
+        GFX_portrait_BRA_integralist_general
+        GFX_portrait_BRA_augusto_fragoso
+        GFX_portrait_BRA_candido_mariano
+        GFX_portrait_BRA_alvaro_de_castro
+        GFX_portrait_BRA_gois_monterio
+        GFX_portrait_BRA_olympio_falconiere_da_cunha
+        GFX_portrait_BRA_euclides_zenobio_da_costa
+        GFX_portrait_BRA_floriano_de_lima_brayner
+        GFX_portrait_BRA_jose_de_albuquerque
+        GFX_portrait_BRA_henrique_teixeira_lott
+        GFX_portrait_BRA_pereira_de_oliveira
+        GFX_portrait_BRA_eduardo_guedes
+        GFX_portrait_BRA_cristovao_de_castro
+        GFX_portrait_BRA_milton_de_freitas
+        GFX_portrait_BRA_lampiao
+        GFX_portrait_CHL_carlos_ibanez_army
+        GFX_portrait_CHL_carlos_keller_reuf
+        GFX_portrait_CHL_manuel_manquilef
+        GFX_portrait_CHL_venancio_huenchual
+        GFX_portrait_CHL_esteban_romero_sandoval
+        GFX_portrait_CHL_bartolome_blanche
+        GFX_portrait_CHL_pedro_dartnell
+        GFX_portrait_CHL_guillermo_barrios_tirado
+        GFX_portrait_CHL_francisco_valderrama
+        GFX_portrait_CHL_augustin_de_guevara
+        GFX_portrait_CHL_pedro_calderon
+        GFX_portrait_CHL_ricardo_aguayo
+        GFX_portrait_CHL_humberto_valdivieso
+        GFX_portrait_CHL_gregorio_tascon
+        GFX_portrait_CHL_rafael_reyes
+        GFX_portrait_CHL_oscar_reeves_leiva
+        GFX_portrait_CHL_oscar_fuentes_pantoja
+        GFX_portrait_CHL_alfredo_portales_mourgues
+        GFX_portrait_CHL_peter_hansen
+        GFX_portrait_CHL_manuel_pedregal
+        GFX_portrait_CHL_augusto_pinochet
+        GFX_portrait_CHL_carlos_prats
+        GFX_portrait_CHL_rene_schneider
+        GFX_portrait_CHL_quintin_lame
+        GFX_portrait_Gustavo_Rojas_Pinilla
+        GFX_portrait_MEX_lazaro_cardenas
+        GFX_portrait_MEX_heliodoro_charis
+        GFX_portrait_MEX_gildardo_magana
+        GFX_portrait_MEX_manuel_perez_trevino
+        GFX_portrait_MEX_abelardo_rodriguez
+        GFX_portrait_MEX_avila_military
+        GFX_portrait_MEX_luis_farell
+        GFX_portrait_PAR_jose_felix_estigarribia
+        GFX_portrait_URG_arnulf_fuhrmann
     }
     navy_portraits = {
         GFX_Portrait_South_America_Generic_navy_1
         GFX_Portrait_South_America_Generic_navy_2
         GFX_Portrait_South_America_Generic_navy_3
+        GFX_portrait_ARG_alberto_teisaire
+        GFX_portrait_ARG_benito_sueyro
+        GFX_portrait_ARG_leon_scasso
+        GFX_portrait_BRA_augusto_rademaker
+        GFX_portrait_BRA_henrique_guilhem
+        GFX_portrait_BRA_silvio_de_noronha
+        GFX_portrait_BRA_protogenes_guimaraes
+        GFX_portrait_BRA_renato_de_almeida_guillobel
+        GFX_portrait_BRA_alvaro_alberto_da_motta_e_silva
+        GFX_portrait_CHL_vincente_merino_bielich
+        GFX_portrait_CHL_olegario_reyes
+        GFX_portrait_CHL_emilio_soto
+        GFX_portrait_CHL_jorge_cobo
+        GFX_portrait_MEX_othon_blanco
+        GFX_portrait_MEX_heriberto_corona
     }
     scientist_portraits = {
         female = {
@@ -883,10 +1621,65 @@ ethnicities = { south_american native_american }
             leader = {
                 GFX_portrait_MEX_lazaro_cardenas
                 GFX_Portrait_South_America_Generic_1
+                GFX_portrait_ARG_rodolfo_ghioldi
+                GFX_portrait_ARG_antonio_soto
+                GFX_portrait_BOL_gustavo_adolfo_navarro
+                GFX_portrait_Severino_Ruiz-Tagle
+                GFX_portrait_CHL_elias_lafertte_gavino
+                GFX_portrait_CHR_council
+                GFX_portrait_David_de_Vidal
+                GFX_portrait_Jose_Maria_Barahona
+                GFX_portrait_Guillermo_Cabral
+                GFX_portrait_Fernando_Bayo
+                GFX_portrait_Juan_Toro
+                GFX_portrait_Benito_Ubico
+                GFX_portrait_GAR_council
+                GFX_portrait_Maximo_Arbenz
+                GFX_portrait_Lorenzo_Ferrera
+                GFX_portrait_IAS_council
+                GFX_portrait_INC_council
+                GFX_portrait_INU_council
+                GFX_portrait_ITZ_council
+                GFX_portrait_MAY_council
+                GFX_portrait_MEX_hernan_laborde
+                GFX_portrait_MIS_council
+                GFX_portrait_NAH_council
+                GFX_portrait_Francisco_Leiva
+                GFX_portrait_Bartolome_Sinibaldi
+                GFX_portrait_July_Portocarrero
+                GFX_portrait_Hilarion_Lynch
+                GFX_portrait_Venancio_Flores
+                GFX_portrait_URG_eugenio_gomez
+                GFX_portrait_Juan_Bautista_Fuenmayor
             }
             minister = {
                 GFX_portrait_MEX_lazaro_cardenas_small
                 GFX_Portrait_South_America_Generic_1_small
+                GFX_portrait_ARG_enrique_mosca_small
+                GFX_portrait_BRA_lindolfo_collor_small
+                GFX_portrait_BRA_ansio_teixeira_small
+                GFX_portrait_BRA_armando_sales_oliveria_small
+                GFX_portrait_BRA_minervino_de_oliveira_small
+                GFX_portrait_BRA_apolinio_de_carvalho_small
+                GFX_portrait_BRA_gustavo_barroso_small
+                GFX_portrait_BRA_miguel_reale_small
+                GFX_portrait_BRA_oliveria_viana_small
+                GFX_portrait_BRA_henry_ford_small
+                GFX_portrait_CHL_elias_lafertte_gavino_small
+                GFX_portrait_CHL_carlos_ibanez_small
+                GFX_portrait_CHL_carlos_keller_reuf_small
+                GFX_portrait_CHL_juan_gomez_millas_small
+                GFX_portrait_CHL_manuel_hidalgo_plaza_small
+                GFX_portrait_CHL_gabriel_gonzales_videla_small
+                GFX_portrait_CHL_eduardo_cruz_coke_small
+                GFX_portrait_CHL_manuel_manquilef_small
+                GFX_portrait_CHL_esteban_romero_sandoval_small
+                GFX_portrait_CHL_francisco_valderrama_small
+                GFX_portrait_CHL_ricardo_aguayo_small
+                GFX_portrait_CHL_humberto_valdivieso_small
+                GFX_portrait_MEX_avila_civil_small
+                GFX_portrait_MEX_vicente_lombardo_small
+                GFX_portrait_MEX_pablo_gonzalez_small
             }
         }
         democratic = {
@@ -901,6 +1694,34 @@ ethnicities = { south_american native_american }
                 GFX_portrait_panama_harmodio_arias_madrid
                 GFX_Portrait_South_America_Generic_2
                 GFX_Portrait_South_America_Generic_3
+                GFX_portrait_ARG_enrique_mosca
+                GFX_portrait_Jorge_Blanco
+                GFX_portrait_BRA_getulio_vargas
+                GFX_portrait_BRA_armando_sales_oliveria
+                GFX_portrait_CHR_council
+                GFX_portrait_Eduardo_Santo
+                GFX_portrait_Leon_Cortes_Castro
+                GFX_portrait_Federico_Laredo_Bru
+                GFX_portrait_Jacinto_Gonzales
+                GFX_Portrait_ecuador_federico_paez
+                GFX_portrait_Aurelio_Mosquera
+                GFX_portrait_Victoriano_Ubico
+                GFX_portrait_GAR_council
+                GFX_portrait_Justo_Arbenz
+                GFX_portrait_honduras_portrait_tiburcio_carias_andino
+                GFX_portrait_IAS_council
+                GFX_portrait_INC_council
+                GFX_portrait_INU_council
+                GFX_portrait_ITZ_council
+                GFX_portrait_MAY_council
+                GFX_portrait_MIS_council
+                GFX_portrait_NAH_council
+                GFX_portrait_Juan_Bautista_Sacasa
+                GFX_portrait_Juan_Demostenes_Arosemena
+                GFX_portrait_Emilio_Melgarejo
+                GFX_portrait_PAR_eusebio_ayala
+                GFX_portrait_Sebastian_Lynch
+                GFX_portrait_Luis_Figueroa
             }
             minister = {
                 GFX_Portrait_chile_arturo_alessandri_small
@@ -911,6 +1732,32 @@ ethnicities = { south_american native_american }
                 GFX_portrait_panama_harmodio_arias_madrid_small
                 GFX_Portrait_South_America_Generic_2_small
                 GFX_Portrait_South_America_Generic_3_small
+                GFX_portrait_ARG_enrique_mosca_small
+                GFX_portrait_BRA_lindolfo_collor_small
+                GFX_portrait_BRA_ansio_teixeira_small
+                GFX_portrait_BRA_armando_sales_oliveria_small
+                GFX_portrait_BRA_minervino_de_oliveira_small
+                GFX_portrait_BRA_apolinio_de_carvalho_small
+                GFX_Portrait_South_America_Generic_1_small
+                GFX_portrait_BRA_gustavo_barroso_small
+                GFX_portrait_BRA_miguel_reale_small
+                GFX_portrait_BRA_oliveria_viana_small
+                GFX_portrait_BRA_henry_ford_small
+                GFX_portrait_CHL_elias_lafertte_gavino_small
+                GFX_portrait_CHL_carlos_ibanez_small
+                GFX_portrait_CHL_carlos_keller_reuf_small
+                GFX_portrait_CHL_juan_gomez_millas_small
+                GFX_portrait_CHL_manuel_hidalgo_plaza_small
+                GFX_portrait_CHL_gabriel_gonzales_videla_small
+                GFX_portrait_CHL_eduardo_cruz_coke_small
+                GFX_portrait_CHL_manuel_manquilef_small
+                GFX_portrait_CHL_esteban_romero_sandoval_small
+                GFX_portrait_CHL_francisco_valderrama_small
+                GFX_portrait_CHL_ricardo_aguayo_small
+                GFX_portrait_CHL_humberto_valdivieso_small
+                GFX_portrait_MEX_avila_civil_small
+                GFX_portrait_MEX_vicente_lombardo_small
+                GFX_portrait_MEX_pablo_gonzalez_small
             }
         }
         fascism = {
@@ -919,11 +1766,63 @@ ethnicities = { south_american native_american }
                 GFX_portrait_BRA_mascarenhas_de_morais
                 GFX_portrait_dominca_rafael_trujillo
                 GFX_portrait_el_salvador_maximiliano_hernandez_martinez
+                GFX_portrait_CHR_council
+                GFX_portrait_Isidoro_Sotomayor
+                GFX_portrait_Lisandro_Barillas
+                GFX_portrait_Wenceslao_Carmona
+                GFX_portrait_Jacinto_Peynado
+                GFX_portrait_Andres_Guilarte
+                GFX_portrait_GAR_council
+                GFX_portrait_Diego_Barahona
+                GFX_portrait_Pedro_Figueroa
+                GFX_portrait_IAS_council
+                GFX_portrait_INC_council
+                GFX_portrait_INU_council
+                GFX_portrait_ITZ_council
+                GFX_portrait_MAY_council
+                GFX_portrait_MEX_Salvador_Abascal
+                GFX_portrait_MEX_saturnino_cedillo
+                GFX_portrait_MIS_council
+                GFX_portrait_NAH_council
+                GFX_portrait_Jose_Francisco_Leiva
+                GFX_portrait_Tiburcio_Andino
+                GFX_portrait_Francisco_Daza
+                GFX_Portrait_peru_oscar_benavides
+                GFX_portrait_Manuel_Prado_Ugarteche
+                GFX_portrait_Bernardo_Gonzalez
+                GFX_portrait_URG_arnulf_fuhrmann
+                GFX_portrait_Eleazar_Lopez_Contreras
             }
             minister = {
                 GFX_portrait_BRA_mascarenhas_de_morais_small
                 GFX_portrait_dominca_rafael_trujillo_small
                 GFX_portrait_el_salvador_maximiliano_hernandez_martinez_small
+                GFX_portrait_ARG_enrique_mosca_small
+                GFX_portrait_BRA_lindolfo_collor_small
+                GFX_portrait_BRA_ansio_teixeira_small
+                GFX_portrait_BRA_armando_sales_oliveria_small
+                GFX_portrait_BRA_minervino_de_oliveira_small
+                GFX_portrait_BRA_apolinio_de_carvalho_small
+                GFX_Portrait_South_America_Generic_1_small
+                GFX_portrait_BRA_gustavo_barroso_small
+                GFX_portrait_BRA_miguel_reale_small
+                GFX_portrait_BRA_oliveria_viana_small
+                GFX_portrait_BRA_henry_ford_small
+                GFX_portrait_CHL_elias_lafertte_gavino_small
+                GFX_portrait_CHL_carlos_ibanez_small
+                GFX_portrait_CHL_carlos_keller_reuf_small
+                GFX_portrait_CHL_juan_gomez_millas_small
+                GFX_portrait_CHL_manuel_hidalgo_plaza_small
+                GFX_portrait_CHL_gabriel_gonzales_videla_small
+                GFX_portrait_CHL_eduardo_cruz_coke_small
+                GFX_portrait_CHL_manuel_manquilef_small
+                GFX_portrait_CHL_esteban_romero_sandoval_small
+                GFX_portrait_CHL_francisco_valderrama_small
+                GFX_portrait_CHL_ricardo_aguayo_small
+                GFX_portrait_CHL_humberto_valdivieso_small
+                GFX_portrait_MEX_avila_civil_small
+                GFX_portrait_MEX_vicente_lombardo_small
+                GFX_portrait_MEX_pablo_gonzalez_small
             }
         }
         neutrality = {
@@ -938,6 +1837,33 @@ ethnicities = { south_american native_american }
                 GFX_portrait_panama_harmodio_arias_madrid
                 GFX_Portrait_South_America_Generic_2
                 GFX_Portrait_South_America_Generic_3
+                GFX_portrait_BRA_arlindo_veiga_dos_santos
+                GFX_portrait_Domingo_Blanco
+                GFX_portrait_CHL_carlos_ibanez
+                GFX_portrait_CHR_council
+                GFX_portrait_Mariano_Ospina_Perez
+                GFX_portrait_Jorge_Peralta
+                GFX_portrait_Gregorio_Morales
+                GFX_portrait_Horacio_Cabral
+                GFX_portrait_Jose_La_Mar
+                GFX_portrait_Bartolome_Vasconcelos
+                GFX_portrait_GAR_council
+                GFX_portrait_Lisandro_Machado
+                GFX_portrait_IAS_council
+                GFX_portrait_INC_council
+                GFX_portrait_INU_council
+                GFX_portrait_ITZ_council
+                GFX_portrait_MAY_council
+                GFX_portrait_MEX_lazaro_cardenas
+                GFX_portrait_MIS_council
+                GFX_portrait_NAH_council
+                GFX_portrait_nicaragua_portrait_anastasio_somoza_garcia
+                GFX_portrait_Aniceto_Andino
+                GFX_portrait_Manuel_de_la_Cruz
+                GFX_portrait_Santiago_Ruiz-Tagle
+                GFX_portrait_Juan_Manuel_Aguirre
+                GFX_portrait_URG_luis_alberto_herrera
+                GFX_portrait_Patricio_Franco
             }
             minister = {
                 GFX_Portrait_chile_arturo_alessandri_small
@@ -948,6 +1874,32 @@ ethnicities = { south_american native_american }
                 GFX_portrait_panama_harmodio_arias_madrid_small
                 GFX_Portrait_South_America_Generic_2_small
                 GFX_Portrait_South_America_Generic_3_small
+                GFX_portrait_ARG_enrique_mosca_small
+                GFX_portrait_BRA_lindolfo_collor_small
+                GFX_portrait_BRA_ansio_teixeira_small
+                GFX_portrait_BRA_armando_sales_oliveria_small
+                GFX_portrait_BRA_minervino_de_oliveira_small
+                GFX_portrait_BRA_apolinio_de_carvalho_small
+                GFX_Portrait_South_America_Generic_1_small
+                GFX_portrait_BRA_gustavo_barroso_small
+                GFX_portrait_BRA_miguel_reale_small
+                GFX_portrait_BRA_oliveria_viana_small
+                GFX_portrait_BRA_henry_ford_small
+                GFX_portrait_CHL_elias_lafertte_gavino_small
+                GFX_portrait_CHL_carlos_ibanez_small
+                GFX_portrait_CHL_carlos_keller_reuf_small
+                GFX_portrait_CHL_juan_gomez_millas_small
+                GFX_portrait_CHL_manuel_hidalgo_plaza_small
+                GFX_portrait_CHL_gabriel_gonzales_videla_small
+                GFX_portrait_CHL_eduardo_cruz_coke_small
+                GFX_portrait_CHL_manuel_manquilef_small
+                GFX_portrait_CHL_esteban_romero_sandoval_small
+                GFX_portrait_CHL_francisco_valderrama_small
+                GFX_portrait_CHL_ricardo_aguayo_small
+                GFX_portrait_CHL_humberto_valdivieso_small
+                GFX_portrait_MEX_avila_civil_small
+                GFX_portrait_MEX_vicente_lombardo_small
+                GFX_portrait_MEX_pablo_gonzalez_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -966,7 +1918,6 @@ ethnicities = { south_american native_american }
      }
     female_portraits = { # For any non-queen, non-spy use
     GFX_portrait_Fanny_Edelman
-    GFX_HOL_fanny_schoonheyt
     }
     operative_portraits = {
         male = {
@@ -1026,6 +1977,51 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
         GFX_portrait_Finland_Generic_land_5
         GFX_portrait_Finland_Generic_land_6
         GFX_portrait_Finland_Generic_land_7
+        GFX_portrait_DEN_erik_with
+        GFX_portrait_DEN_frederik_christian_essemann
+        GFX_portrait_DEN_carl_jacobsen
+        GFX_portrait_DEN_christian_peder_kryssing
+        GFX_portrait_DEN_erik_leschly
+        GFX_portrait_DEN_erik_moller
+        GFX_portrait_DEN_paul_ramm
+        GFX_portrait_DEN_charles_henry_rye
+        GFX_portrait_EST_andres_larka
+        GFX_portrait_EST_herbert_brede
+        GFX_portrait_EST_otto_heinze
+        GFX_portrait_EST_aleksander_jaakson
+        GFX_portrait_EST_johan_laidoner
+        GFX_portrait_FIN_carl_mannerheim
+        GFX_portrait_FIN_kurt_martti_wallenius
+        GFX_portrait_FIN_fanni_luukkonen
+        GFX_portrait_FIN_lauri_torni
+        GFX_portrait_FIN_akseli_anttila
+        GFX_portrait_FIN_emil_vaateri
+        GFX_portrait_FIN_eyolf_mattsson
+        GFX_portrait_FIN_toivo_antikainen
+        GFX_portrait_ICE_bjorn_sveinsson_bjornsson
+        GFX_portrait_KAR_jalmari_takkinen
+        GFX_portrait_LAT_janis_balodis
+        GFX_portrait_LAT_martins_penikis
+        GFX_portrait_LAT_hermanis_buks
+        GFX_portrait_LAT_fricis_virsaitis
+        GFX_portrait_LAT_andrejs_krustins
+        GFX_portrait_LAT_zanis_bahs
+        GFX_portrait_LAT_krisjanis_berkis
+        GFX_portrait_LIT_stasys_rastikis
+        GFX_portrait_LIT_edvardas_adamkavicius
+        GFX_portrait_LIT_kazys_skucas
+        GFX_portrait_LIT_stasys_pundzevicius
+        GFX_portrait_LIT_kazys_musteikis
+        GFX_portrait_NOR_lev_trotskij
+        GFX_portrait_NOR_carl_gustav_fleischer
+        GFX_portrait_NOR_jacob_ager_laurantzon
+        GFX_portrait_NOR_wilhelm_von_tangen_hansteen
+        GFX_portrait_NOR_jacob_hvinden_haug
+        GFX_portrait_NOR_otto_ruge
+        GFX_portrait_SWE_folke_hogberg
+        GFX_portrait_SWE_erik_af_edholm
+        GFX_portrait_SWE_olof_thornell
+        GFX_portrait_SWE_ernst_linder
     }
     navy_portraits = {
         GFX_portrait_FIN_ragnar_hakola
@@ -1033,6 +2029,17 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
         GFX_portrait_Finland_Generic_navy_1
         GFX_portrait_Finland_Generic_navy_2
         GFX_portrait_Finland_Generic_navy_3
+        GFX_portrait_DEN_emmanuel_briand_de_crevecoeur
+        GFX_portrait_DEN_christian_evers
+        GFX_portrait_DEN_paul_ipsen
+        GFX_portrait_NOR_king_haakon_vii
+        GFX_portrait_NOR_elias_corneliussen
+        GFX_portrait_jacob_von_der_lippe
+        GFX_portrait_edgar_otto
+        GFX_portrait_carsten_tank_nielsen
+        GFX_portrait_NOR_henry_diesen
+        GFX_portrait_NOR_edvard_christian_danielsen
+        GFX_portrait_SWE_claes_lindstrom
     }
     scientist_portraits = {
         female = {
@@ -1070,15 +2077,53 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_DEN_niels_bohr
+        GFX_portrait_SWE_lise_meitner
         }
     }
      political_portraits = {
         communism = {
             leader = {
                 #WIP
+                GFX_portrait_EST_jaan_anvelt
+                GFX_portrait_EST_johannes_kabin
+                GFX_portrait_FIN_otto_wille_kuusinen
+                GFX_portrait_ICE_brynjolfur_bjarnason
+                GFX_portrait_Peteris_Irklis
+                GFX_portrait_LAT_augusts_kirhensteins
+                GFX_portrait_lat_vilis_lacis
+                GFX_portrait_LIT_zigmas_angarietis
+                GFX_portrait_LIT_antanas_snieskus
+                GFX_portrait_NOR_adam_egede_nissen
+                GFX_portrait_NOR_olav_scheflo
+                GFX_portrait_SWE_nils_flyg
             }
             minister = {
                 #WIP
+                GFX_portrait_DEN_christmas_moller_small
+                GFX_portrait_DEN_vilhelm_buhl_small
+                GFX_portrait_DEN_erik_scavenius_small
+                GFX_portrait_DEN_cay_lembcke_small
+                GFX_portrait_FIN_risto_ryti_small
+                GFX_portrait_FIN_otto_wille_kuusinen_small
+                GFX_portrait_ICE_hermann_jonasson_small
+                GFX_portrait_ICE_gisli_sigurbjornsson_small
+                GFX_portrait_ICE_brynjolfur_bjarnason_small
+                GFX_portrait_ICE_sveinn_bjornsson_small
+                GFX_portrait_ICE_olafur_thors_small
+                GFX_Portrait_latvia_karlis_ulmanis_small
+                GFX_portrait_lat_fricis_menders_small
+                GFX_portrait_lat_vilis_lacis_small
+                GFX_portrait_NOR_martin_tranmael_small
+                GFX_portrait_NOR_johan_h_andresen_small
+                GFX_portrait_NOR_olav_scheflo_small
+                GFX_portrait_NOR_peder_anker_wedel_jarlsberg_small
+                GFX_portrait_NOR_jonas_lie_small
+                GFX_portrait_SWE_axel_pehrsson_bramstorp_small
+                GFX_portrait_SWE_nils_flyg_small
+                GFX_portrait_SWE_gosta_bagge_small
+                GFX_portrait_SWE_birger_furugard_small
+                GFX_portrait_SWE_karl_kilbom_small
             }
         }
         democratic = {
@@ -1095,12 +2140,45 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
                 GFX_portrait_Johan_Nygaardsvold
                 GFX_portrait_SWE_per_albin_hansson
                 GFX_portrait_lat_vilis_lacis
+                GFX_portrait_EST_jaan_tonisson
+                GFX_portrait_ICE_hermann_jonasson
+                GFX_portrait_ICE_olafur_thors
+                GFX_portrait_KAR_ukki_vainamoinen
+                GFX_portrait_LAT_alberts_kviesis
+                GFX_portrait_LIT_kazys_grinius
+                GFX_portrait_LIT_petras_schatz
+                GFX_portrait_NOR_martin_tranmael
+                GFX_portrait_NOR_johan_h_andresen
+                GFX_portrait_SWE_nordic_defense_council
+                GFX_portrait_SWE_axel_pehrsson_bramstorp
+                GFX_portrait_SWE_gosta_bagge
             }
             minister = {
                 GFX_Portrait_estonia_konstantin_pats_small
                 GFX_portrait_lat_fricis_menders_small
                 GFX_Portrait_latvia_karlis_ulmanis_small
                 GFX_portrait_lat_vilis_lacis_small
+                GFX_portrait_DEN_christmas_moller_small
+                GFX_portrait_DEN_vilhelm_buhl_small
+                GFX_portrait_DEN_erik_scavenius_small
+                GFX_portrait_DEN_cay_lembcke_small
+                GFX_portrait_FIN_risto_ryti_small
+                GFX_portrait_FIN_otto_wille_kuusinen_small
+                GFX_portrait_ICE_hermann_jonasson_small
+                GFX_portrait_ICE_gisli_sigurbjornsson_small
+                GFX_portrait_ICE_brynjolfur_bjarnason_small
+                GFX_portrait_ICE_sveinn_bjornsson_small
+                GFX_portrait_ICE_olafur_thors_small
+                GFX_portrait_NOR_martin_tranmael_small
+                GFX_portrait_NOR_johan_h_andresen_small
+                GFX_portrait_NOR_olav_scheflo_small
+                GFX_portrait_NOR_peder_anker_wedel_jarlsberg_small
+                GFX_portrait_NOR_jonas_lie_small
+                GFX_portrait_SWE_axel_pehrsson_bramstorp_small
+                GFX_portrait_SWE_nils_flyg_small
+                GFX_portrait_SWE_gosta_bagge_small
+                GFX_portrait_SWE_birger_furugard_small
+                GFX_portrait_SWE_karl_kilbom_small
             }
         }
         fascism = {
@@ -1108,10 +2186,38 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
                 GFX_portrait_ICE_sveinn_bjornsson
                 GFX_portrait_NOR_vidkun_quisling_1
                 GFX_portrait_lat_vilis_lacis
+                GFX_portrait_DEN_cay_lembcke
+                GFX_portrait_EST_artur_sirk
+                GFX_portrait_ICE_gisli_sigurbjornsson
+                GFX_portrait_KAR_ukki_vainamoinen
+                GFX_portrait_NOR_josef_terboven
+                GFX_portrait_NOR_jonas_lie
             }
             minister = {
                 GFX_portrait_ice_sveinn_bjornsson_small
                 GFX_portrait_lat_vilis_lacis_small
+                GFX_portrait_DEN_christmas_moller_small
+                GFX_portrait_DEN_vilhelm_buhl_small
+                GFX_portrait_DEN_erik_scavenius_small
+                GFX_portrait_DEN_cay_lembcke_small
+                GFX_portrait_FIN_risto_ryti_small
+                GFX_portrait_FIN_otto_wille_kuusinen_small
+                GFX_portrait_ICE_hermann_jonasson_small
+                GFX_portrait_ICE_gisli_sigurbjornsson_small
+                GFX_portrait_ICE_brynjolfur_bjarnason_small
+                GFX_portrait_ICE_olafur_thors_small
+                GFX_Portrait_latvia_karlis_ulmanis_small
+                GFX_portrait_lat_fricis_menders_small
+                GFX_portrait_NOR_martin_tranmael_small
+                GFX_portrait_NOR_johan_h_andresen_small
+                GFX_portrait_NOR_olav_scheflo_small
+                GFX_portrait_NOR_peder_anker_wedel_jarlsberg_small
+                GFX_portrait_NOR_jonas_lie_small
+                GFX_portrait_SWE_axel_pehrsson_bramstorp_small
+                GFX_portrait_SWE_nils_flyg_small
+                GFX_portrait_SWE_gosta_bagge_small
+                GFX_portrait_SWE_birger_furugard_small
+                GFX_portrait_SWE_karl_kilbom_small
             }
         }
         neutrality = {
@@ -1128,12 +2234,48 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
                 GFX_portrait_Johan_Nygaardsvold
                 GFX_portrait_SWE_per_albin_hansson
                 GFX_portrait_lat_vilis_lacis
+                GFX_portrait_DEN_christian_x
+                GFX_portrait_DEN_freedom_council
+                GFX_portrait_FIN_carl_mannerheim
+                GFX_portrait_FIN_risto_ryti
+                GFX_portrait_ICE_sveinn_bjornsson
+                GFX_portrait_KAR_jalmari_takkinen
+                GFX_portrait_LAT_janis_balodis
+                GFX_Portrait_lithuania_antanas_smetona
+                GFX_portrait_LIT_karl_gero_von_urach_father
+                GFX_portrait_LIT_karl_gero_von_urach
+                GFX_portrait_LIT_stasys_rastikis
+                GFX_portrait_NOR_peder_anker_wedel_jarlsberg
+                GFX_portrait_NOR_queen_mathilde_i
+                GFX_portrait_NOR_king_haakon_vii
+                GFX_portrait_NOR_prince_olav
             }
             minister = {
                 GFX_Portrait_estonia_konstantin_pats_small
                 GFX_portrait_lat_fricis_menders_small
                 GFX_Portrait_latvia_karlis_ulmanis_small
                 GFX_portrait_lat_vilis_lacis_small
+                GFX_portrait_DEN_christmas_moller_small
+                GFX_portrait_DEN_vilhelm_buhl_small
+                GFX_portrait_DEN_erik_scavenius_small
+                GFX_portrait_DEN_cay_lembcke_small
+                GFX_portrait_FIN_risto_ryti_small
+                GFX_portrait_FIN_otto_wille_kuusinen_small
+                GFX_portrait_ICE_hermann_jonasson_small
+                GFX_portrait_ICE_gisli_sigurbjornsson_small
+                GFX_portrait_ICE_brynjolfur_bjarnason_small
+                GFX_portrait_ICE_sveinn_bjornsson_small
+                GFX_portrait_ICE_olafur_thors_small
+                GFX_portrait_NOR_martin_tranmael_small
+                GFX_portrait_NOR_johan_h_andresen_small
+                GFX_portrait_NOR_olav_scheflo_small
+                GFX_portrait_NOR_peder_anker_wedel_jarlsberg_small
+                GFX_portrait_NOR_jonas_lie_small
+                GFX_portrait_SWE_axel_pehrsson_bramstorp_small
+                GFX_portrait_SWE_nils_flyg_small
+                GFX_portrait_SWE_gosta_bagge_small
+                GFX_portrait_SWE_birger_furugard_small
+                GFX_portrait_SWE_karl_kilbom_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -1143,7 +2285,6 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
             male = {
                 GFX_portrait_FIN_carl_mannerheim
                 GFX_portrait_FIN_risto_ryti
-                GFX_portrait_LIT_Antanas_Gustaitis
                 GFX_Portrait_lithuania_antanas_smetona
             }
             female = {
@@ -1152,7 +2293,6 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
         }
      }
     female_portraits = { # For any non-queen, non-spy use
-        GFX_portrait_FIN_fanni_luukkonen
     }
     operative_portraits = {
         male = {
@@ -1202,12 +2342,10 @@ german_group = {
 heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage_ashkenazi }
 
     army_portraits = {
-        GFX_portrait_GER_erich_koch
         GFX_portrait_ger_felix_steiner
         GFX_portrait_GER_hans_krebs
         GFX_portrait_ger_hans_von_luck
         GFX_portrait_GER_oswald_lutz
-        GFX_portrait_GER_walter_warlimont
         GFX_portrait_GER_walther_nehring
         GFX_portrait_GER_werner_von_blomberg
         GFX_portrait_GER_werner_von_fritsch
@@ -1242,10 +2380,51 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
         GFX_portrait_GER_wilhelm_ritter_von_leeb
         GFX_portrait_chi_alexander_von_falkenhausen
         GFX_portrait_ger_von_lettow_vorbeck
+        GFX_portrait_AUS_ernst_rudiger_starhemberg
+        GFX_portrait_AUS_karl_eglseer
+        GFX_portrait_AUS_friedrich_materna
+        GFX_portrait_AUS_emil_liebitzky
+        GFX_portrait_AUS_ludwig_von_eimannsberger
+        GFX_portrait_AUS_alfred_ritter_von_hubicki
+        GFX_portrait_AUS_valentin_feuerstein
+        GFX_portrait_AUS_ernst_hammer
+        GFX_portrait_AUS_eduard_barger
+        GFX_portrait_AUS_mauritz_von_wiktorin
+        GFX_portrait_AUS_curt_von_jesser
+        GFX_portrait_AUS_anton_kienbauer
+        GFX_portrait_AUS_julius_deutsch
+        GFX_portrait_AUS_richard_steidle
+        GFX_portrait_europe_generic_land_13
+        GFX_portrait_AUS_alfred_jansa
+        GFX_portrait_AUS_wilhelm_gebauer
+        GFX_portrait_AUS_theodor_korner
+        GFX_portrait_BAY_rupprecht_of_bavaria
+        GFX_portrait_ger_august_von_mackensen
+        GFX_portrait_GER_gerd_von_rundstedt
+        GFX_portrait_GER_gunther_von_kluge
+        GFX_portrait_GER_vincenz_muller
+        GFX_portrait_GER_maximilian_von_weichs
+        GFX_portrait_GER_franz_ritter_von_epp
+        GFX_portrait_GER_jurgen_von_blumenthal
+        GFX_portrait_GER_walter_kruger
+        GFX_portrait_GER_hans_kahle
+        GFX_portrait_GER_hans_marchwitza
+        GFX_portrait_GER_arno_von_lenski
+        GFX_portrait_GER_hermann_ehrhardt
+        GFX_portrait_hol_izaak_reijnders
+        GFX_portrait_hol_petrus_wilhelmus_best
+        GFX_portrait_hol_godfried_van_voorst_tot_voorst
+        GFX_HOL_fanny_schoonheyt
+        GFX_portrait_LUX_felix_bourbon_parma
+        GFX_portrait_PRE_eitel_friedrich
+        GFX_Portrait_Europe_Generic_land_2
+        GFX_portrait_SWI_henri_guisan
+        GFX_portrait_SWI_max_waibel
+        GFX_portrait_SWI_jakob_labhart
+        GFX_portrait_SWI_jakob_huber
     }
     navy_portraits = {
         GFX_portrait_GER_rolf_carls
-        GFX_portrait_GER_konstantin_von_neurath
         GFX_portrait_GER_alfred_saalwachter
         GFX_portrait_GER_erich_raeder
         GFX_Portrait_Germany_Generic_navy_1
@@ -1255,6 +2434,12 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
         GFX_portrait_GER_hermann_boehm
         GFX_portrait_GER_karl_donitz
         GFX_portrait_GER_wilhelm_marschall
+        GFX_portrait_AUS_johannes_von_liechtenstein
+        GFX_portrait_AUS_carl_heinz_birnbacher
+        GFX_portrait_HOL_johannes_theodorus_furstner
+        GFX_portrait_hol_conrad_helfrich
+        GFX_portrait_hol_karel_doorman
+        GFX_portrait_SWI_georg_von_trapp
     }
     scientist_portraits = {
         female = {
@@ -1292,6 +2477,29 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_AUS_herbert_wagner
+        GFX_portrait_AUS_eugen_sanger
+        GFX_portrait_AUS_hedy_lamarr
+        GFX_portrait_AUS_egon_schweidler
+        GFX_portrait_AUS_paul_eisler
+        GFX_portrait_GER_werner_heisenberg
+        GFX_portrait_GER_peter_adolf_thiessen
+        GFX_portrait_GER_gustav_ludwig_hertz
+        GFX_portrait_GER_eduard_grote
+        GFX_portrait_GER_karl_heinrich_emil_becker
+        GFX_portrait_GER_ferdinand_porsche
+        GFX_portrait_GER_erwin_aders
+        GFX_portrait_GER_hermann_burkhardt
+        GFX_portrait_GER_ulrich_gabler
+        GFX_portrait_GER_hellmuth_walter
+        GFX_portrait_GER_wernher_von_braun
+        GFX_portrait_GER_hans_von_ohain
+        GFX_portrait_GER_max_kramer
+        GFX_portrait_GER_kurt_tank
+        GFX_portrait_GER_henrich_focke
+        GFX_portrait_GER_manfred_von_ardenne
+        GFX_portrait_GER_konrad_zuse
+        GFX_portrait_HOL_anthony_fokker
         }
     }
      political_portraits = {
@@ -1299,16 +2507,66 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
             leader = {
                 GFX_portrait_GER_weli_kayum_chan
                 GFX_portrait_GER_wilhelm_pieck
+                GFX_portrait_AUS_johann_koplenig
+                GFX_portrait_HOL_lou_de_visser
+                GFX_portrait_LUX_charles_marx
+                GFX_portrait_SWI_fritz_platten
             }
             minister = {
                 #WIP
+                GFX_portrait_AUS_johannes_von_liechtenstein_small
+                GFX_portrait_AUS_alois_of_liechtenstein_small
+                GFX_portrait_GER_otto_strasser_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_GER_konstantin_von_neurath_small
+                GFX_portrait_GER_fritz_todt_small
+                GFX_portrait_GER_albert_speer_small
+                GFX_portrait_GER_joseph_goebbels_small
+                GFX_portrait_GER_rudolf_hess_small
+                GFX_portrait_GER_heinrich_himmler_small
+                GFX_portrait_GER_martin_bormann_small
+                GFX_portrait_GER_carl_friedrich_goerdeler_small
+                GFX_portrait_GER_hermann_ehrhardt_small
+                GFX_portrait_GER_walter_ulbricht_small
+                GFX_portrait_hol_wim_schermerhorn_small
+                GFX_portrait_SWI_albert_meyer_small
+                GFX_portrait_SWI_hermann_obrecht_small
+                GFX_portrait_SWI_karl_kobelt_small
+                GFX_portrait_SWI_max_petitpierre_small
+                GFX_portrait_SWI_walther_stampfli_small
+                GFX_portrait_SWI_walter_stucki_small
+                GFX_portrait_SWI_eduard_von_steiger_small
+                GFX_portrait_SWI_friedrich_wahlen_small
+                GFX_portrait_SWI_rudolf_minger_small
+                GFX_portrait_SWI_rudolf_roessler_small
+                GFX_portrait_SWI_carl_stucki_small
+                GFX_portrait_SWI_august_lindt_small
+                GFX_portrait_SWI_saly_mayer_small
+                GFX_portrait_SWI_philip_etter_small
+                GFX_portrait_SWI_enrico_celio_small
+                GFX_portrait_SWI_robert_eibel_small
+                GFX_portrait_SWI_ernst_nobs_small
+                GFX_portrait_SWI_robert_grimm_small
+                GFX_portrait_SWI_hans_oprecht_small
+                GFX_portrait_SWI_max_weber_small
+                GFX_portrait_SWI_jakob_schaffner_small
+                GFX_portrait_SWI_robert_tobler_small
+                GFX_portrait_SWI_rolf_henne_small
+                GFX_portrait_SWI_franz_riedweg_small
+                GFX_portrait_SWI_adolf_furrer_small
+                GFX_portrait_SWI_hans_hausamann_small
+                GFX_portrait_IA_clara_thalmann_small
+                GFX_portrait_SWI_lucien_tronchet_small
+                GFX_portrait_SWI_max_waibel_small
+                GFX_portrait_SWI_jakob_labhart_small
+                GFX_portrait_SWI_jakob_huber_small
+                GFX_portrait_europe_generic_5_small
             }
         }
         democratic = {
             leader = {
                 GFX_portrait_AUS_kurt_schuschnigg
                 GFX_portrait_GER_arno_schickedanz
-                GFX_portrait_GER_franz_ritter_von_epp
                 GFX_portrait_GER_hans_frank
                 GFX_portrait_GER_heinrich_schnee
                 GFX_portrait_GER_hinrich_lohse
@@ -1323,12 +2581,68 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
                 GFX_portrait_lat_vilis_lacis
                 GFX_Portrait_latvia_karlis_ulmanis
                 GFX_portrait_luxembourg_joseph_bech
+                GFX_portrait_AUS_vinzenz_schumy
+                GFX_portrait_HOL_pieter_sjoerds_gerbrandy
+                GFX_portrait_ISR_david_ben_gurion
+                GFX_portrait_RHI_josef_matthes
+                GFX_portrait_SHL_hermann_ludemann
+                GFX_portrait_SIL_Jozef_iniszkiewicz
+                GFX_portrait_SWI_federal_assembly
+                GFX_portrait_SWI_federal_council
+                GFX_portrait_THU_erwin_baum
             }
             minister = {
                 GFX_portrait_lat_fricis_menders_small
                 GFX_portrait_lat_vilis_lacis_small
                 GFX_Portrait_latvia_karlis_ulmanis_small
                 GFX_portrait_luxembourg_joseph_bech_small
+                GFX_portrait_AUS_johannes_von_liechtenstein_small
+                GFX_portrait_AUS_alois_of_liechtenstein_small
+                GFX_portrait_GER_otto_strasser_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_GER_konstantin_von_neurath_small
+                GFX_portrait_GER_fritz_todt_small
+                GFX_portrait_GER_albert_speer_small
+                GFX_portrait_GER_joseph_goebbels_small
+                GFX_portrait_GER_rudolf_hess_small
+                GFX_portrait_GER_heinrich_himmler_small
+                GFX_portrait_GER_martin_bormann_small
+                GFX_portrait_GER_carl_friedrich_goerdeler_small
+                GFX_portrait_GER_hermann_ehrhardt_small
+                GFX_portrait_GER_walter_ulbricht_small
+                GFX_portrait_hol_wim_schermerhorn_small
+                GFX_portrait_SWI_albert_meyer_small
+                GFX_portrait_SWI_hermann_obrecht_small
+                GFX_portrait_SWI_karl_kobelt_small
+                GFX_portrait_SWI_max_petitpierre_small
+                GFX_portrait_SWI_walther_stampfli_small
+                GFX_portrait_SWI_walter_stucki_small
+                GFX_portrait_SWI_eduard_von_steiger_small
+                GFX_portrait_SWI_friedrich_wahlen_small
+                GFX_portrait_SWI_rudolf_minger_small
+                GFX_portrait_SWI_rudolf_roessler_small
+                GFX_portrait_SWI_carl_stucki_small
+                GFX_portrait_SWI_august_lindt_small
+                GFX_portrait_SWI_saly_mayer_small
+                GFX_portrait_SWI_philip_etter_small
+                GFX_portrait_SWI_enrico_celio_small
+                GFX_portrait_SWI_robert_eibel_small
+                GFX_portrait_SWI_ernst_nobs_small
+                GFX_portrait_SWI_robert_grimm_small
+                GFX_portrait_SWI_hans_oprecht_small
+                GFX_portrait_SWI_max_weber_small
+                GFX_portrait_SWI_jakob_schaffner_small
+                GFX_portrait_SWI_robert_tobler_small
+                GFX_portrait_SWI_rolf_henne_small
+                GFX_portrait_SWI_franz_riedweg_small
+                GFX_portrait_SWI_adolf_furrer_small
+                GFX_portrait_SWI_hans_hausamann_small
+                GFX_portrait_IA_clara_thalmann_small
+                GFX_portrait_SWI_lucien_tronchet_small
+                GFX_portrait_SWI_max_waibel_small
+                GFX_portrait_SWI_jakob_labhart_small
+                GFX_portrait_SWI_jakob_huber_small
+                GFX_portrait_europe_generic_5_small
             }
         }
         fascism = {
@@ -1338,19 +2652,77 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
                 GFX_portrait_GER_hermann_ehrhardt
                 GFX_portrait_GER_josef_grohe
                 GFX_portrait_GER_siegfried_kasche
-                GFX_portrait_GER_walter_kruger
                 GFX_portrait_HES_philip_of_hesse
+                GFX_portrait_AUS_edmund_glaise_horstenau
+                GFX_portrait_GER_adolf_hitler
+                GFX_portrait_hol_anton_mussert
+                GFX_portrait_LUX_damian_kratzenberg
+                GFX_portrait_GER_heinrich_schnee
+                GFX_portrait_GER_walter_warlimont
+                GFX_portrait_GER_arno_schickedanz
+                GFX_portrait_GER_hinrich_lohse
+                GFX_portrait_GER_weli_kayum_chan
+                GFX_portrait_GER_erich_koch
+                GFX_portrait_GER_theodor_seitz
+                GFX_portrait_SWI_robert_tobler
+                GFX_portrait_SWI_rolf_henne
             }
             minister = {
                 GFX_Portrait_estonia_konstantin_pats_small
                 GFX_portrait_GER_walter_kruger_small
+                GFX_portrait_AUS_johannes_von_liechtenstein_small
+                GFX_portrait_AUS_alois_of_liechtenstein_small
+                GFX_portrait_GER_otto_strasser_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_GER_konstantin_von_neurath_small
+                GFX_portrait_GER_fritz_todt_small
+                GFX_portrait_GER_albert_speer_small
+                GFX_portrait_GER_joseph_goebbels_small
+                GFX_portrait_GER_rudolf_hess_small
+                GFX_portrait_GER_heinrich_himmler_small
+                GFX_portrait_GER_martin_bormann_small
+                GFX_portrait_GER_carl_friedrich_goerdeler_small
+                GFX_portrait_GER_hermann_ehrhardt_small
+                GFX_portrait_GER_walter_ulbricht_small
+                GFX_portrait_hol_wim_schermerhorn_small
+                GFX_portrait_SWI_albert_meyer_small
+                GFX_portrait_SWI_hermann_obrecht_small
+                GFX_portrait_SWI_karl_kobelt_small
+                GFX_portrait_SWI_max_petitpierre_small
+                GFX_portrait_SWI_walther_stampfli_small
+                GFX_portrait_SWI_walter_stucki_small
+                GFX_portrait_SWI_eduard_von_steiger_small
+                GFX_portrait_SWI_friedrich_wahlen_small
+                GFX_portrait_SWI_rudolf_minger_small
+                GFX_portrait_SWI_rudolf_roessler_small
+                GFX_portrait_SWI_carl_stucki_small
+                GFX_portrait_SWI_august_lindt_small
+                GFX_portrait_SWI_saly_mayer_small
+                GFX_portrait_SWI_philip_etter_small
+                GFX_portrait_SWI_enrico_celio_small
+                GFX_portrait_SWI_robert_eibel_small
+                GFX_portrait_SWI_ernst_nobs_small
+                GFX_portrait_SWI_robert_grimm_small
+                GFX_portrait_SWI_hans_oprecht_small
+                GFX_portrait_SWI_max_weber_small
+                GFX_portrait_SWI_jakob_schaffner_small
+                GFX_portrait_SWI_robert_tobler_small
+                GFX_portrait_SWI_rolf_henne_small
+                GFX_portrait_SWI_franz_riedweg_small
+                GFX_portrait_SWI_adolf_furrer_small
+                GFX_portrait_SWI_hans_hausamann_small
+                GFX_portrait_IA_clara_thalmann_small
+                GFX_portrait_SWI_lucien_tronchet_small
+                GFX_portrait_SWI_max_waibel_small
+                GFX_portrait_SWI_jakob_labhart_small
+                GFX_portrait_SWI_jakob_huber_small
+                GFX_portrait_europe_generic_5_small
             }
         }
         neutrality = {
             leader = {
                 GFX_portrait_AUS_kurt_schuschnigg
                 GFX_portrait_GER_arno_schickedanz
-                GFX_portrait_GER_franz_ritter_von_epp
                 GFX_portrait_GER_hans_frank
                 GFX_portrait_GER_heinrich_schnee
                 GFX_portrait_GER_hinrich_lohse
@@ -1364,11 +2736,71 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
                 GFX_portrait_lat_fricis_menders
                 GFX_portrait_lat_vilis_lacis
                 GFX_Portrait_latvia_karlis_ulmanis
+                GFX_portrait_AUS_ernst_rudiger_starhemberg
+                GFX_portrait_AUS_wilhelm_miklas
+                GFX_portrait_BAY_rupprecht_of_bavaria
+                GFX_portrait_HAN_ernest_august
+                GFX_portrait_HES_philip_of_hesse
+                GFX_portrait_hol_wim_schermerhorn
+                GFX_portrait_LUX_charlotte_wilhelmine
+                GFX_portrait_MEK_christian_louis
+                GFX_portrait_PRE_eitel_friedrich
+                GFX_portrait_SAX_george_of_saxony
+                GFX_portrait_SIL_alexander_hochberg
+                GFX_portrait_SWI_ernest_beuin
+                GFX_portrait_WUR_philipp_albrecht
             }
             minister = {
                 GFX_portrait_lat_fricis_menders_small
                 GFX_portrait_lat_vilis_lacis_small
                 GFX_Portrait_latvia_karlis_ulmanis_small
+                GFX_portrait_AUS_johannes_von_liechtenstein_small
+                GFX_portrait_AUS_alois_of_liechtenstein_small
+                GFX_portrait_GER_otto_strasser_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_GER_konstantin_von_neurath_small
+                GFX_portrait_GER_fritz_todt_small
+                GFX_portrait_GER_albert_speer_small
+                GFX_portrait_GER_joseph_goebbels_small
+                GFX_portrait_GER_rudolf_hess_small
+                GFX_portrait_GER_heinrich_himmler_small
+                GFX_portrait_GER_martin_bormann_small
+                GFX_portrait_GER_carl_friedrich_goerdeler_small
+                GFX_portrait_GER_hermann_ehrhardt_small
+                GFX_portrait_GER_walter_ulbricht_small
+                GFX_portrait_hol_wim_schermerhorn_small
+                GFX_portrait_SWI_albert_meyer_small
+                GFX_portrait_SWI_hermann_obrecht_small
+                GFX_portrait_SWI_karl_kobelt_small
+                GFX_portrait_SWI_max_petitpierre_small
+                GFX_portrait_SWI_walther_stampfli_small
+                GFX_portrait_SWI_walter_stucki_small
+                GFX_portrait_SWI_eduard_von_steiger_small
+                GFX_portrait_SWI_friedrich_wahlen_small
+                GFX_portrait_SWI_rudolf_minger_small
+                GFX_portrait_SWI_rudolf_roessler_small
+                GFX_portrait_SWI_carl_stucki_small
+                GFX_portrait_SWI_august_lindt_small
+                GFX_portrait_SWI_saly_mayer_small
+                GFX_portrait_SWI_philip_etter_small
+                GFX_portrait_SWI_enrico_celio_small
+                GFX_portrait_SWI_robert_eibel_small
+                GFX_portrait_SWI_ernst_nobs_small
+                GFX_portrait_SWI_robert_grimm_small
+                GFX_portrait_SWI_hans_oprecht_small
+                GFX_portrait_SWI_max_weber_small
+                GFX_portrait_SWI_jakob_schaffner_small
+                GFX_portrait_SWI_robert_tobler_small
+                GFX_portrait_SWI_rolf_henne_small
+                GFX_portrait_SWI_franz_riedweg_small
+                GFX_portrait_SWI_adolf_furrer_small
+                GFX_portrait_SWI_hans_hausamann_small
+                GFX_portrait_IA_clara_thalmann_small
+                GFX_portrait_SWI_lucien_tronchet_small
+                GFX_portrait_SWI_max_waibel_small
+                GFX_portrait_SWI_jakob_labhart_small
+                GFX_portrait_SWI_jakob_huber_small
+                GFX_portrait_europe_generic_5_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -1381,7 +2813,6 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
                 GFX_portrait_SAX_george_of_saxony
                 GFX_portrait_WUR_philipp_albrecht
                 GFX_portrait_BAY_rupprecht_of_bavaria
-                GFX_portrait_ger_august_von_mackensen
                 GFX_portrait_ger_wilhelm_ii
                 GFX_portrait_ger_wilhelm_iii
             }
@@ -1454,10 +2885,64 @@ heritages = { heritage_south_slavic heritage_west_slavic }
         GFX_portrait_POL_wladyslaw_sikorski
         GFX_portrait_UKR_pavlo_shandruk
         GFX_portrait_yugoslavia_josef_depre
+        GFX_portrait_bul_nikola_mihov
+        GFX_portrait_bul_ivan_markov
+        GFX_portrait_bul_georgi_markov
+        GFX_portrait_bul_nikola_stoychev
+        GFX_portrait_bul_damyan_velchev
+        GFX_portrait_bul_angel_dotsev
+        GFX_portrait_bul_konstantin_lukash
+        GFX_portrait_Ante_Pavelic
+        GFX_portrait_CRO_slavko_kvaternik
+        GFX_portrait_CRO_miroslav_navratil
+        GFX_portrait_CZE_karel_husarek
+        GFX_portrait_RUT_augustin_voloshyn
+        GFX_Portrait_czechoslovakia_vojtech_luza
+        GFX_Portrait_czechoslovakia_josef_snejdarek
+        GFX_Portrait_czechoslovakia_richard_tesarik
+        GFX_portrait_CZE_bedrich_homola
+        GFX_portrait_CZE_emil_linhart
+        GFX_portrait_CZE_frantisek_hrabcik
+        GFX_portrait_CZE_antonin_hasal
+        GFX_portrait_CZE_lev_prchala
+        GFX_portrait_CZE_josef_votruba
+        GFX_portrait_CZE_jan_syrovy
+        GFX_portrait_CZE_alois_elias
+        GFX_portrait_CZE_josef_vana
+        GFX_portrait_CZE_emanuel_moravec
+        GFX_portrait_SLO_stefan_jurech
+        GFX_portrait_CZE_melichar_frantisek
+        GFX_portrait_europe_generic_land_19
+        GFX_portrait_Blazo_Jovanovic
+        GFX_portrait_MNT_blazo_dukanovic
+        GFX_portrait_POL_boleslaw_wieniawa_dlugoszowski
+        GFX_portrait_POL_vladislav_korchits
+        GFX_portrait_POL_wojtek
+        GFX_portrait_POL_rudiger_von_der_goltz
+        GFX_POL_wladyslaw_bortnowski
+        GFX_POL_stanislav_kopanski
+        GFX_portrait_POL_stanislaw_sosabowski
+        GFX_POL_wladislaw_anders
+        GFX_POL_roman_abraham
+        GFX_portrait_POL_wincenty_kowalski
+        GFX_portrait_SLO_vojtech_tuka
+        GFX_portrait_SLO_augustin_malar
+        GFX_portrait_CZE_rudolf_viest
+        GFX_Portrait_yugoslavia_vladimir_cukavac
+        GFX_Portrait_yugoslavia_ivan_gosnjak
+        GFX_Portrait_yugoslavia_danilo_kalafatovic
+        GFX_Portrait_yugoslavia_milutin_nedic
+        GFX_Portrait_yugoslavia_petar_kosic
+        GFX_portrait_SOV_vasily_flug
+        GFX_portrait_SOV_boris_shteifon
     }
     navy_portraits = {
         GFX_portrait_POL_jozef_unrug
         GFX_portrait_POL_Stefan_Frankowski
+        GFX_portrait_bul_atanas_shalapatov
+        GFX_portrait_CRO_duro_jakcin
+        GFX_portrait_POL_karol_korytowski
+        GFX_Portrait_yugoslavia_marijan_polic
     }
     scientist_portraits = {
         female = {
@@ -1495,6 +2980,9 @@ heritages = { heritage_south_slavic heritage_west_slavic }
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_CZE_alexej_surin
+        GFX_portrait_CZE_antonin_husnik
+        GFX_portrait_CZE_georg_placzek
         }
     }
      political_portraits = {
@@ -1502,9 +2990,20 @@ heritages = { heritage_south_slavic heritage_west_slavic }
             leader = {
                 GFX_portrait_POL_walery_slawek
                 GFX_portrait_YUG_josip_broz_tito
+                GFX_portrait_CZE_klement_gottwald
+                GFX_portrait_CZE_bohumir_smeral
+                GFX_portrait_Blazo_Jovanovic
+                GFX_portrait_POL_wladyslaw_gomulka
+                GFX_portrait_SLO_karol_smidke
             }
             minister = {
                 GFX_portrait_POL_walery_slawek_small
+                GFX_portrait_RUT_augustin_voloshyn_small
+                GFX_portrait_POL_ignacy_moscicki_small
+                GFX_portrait_POL_roman_dmowski_small
+                GFX_portrait_POL_jozef_haller_small
+                GFX_portrait_POL_tadeusz_bielecki_small
+                GFX_portrait_SLO_vojtech_tuka_small
             }
         }
         democratic = {
@@ -1512,20 +3011,30 @@ heritages = { heritage_south_slavic heritage_west_slavic }
                 GFX_portrait_Vladko_Macek
                 GFX_portrait_Edvard_Benes
                 GFX_portrait_CZE_klement_gottwald
-                GFX_portrait_POL_karol_korytowski
-                GFX_portrait_POL_rudiger_von_der_goltz
                 GFX_portrait_POL_stanislaw_mikolajczyk
                 GFX_portrait_POL_tadeusz_bielecki
                 GFX_portrait_POL_ignacy_moscicki
                 GFX_portrait_POL_wladyslaw_gomulka
                 GFX_portrait_YUG_milan_stojadinovic
                 GFX_portrait_YUG_milan_grol
+                GFX_portrait_bul_nikola_mushanov
+                GFX_portrait_CZE_milan_hodza
+                GFX_Portrait_Europe_Generic_3
+                GFX_portrait_POL_wladyslaw_raczkiewicz
+                GFX_POL_wincenty_witos
+                GFX_portrait_SLO_jan_ursiny
+                GFX_portrait_yugoslavia_peter_ii_young
             }
             minister = {
                 GFX_portrait_CZE_klement_gottwald_small
                 GFX_portrait_POL_stanislaw_mikolajczyk_small
                 GFX_portrait_POL_tadeusz_bielecki_small
                 GFX_portrait_POL_ignacy_moscicki_small
+                GFX_portrait_RUT_augustin_voloshyn_small
+                GFX_portrait_POL_walery_slawek_small
+                GFX_portrait_POL_roman_dmowski_small
+                GFX_portrait_POL_jozef_haller_small
+                GFX_portrait_SLO_vojtech_tuka_small
             }
         }
         fascism = {
@@ -1534,12 +3043,27 @@ heritages = { heritage_south_slavic heritage_west_slavic }
                 GFX_Portrait_estonia_konstantin_pats
                 GFX_portrait_POL_boleslaw_wieniawa_dlugoszowski
                 GFX_portrait_POL_pavel_bermondt_avlov
-                GFX_portrait_POL_stanislaw_sosabowski
+                GFX_portrait_Ante_Pavelic
+                GFX_portrait_CRO_nikola_mandic
+                GFX_portrait_CZE_radola_gajda
+                GFX_portrait_MNT_blazo_dukanovic
+                GFX_portrait_POL_roman_dmowski
+                GFX_POL_boleslaw_piasecki
+                GFX_portrait_Jozef_Tiso
+                GFX_portrait_SLO_vojtech_tuka
+                GFX_portrait_YUG_milan_stojadinovic
             }
             minister = {
                 GFX_Portrait_estonia_konstantin_pats_small
                 GFX_portrait_POL_boleslaw_wieniawa_dlugoszowski_small
                 GFX_portrait_POL_stanislaw_sosabowski_small
+                GFX_portrait_RUT_augustin_voloshyn_small
+                GFX_portrait_POL_ignacy_moscicki_small
+                GFX_portrait_POL_walery_slawek_small
+                GFX_portrait_POL_roman_dmowski_small
+                GFX_portrait_POL_jozef_haller_small
+                GFX_portrait_POL_tadeusz_bielecki_small
+                GFX_portrait_SLO_vojtech_tuka_small
             }
         }
         neutrality = {
@@ -1547,20 +3071,41 @@ heritages = { heritage_south_slavic heritage_west_slavic }
                 GFX_portrait_Vladko_Macek
                 GFX_portrait_Edvard_Benes
                 GFX_portrait_CZE_klement_gottwald
-                GFX_portrait_POL_karol_korytowski
-                GFX_portrait_POL_rudiger_von_der_goltz
                 GFX_portrait_POL_stanislaw_mikolajczyk
                 GFX_portrait_POL_tadeusz_bielecki
                 GFX_portrait_POL_ignacy_moscicki
                 GFX_portrait_POL_wladyslaw_gomulka
                 GFX_portrait_YUG_milan_stojadinovic
                 GFX_portrait_YUG_milan_grol
+                GFX_portrait_bul_bogdan_filov
+                GFX_Portrait_Europe_Generic_2
+                GFX_Portrait_Europe_Generic_4
+                GFX_portrait_CZE_emil_hacha
+                GFX_portrait_CZE_albrecht_franz_von_habsburg
+                GFX_portrait_CZE_karel_schwarzenberg
+                GFX_portrait_europe_generic_land_19
+                GFX_portrait_POL_anna_anderson
+                GFX_portrait_POL_karl_albrecht
+                GFX_portrait_POL_friedrich_christian
+                GFX_portrait_POL_Sejmik_Regency
+                GFX_portrait_POL_boleslaw_wieniawa_dlugoszowski
+                GFX_portrait_POL_witold_pilecki
+                GFX_portrait_POL_wladyslaw_sikorski
+                GFX_portrait_POL_king_woytek
+                GFX_portrait_Jozef_Tiso
+                GFX_portrait_YUG_prince_paul
+                GFX_portrait_yugoslavia_peter_ii_young
             }
             minister = {
                 GFX_portrait_CZE_klement_gottwald_small
                 GFX_portrait_POL_stanislaw_mikolajczyk_small
                 GFX_portrait_POL_tadeusz_bielecki_small
                 GFX_portrait_POL_ignacy_moscicki_small
+                GFX_portrait_RUT_augustin_voloshyn_small
+                GFX_portrait_POL_walery_slawek_small
+                GFX_portrait_POL_roman_dmowski_small
+                GFX_portrait_POL_jozef_haller_small
+                GFX_portrait_SLO_vojtech_tuka_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -1570,7 +3115,6 @@ heritages = { heritage_south_slavic heritage_west_slavic }
             male = {
                 GFX_portrait_King_Zog
                 GFX_portrait_Ante_Pavelic
-                GFX_portrait_UKR_mykhailo_omelianovych_pavlenko
                 GFX_portrait_YUG_prince_paul
                 GFX_portrait_yugoslavia_peter_ii_old
                 GFX_portrait_yugoslavia_peter_ii_young
@@ -1646,11 +3190,35 @@ heritages = { heritage_romanian heritage_magyar }
         GFX_Portrait_czechoslovakia_richard_tesarik
         GFX_Portrait_czechoslovakia_sergej_vojcechovsky
         GFX_Portrait_czechoslovakia_vojtech_luza
+        GFX_portrait_HUN_joseph_august_von_habsburg
+        GFX_portrait_HUN_ferenc_szalasi
+        GFX_portrait_HUN_vilmos_nagy
+        GFX_portrait_HUN_jozsef_bajnoczy
+        GFX_portrait_HUN_karoly_bartha
+        GFX_portrait_HUN_dome_sztojay
+        GFX_portrait_HUN_jeno_oszkar_ruszkay
+        GFX_portrait_HUN_janos_voros
+        GFX_portrait_HUN_lajos_csatay
+        GFX_portrait_HUN_sandor_gyorffy_bengyel
+        GFX_portrait_HUN_zoltan_decleva
+        GFX_portrait_HUN_elemer_gorondy_novak
+        GFX_portrait_HUN_bela_miklos
+        GFX_portrait_HUN_kocsard_janky
+        GFX_portrait_HUN_antal_freiherr
+        GFX_portrait_UKR_vasyl_vyshyvany
+        GFX_portrait_HUN_pal_pronay
+        GFX_portrait_HUN_imre_kemeri_nagy
+        GFX_Portrait_romania_petre_dumitrescu
+        GFX_Portrait_romania_ioan_mihail_racovita
+        GFX_Portrait_romania_constantin_sanatescu
+        GFX_Portrait_romania_gheorghe_avramescu
+        GFX_portrait_ROM_vasile_atanasiu
     }
     navy_portraits = {
         GFX_Portrait_hungary_miklos_horthy_admiral
-        GFX_Portrait_romania_michael_i
         GFX_Portrait_yugoslavia_marijan_polic
+        GFX_Portrait_romania_horia_macellariu
+        GFX_portrait_ROM_petre_barbureanu
     }
     scientist_portraits = {
         female = {
@@ -1688,6 +3256,12 @@ heritages = { heritage_romanian heritage_magyar }
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_HUN_gyorgy_jendrassik
+        GFX_portrait_HUN_nicholas_straussler
+        GFX_portrait_HUN_asboth_oszkar
+        GFX_portrait_HUN_leo_szilard
+        GFX_portrait_HUN_john_von_neumann
+        GFX_portrait_HUN_edward_teller
         }
     }
      political_portraits = {
@@ -1695,9 +3269,12 @@ heritages = { heritage_romanian heritage_magyar }
             leader = {
                 GFX_Portrait_romania_gheorghe_tatarescu
                 GFX_portrait_YUG_josip_broz_tito
+                GFX_Portrait_romania_constantin_ion_parhon
             }
             minister = {
                 GFX_portrait_POL_walery_slawek_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_HUN_istvan_horthy_small
             }
         }
         democratic = {
@@ -1713,9 +3290,13 @@ heritages = { heritage_romanian heritage_magyar }
                 GFX_Portrait_romania_corneliu_zelea_codreanu
                 GFX_Portrait_hungary_friedrich_franz
                 GFX_Portrait_czechoslovakia_konstantin_von_neurath
+                GFX_portrait_ROM_gheorghe_tatarescu
+                GFX_Portrait_romania_michael_i
             }
             minister = {
                 GFX_portrait_CZE_klement_gottwald_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_HUN_istvan_horthy_small
             }
         }
         fascism = {
@@ -1726,11 +3307,15 @@ heritages = { heritage_romanian heritage_magyar }
                 GFX_Portrait_hungary_miklos_horthy_admiral
                 GFX_Portrait_romania_armand_calinescu
                 GFX_Portrait_romania_ion_antonescu
-                GFX_Portrait_yugoslavia_ivan_gosnjak
+                GFX_portrait_HUN_ferenc_szalasi
+                GFX_Portrait_hungary_istvan_szechenyi
+                GFX_portrait_ROM_corneliu_codreanu
             }
             minister = {
                 GFX_Portrait_estonia_konstantin_pats_small
                 GFX_Portrait_hungary_miklos_horthy_admiral_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_HUN_istvan_horthy_small
             }
         }
         neutrality = {
@@ -1746,9 +3331,12 @@ heritages = { heritage_romanian heritage_magyar }
                 GFX_Portrait_romania_corneliu_zelea_codreanu
                 GFX_Portrait_hungary_friedrich_franz
                 GFX_Portrait_czechoslovakia_konstantin_von_neurath
+                GFX_Portrait_romania_michael_i
             }
             minister = {
                 GFX_portrait_CZE_klement_gottwald_small
+                GFX_portrait_GER_hermann_goring_small
+                GFX_portrait_HUN_istvan_horthy_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -1765,7 +3353,6 @@ heritages = { heritage_romanian heritage_magyar }
                 GFX_Portrait_hungary_ferenc_feketehalmy_czeydner
                 GFX_Portrait_hungary_ivan_hindy
                 GFX_Portrait_hungary_otto_von_hapsburg
-                GFX_Portrait_yugoslavia_danilo_kalafatovic
             }
             female = {
                 #WIP
@@ -1833,12 +3420,34 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
         GFX_Portrait_yugoslavia_milutin_nedic
         GFX_Portrait_yugoslavia_petar_kosic
         GFX_Portrait_yugoslavia_vladimir_cukavac
+        GFX_portrait_Xhemal_Aranitasi
+        GFX_portrait_GEO_giorgi_kvinitadze
+        GFX_portrait_gre_charalambos_katsimitros
+        GFX_portrait_GRE_stylianos_gonatas
+        GFX_portrait_gre_alexandros_papagos
+        GFX_portrait_tur_izzettin_calislar
+        GFX_portrait_tur_kazim_karabekir
+        GFX_portrait_tur_mustafa_mugali
+        GFX_portrait_tur_hayrullah_fisek
+        GFX_portrait_tur_mehmet_nuri_yamut
+        GFX_portrait_tur_ahmet_fevzi_pasha
+        GFX_portrait_tur_refe_pasha
+        GFX_portrait_tur_mehmed_esad_pasha
+        GFX_portrait_tur_fahrettin_altay
+        GFX_portrait_TUR_nazmi_solok
+        GFX_portrait_GER_hans_von_luck
+        GFX_portrait_GER_wilhelm_ritter_von_thoma
     }
     navy_portraits = {
         GFX_portrait_POL_jozef_unrug
         GFX_portrait_POL_Stefan_Frankowski
         GFX_Portrait_hungary_miklos_horthy_admiral
         GFX_Portrait_yugoslavia_marijan_polic
+        GFX_portrait_GRE_dimitrios_oikonomou
+        GFX_portrait_GRE_epameinondas_kavvadias
+        GFX_portrait_tur_sukru_okan
+        GFX_portrait_tur_sadik_altincan
+        GFX_portrait_ITA_ferdinando_adalberto
     }
     scientist_portraits = {
         female = {
@@ -1876,6 +3485,7 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_TUR_vecihi_hurkus
         }
     }
      political_portraits = {
@@ -1885,6 +3495,14 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
                 GFX_portrait_POL_walery_slawek
                 GFX_Portrait_romania_gheorghe_tatarescu
                 GFX_portrait_YUG_josip_broz_tito
+                GFX_portrait_Kirill_Bechvaya
+                GFX_portrait_Enver_Hoxha
+                GFX_portrait_Yusup_Tambiev
+                GFX_portrait_Adil-Girey_Takhtarov
+                GFX_portrait_GEO_kandid_charkviani
+                GFX_portrait_gre_nikos_zachariadis
+                GFX_portrait_Betal_Kalmykov
+                GFX_portrait_Vasily_Lemayev
             }
             minister = {
                 GFX_portrait_POL_walery_slawek_small
@@ -1906,6 +3524,8 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
                 GFX_portrait_TUR_ismet_inonu
                 GFX_portrait_YUG_milan_stojadinovic
                 GFX_portrait_YUG_milan_grol
+                GFX_portrait_Eqrem_Belishi
+                GFX_portrait_gre_eleftherios_venizelos
             }
             minister = {
                 GFX_portrait_GRE_markos_vafiadis_small
@@ -1915,10 +3535,14 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
             leader = {
                 GFX_Portrait_bulgaria_hristo_lukov
                 GFX_portrait_BUL_boris_iii
-                GFX_portrait_GEO_shalva_maglakelidze
                 GFX_Portrait_romania_armand_calinescu
                 GFX_Portrait_romania_ion_antonescu
-                GFX_Portrait_yugoslavia_ivan_gosnjak
+                GFX_portrait_ALB_tefik_mborja
+                GFX_portrait_Hasan_Israilov
+                GFX_portrait_GEO_grigol_robakidze
+                GFX_portrait_gre_george_mercouris
+                GFX_portrait_gre_georgios_kosmidis
+                GFX_portrait_tur_recep_peker
             }
             minister = {
                 GFX_Portrait_bulgaria_hristo_lukov_small
@@ -1940,6 +3564,10 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
                 GFX_portrait_TUR_ismet_inonu
                 GFX_portrait_YUG_milan_stojadinovic
                 GFX_portrait_YUG_milan_grol
+                GFX_portrait_King_Zog
+                GFX_portrait_ALB_wilhelm_of_wied
+                GFX_portrait_Khair_Hajji_Uzunsky
+                GFX_portrait_gre_konstantinos_demertzis
             }
             minister = {
                 GFX_portrait_GRE_markos_vafiadis_small
@@ -1954,12 +3582,10 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
                 GFX_Portrait_bulgaria_hristo_lukov
                 GFX_portrait_BUL_boris_iii
                 GFX_portrait_Ante_Pavelic
-                GFX_portrait_GEO_giorgi_kvinitadze
                 GFX_portrait_GRE_adolfos_i
                 GFX_portrait_YUG_prince_paul
                 GFX_portrait_yugoslavia_peter_ii_old
                 GFX_portrait_yugoslavia_peter_ii_young
-                GFX_Portrait_yugoslavia_danilo_kalafatovic
             }
             female = {
                 #WIP
@@ -2053,6 +3679,24 @@ heritages = { heritage_british }
         GFX_AST_iven_mackay
         GFX_CAN_bert_hoffmeister
         GFX_CAN_charles_foulkes
+        GFX_portrait_AST_gordon_bennett
+        GFX_portrait_AST_edward_milford
+        GFX_portrait_AST_herbert_lloyd
+        GFX_portrait_AST_stanley_savige
+        GFX_portrait_AST_kenneth_eather
+        GFX_portrait_AST_ivan_dougherty
+        GFX_portrait_AST_frank_berryman
+        GFX_portrait_AST_george_wootten
+        GFX_portrait_AST_gwynydd_meredith
+        GFX_portrait_AST_reginald_saunders
+        GFX_portrait_CAN_thomas_victor_anderson
+        GFX_portrait_CAN_percival_john_montague
+        GFX_portrait_RAJ_jack_churchill
+        GFX_portrait_Michael_Costello
+        GFX_NZL_bernard_freyberg
+        GFX_NZL_robert_row
+        GFX_NZL_william_stevens
+        GFX_SAF_george_edwin_brink
     }
     navy_portraits = {
         GFX_portrait_CAN_ht_bailliegrohman
@@ -2071,6 +3715,14 @@ heritages = { heritage_british }
         GFX_CAN_harry_dewolf
         GFX_CAN_james_prentice
         GFX_CAN_leonard_warren_murray
+        GFX_AST_harold_farncomb
+        GFX_portrait_AST_joseph_burnett
+        GFX_portrait_AST_eric_feldt
+        GFX_portrait_AST_james_mcmanus
+        GFX_portrait_ENG_andrew_cunningham
+        GFX_NZL_edmund_drummond
+        GFX_NZL_peter_phipps
+        GFX_SAF_guy_halifax
     }
     scientist_portraits = {
         female = {
@@ -2108,15 +3760,34 @@ heritages = { heritage_british }
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_AST_mark_oliphant
+        GFX_portrait_AST_lawrence_wackett
+        GFX_portrait_CAN_george_volkoff
+        GFX_portrait_ENG_james_chadwick
+        GFX_portrait_ENG_frank_whittle
+        GFX_portrait_ENG_john_cockcroft
+        GFX_portrait_ENG_charles_goodeve
+        GFX_portrait_ENG_nevil_shute
+        GFX_portrait_ENG_robert_watson_watt
+        GFX_portrait_IRE_ernest_walton
         }
     }
      political_portraits = {
         communism = {
             leader = {
                 #WIP
+                GFX_portrait_AST_jack_miles
+                GFX_portrait_CAN_tim_buck
+                GFX_portrait_ENG_harry_pollitt
+                GFX_portrait_James_Larkin
+                GFX_SAF_moses_kotane
             }
             minister = {
                 #WIP
+                GFX_portrait_AST_billy_hughes_small
+                GFX_portrait_AST_percy_stephensen_small
+                GFX_portrait_AST_adela_walsh_small
+                GFX_SAF_daniel_malan_small
             }
         }
         democratic = {
@@ -2125,7 +3796,6 @@ heritages = { heritage_british }
                 GFX_portrait_AUS_kurt_schuschnigg
                 GFX_portrait_CAN_tim_buck
                 GFX_portrait_CAN_mackenzie_king
-                GFX_portrait_ENG_andrew_cunningham
                 GFX_portrait_Lord_Edward_Halifax
                 GFX_portrait_ENG_neville_chamberlain
                 GFX_portrait_Rajani_Palme_Dutt
@@ -2134,18 +3804,36 @@ heritages = { heritage_british }
                 GFX_portrait_Winston_Churchill
                 GFX_portrait_Eamon_de_Valera
                 GFX_AST_earle_page
+                GFX_portrait_AST_joseph_lyons
+                GFX_portrait_ENG_winston_churchill
+                GFX_NZL_michael_joseph_savage
+                GFX_portrait_NZL_peter_fraser
+                GFX_SAF_james_hertzog
+                GFX_portrait_SAF_jan_smuts
             }
             minister = {
                 # WIP
+                GFX_portrait_AST_billy_hughes_small
+                GFX_portrait_AST_percy_stephensen_small
+                GFX_portrait_AST_adela_walsh_small
+                GFX_SAF_daniel_malan_small
             }
         }
         fascism = {
             leader = {
                 GFX_portrait_ENG_oswald_mosley
                 GFX_CAN_adrien_arcand
+                GFX_AST_eric_campbell
+                GFX_portrait_Eoin_ODuffy
+                GFX_NZL_john_ormond
+                GFX_SAF_daniel_malan
             }
             minister = {
                 # WIP
+                GFX_portrait_AST_billy_hughes_small
+                GFX_portrait_AST_percy_stephensen_small
+                GFX_portrait_AST_adela_walsh_small
+                GFX_SAF_daniel_malan_small
             }
         }
         neutrality = {
@@ -2154,7 +3842,6 @@ heritages = { heritage_british }
                 GFX_portrait_AUS_kurt_schuschnigg
                 GFX_portrait_CAN_tim_buck
                 GFX_portrait_CAN_mackenzie_king
-                GFX_portrait_ENG_andrew_cunningham
                 GFX_portrait_Lord_Edward_Halifax
                 GFX_portrait_ENG_neville_chamberlain
                 GFX_portrait_Rajani_Palme_Dutt
@@ -2163,9 +3850,19 @@ heritages = { heritage_british }
                 GFX_portrait_Winston_Churchill
                 GFX_portrait_Eamon_de_Valera
                 GFX_AST_earle_page
+                GFX_portrait_AST_rod_hull
+                GFX_portrait_CAN_j_s_woodsworth
+                GFX_portrait_ENG_horatio_dundas
+                GFX_portrait_William_Norton
+                GFX_NZL_sidney_holland
+                GFX_portrait_SAF_pixley_ka_isaka_seme
             }
             minister = {
                 # WIP
+                GFX_portrait_AST_billy_hughes_small
+                GFX_portrait_AST_percy_stephensen_small
+                GFX_portrait_AST_adela_walsh_small
+                GFX_SAF_daniel_malan_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -2236,7 +3933,6 @@ heritages = { heritage_gallic heritage_north_american_settler }
         GFX_portrait_FRA_alphonse_juin
         GFX_portrait_FRA_charles_de_gaulle
         GFX_portrait_FRA_charles_huntziger
-        GFX_portrait_FRA_edouard_daladier
         GFX_Portrait_France_Generic_land_1
         GFX_Portrait_France_Generic_land_2
         GFX_Portrait_France_Generic_land_3
@@ -2248,6 +3944,12 @@ heritages = { heritage_gallic heritage_north_american_settler }
         GFX_portrait_FRA_maurice_gamelin
         GFX_portrait_FRA_maxime_weygand
         GFX_portrait_Philippe_Petain
+        GFX_portrait_FRA_jean_de_lattre_de_tassigny
+        GFX_portrait_FRA_antoinemariebenoit_besson
+        GFX_portrait_FRA_philippe_leclerc
+        GFX_portrait_FRA_gastonhenri_billotte
+        GFX_portrait_FRA_henry_freydenberg
+        GFX_portrait_FRA_rene_olry
     }
     navy_portraits = {
         GFX_portrait_FRA_francois_darlan
@@ -2295,15 +3997,35 @@ heritages = { heritage_gallic heritage_north_american_settler }
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_BEL_nicolas_florine
+        GFX_portrait_BEL_karel_bossart
+        GFX_portrait_BEL_georges_lemaitre
+        GFX_portrait_BEL_alfred_renard
+        GFX_portrait_BEL_auguste_piccard
+        GFX_portrait_FRA_irene_joliot_curie
+        GFX_portrait_FRA_frederic_joliot_curie
+        GFX_portrait_FRA_francois_hussenot
+        GFX_portrait_FRA_louis_renault
+        GFX_portrait_FRA_emile_rimailho
+        GFX_portrait_FRA_eugene_schneider_ii
+        GFX_portrait_FRA_henri_edmond_fouche
+        GFX_portrait_FRA_joseph_bethenod
         }
     }
      political_portraits = {
         communism = {
             leader = {
                 GFX_portrait_fra_rene_nicod
+                GFX_portrait_fra_maurice_thorez
             }
             minister = {
                 GFX_portrait_fra_rene_nicod_small
+                GFX_portrait_fra_maurice_thorez_small
+                GFX_portrait_fra_leon_blum_small
+                GFX_portrait_FRA_marcel_bucard_small
+                GFX_portrait_FRA_marcel_deat_small
+                GFX_portrait_FRA_charles_maurras_small
+                GFX_portrait_FRA_paul_reynaud_small
             }
         }
         democratic = {
@@ -2313,21 +4035,30 @@ heritages = { heritage_gallic heritage_north_american_settler }
                 GFX_portrait_fra_pierre_laval
                 GFX_portrait_fra_maurice_thorez
                 GFX_portrait_fra_leon_blum
+                GFX_portrait_FRA_edouard_daladier
             }
             minister = {
                 GFX_portrait_FRA_paul_reynaud_small
                 GFX_portrait_fra_pierre_laval_small
                 GFX_portrait_fra_maurice_thorez_small
                 GFX_portrait_fra_leon_blum_small
+                GFX_portrait_FRA_marcel_bucard_small
+                GFX_portrait_FRA_marcel_deat_small
+                GFX_portrait_FRA_charles_maurras_small
             }
         }
         fascism = {
             leader = {
-                GFX_portrait_FRA_jean_de_lattre_de_tassigny
-                GFX_portrait_FRA_philippe_leclerc
+                GFX_portrait_FRA_marcel_bucard
             }
             minister = {
                 GFX_portrait_FRA_jean_de_lattre_de_tassigny_small
+                GFX_portrait_fra_maurice_thorez_small
+                GFX_portrait_fra_leon_blum_small
+                GFX_portrait_FRA_marcel_bucard_small
+                GFX_portrait_FRA_marcel_deat_small
+                GFX_portrait_FRA_charles_maurras_small
+                GFX_portrait_FRA_paul_reynaud_small
             }
         }
         neutrality = {
@@ -2337,12 +4068,17 @@ heritages = { heritage_gallic heritage_north_american_settler }
                 GFX_portrait_fra_pierre_laval
                 GFX_portrait_fra_maurice_thorez
                 GFX_portrait_fra_leon_blum
+                GFX_portrait_FRA_denis_guillaumat
+                GFX_portrait_FRA_charles_maurras
             }
             minister = {
                 GFX_portrait_FRA_paul_reynaud_small
                 GFX_portrait_fra_pierre_laval_small
                 GFX_portrait_fra_maurice_thorez_small
                 GFX_portrait_fra_leon_blum_small
+                GFX_portrait_FRA_marcel_bucard_small
+                GFX_portrait_FRA_marcel_deat_small
+                GFX_portrait_FRA_charles_maurras_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -2443,7 +4179,6 @@ heritages = { heritage_east_slavic heritage_tatar }
         GFX_portrait_SOV_issa_pliyev
         GFX_portrait_SOV_ivan_chernyakhovsky
         GFX_portrait_SOV_ivan_fedyuninsky
-        GFX_Portrait_Soviet_Ivan_Konev
         GFX_portrait_SOV_ivan_konev
         GFX_portrait_SOV_kirill_moskalenko
         GFX_portrait_SOV_kliment_voroshilov
@@ -2461,10 +4196,28 @@ heritages = { heritage_east_slavic heritage_tatar }
         GFX_portrait_SOV_vasily_kuznetsov
         GFX_portrait_SOV_yakov_cherevichenko
         GFX_portrait_sov_aleksandr_cherepanov
+        GFX_portrait_DON_Vladimir_Sidorin
+        GFX_portrait_KUB_ivanis_vasily_nikolaevich
+        GFX_portrait_SOV_nikolay_vatutin
+        GFX_portrait_SOV_kirill_meretskov
+        GFX_portrait_SOV_georgy_zakharov
+        GFX_portrait_SOV_andrey_vlasov
+        GFX_portrait_SOV_bronislav_kaminski
+        GFX_portrait_SOV_konstantin_voskoboinik
+        GFX_portrait_SOV_sidor_kovpak
+        GFX_portrait_SOV_lev_dovator
+        GFX_portrait_SOV_anton_denikin
+        GFX_portrait_SOV_pyotr_krasnov
+        GFX_portrait_SOV_konstantin_nechayev
+        GFX_portrait_SOV_vladimir_kosmin
+        GFX_portrait_SOV_aleksandr_rodzyanko
+        GFX_portrait_SOV_andrey_shkuro
+        GFX_portrait_SOV_grigory_semyonov
+        GFX_portrait_UKR_mykhailo_omelianovych_pavlenko
+        GFX_portrait_UKR_pavlo_shandruk
     }
     navy_portraits = {
         GFX_portrait_SOV_generic_marine_infantry
-        GFX_portrait_SOV_leonid_govorov
         GFX_portrait_SOV_arseny_golovko
         GFX_portrait_SOV_filipp_oktyabrsky
         GFX_Portrait_Soviet_Generic_navy_1
@@ -2510,20 +4263,31 @@ heritages = { heritage_east_slavic heritage_tatar }
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_SOV_igor_kurchatov
+        GFX_portrait_SOV_abram_ioffe
+        GFX_portrait_SOV_sergei_korolev
+        GFX_portrait_SOV_boris_stechkin
+        GFX_portrait_SOV_arkady_nazarov
+        GFX_portrait_SOV_vladimir_kotelnikov
         }
     }
      political_portraits = {
         communism = {
             leader = {
                 GFX_portrait_SOV_lev_trotsky
-                GFX_portrait_SOV_issa_pliyev
                 GFX_portrait_SOV_lavrenty_beriya
-                GFX_portrait_SOV_andrey_vlasov
                 GFX_portrait_SOV_iosif_stalin
+                GFX_portrait_Panteleimon_Ponomarenko
+                GFX_portrait_Ilyas_Tarkhan
+                GFX_portrait_Aleksandr_Mikhaylovich_Alemasov
+                GFX_portrait_Nikita_Sergeyevich_Khrushchyov
             }
             minister = {
                 GFX_portrait_SOV_lavrenty_beriya_small
                 GFX_portrait_SOV_andrey_vlasov_small
+                GFX_portrait_SOV_ivan_smirnov_small
+                GFX_portrait_SOV_grigory_zinovyev_small
+                GFX_portrait_SOV_lev_kamenev_small
             }
         }
         democratic = {
@@ -2531,8 +4295,10 @@ heritages = { heritage_east_slavic heritage_tatar }
                 GFX_portrait_BLR_radaslau_astrouski
                 GFX_portrait_SOV_grigory_zinovyev
                 GFX_portrait_SOV_ivan_smirnov
-                GFX_portrait_SOV_lev_dovator
                 GFX_portrait_SOV_lev_kamenev
+                GFX_portrait_Adam_Stankievic
+                GFX_portrait_SOV_aleksandr_kerensky
+                GFX_portrait_Kost_Levytsky
             }
             minister = {
                 GFX_portrait_SOV_grigory_zinovyev_small
@@ -2543,15 +4309,17 @@ heritages = { heritage_east_slavic heritage_tatar }
         }
         fascism = {
             leader = {
-                GFX_portrait_SOV_andrey_shkuro
-                GFX_portrait_SOV_bronislav_kaminski
-                GFX_portrait_SOV_konstantin_voskoboinik
-                GFX_portrait_SOV_pyotr_krasnov
                 GFX_portrait_Stepan_Bandera
                 GFX_portrait_SOV_konstantin_rodzayevsky
+                GFX_portrait_BLR_radaslau_astrouski
+                GFX_portrait_DON_Vladimir_Sidorin
+                GFX_portrait_KUB_ivanis_vasily_nikolaevich
             }
             minister = {
                 # WIP
+                GFX_portrait_SOV_ivan_smirnov_small
+                GFX_portrait_SOV_grigory_zinovyev_small
+                GFX_portrait_SOV_lev_kamenev_small
             }
         }
         neutrality = {
@@ -2559,8 +4327,14 @@ heritages = { heritage_east_slavic heritage_tatar }
                 GFX_portrait_BLR_radaslau_astrouski
                 GFX_portrait_SOV_grigory_zinovyev
                 GFX_portrait_SOV_ivan_smirnov
-                GFX_portrait_SOV_lev_dovator
                 GFX_portrait_SOV_lev_kamenev
+                GFX_portrait_DON_Vladimir_Sidorin
+                GFX_portrait_KUB_ivanis_vasily_nikolaevich
+                GFX_portrait_SOV_tsar_stalin
+                GFX_portrait_SOV_vladimir_kirillovich
+                GFX_portrait_SOV_vsevolod_ivanovich
+                GFX_portrait_SOV_patriarch_meletius
+                GFX_portrait_SOV_white_transitionary_council
             }
             minister = {
                 GFX_portrait_SOV_grigory_zinovyev_small
@@ -2574,9 +4348,7 @@ heritages = { heritage_east_slavic heritage_tatar }
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
-                GFX_portrait_SOV_boris_shteifon
                 GFX_portrait_SOV_aleksandr_kerensky
-                GFX_portrait_SOV_semyon_budyonny
             }
             female = {
                 #WIP
@@ -2665,6 +4437,28 @@ heritages = { heritage_italic }
         GFX_portrait_ITA_sebastiano_visconti_prasca
         GFX_portrait_ITA_ubaldo_soddu
         GFX_portrait_ITA_ugo_cavallero
+        GFX_portrait_AOI_amedeo_di_savoia_aosta
+        GFX_Portrait_Italy_Generic_land_7
+        GFX_portrait_ETH_hailu_tekle_haymanot
+        GFX_portrait_ETH_abba_jofir
+        GFX_portrait_ETH_seyoum_mengesha
+        GFX_portrait_ITA_benito_mussolini
+        GFX_portrait_ITA_pietro_badoglio
+        GFX_portrait_ITA_emilio_de_bono
+        GFX_portrait_ITA_mario_berti
+        GFX_portrait_ITA_hamid_idris_awate
+        GFX_portrait_ITA_ibrahim_farag_mohammed
+        GFX_portrait_ITA_giuseppe_pieche
+        GFX_portrait_ITA_giovanni_duca
+        GFX_portrait_ITA_giuseppe_de_stefanis
+        GFX_portrait_ITA_ugo_luca
+        GFX_portrait_ITA_mario_ricci
+        GFX_portrait_ITA_norma_barbolini
+        GFX_portrait_ITA_ada_gobetti
+        GFX_portrait_ITA_pompeo_colajanni
+        GFX_portrait_ITA_randolfo_pacciardi
+        GFX_portrait_ITA_luigi_longo
+        GFX_portrait_ETH_haile_selassie_gugsa
     }
     navy_portraits = {
         GFX_portrait_ITA_giuseppe_di_bartolo
@@ -2677,6 +4471,7 @@ heritages = { heritage_italic }
         GFX_Portrait_Italy_Generic_navy_2
         GFX_Portrait_Italy_Generic_navy_3
         GFX_portrait_ITA_inigo_campioni
+        GFX_portrait_ITA_giuseppe_fioravanzo
     }
     scientist_portraits = {
         female = {
@@ -2714,15 +4509,30 @@ heritages = { heritage_italic }
         GFX_portrait_generic_europe_male_14
         GFX_portrait_generic_europe_male_15
         GFX_portrait_generic_europe_male_16
+        GFX_portrait_ITA_enrico_fermi
+        GFX_portrait_ITA_gaetano_crocco
+        GFX_portrait_ITA_robert_longhi
+        GFX_portrait_ITA_mario_castoldi
+        GFX_portrait_ITA_giovanni_giorgi
+        GFX_portrait_ITA_filippo_bonfiglietti
+        GFX_portrait_ITA_curio_bernardis
         }
     }
      political_portraits = {
         communism = {
             leader = {
                 #WIP
+                GFX_portrait_ita_palmiro_togliatti
+                GFX_portrait_ITA_sandro_pertini
             }
             minister = {
                 #WIP
+                GFX_portrait_ITA_dino_grandi_small
+                GFX_portrait_ITA_ivanoe_bonomi_small
+                GFX_portrait_ITA_alcide_de_gasperi_small
+                GFX_portrait_ITA_luigi_longo_small
+                GFX_portrait_ita_palmiro_togliatti_small
+                GFX_portrait_ITA_sandro_pertini_small
             }
         }
         democratic = {
@@ -2730,21 +4540,34 @@ heritages = { heritage_italic }
                 GFX_portrait_ALB_tefik_mborja
                 GFX_portrait_italy_ferruccio_parri
                 GFX_portrait_ita_palmiro_togliatti
+                GFX_portrait_ITA_ivanoe_bonomi
+                GFX_portrait_ITA_alcide_de_gasperi
             }
             minister = {
                 GFX_portrait_italy_ferruccio_parri_small
                 GFX_portrait_ita_palmiro_togliatti_small
+                GFX_portrait_ITA_dino_grandi_small
+                GFX_portrait_ITA_ivanoe_bonomi_small
+                GFX_portrait_ITA_alcide_de_gasperi_small
+                GFX_portrait_ITA_luigi_longo_small
+                GFX_portrait_ITA_sandro_pertini_small
             }
         }
         fascism = {
             leader = {
-                GFX_portrait_ITA_mario_berti
                 GFX_portrait_ITA_benito_mussolini
-                GFX_portrait_ITA_pietro_badoglio
                 GFX_portrait_MNT_blazo_dukanovic
+                GFX_portrait_AOI_amedeo_di_savoia_aosta
+                GFX_portrait_ITA_grand_council
             }
             minister = {
                 # WIP
+                GFX_portrait_ITA_dino_grandi_small
+                GFX_portrait_ITA_ivanoe_bonomi_small
+                GFX_portrait_ITA_alcide_de_gasperi_small
+                GFX_portrait_ITA_luigi_longo_small
+                GFX_portrait_ita_palmiro_togliatti_small
+                GFX_portrait_ITA_sandro_pertini_small
             }
         }
         neutrality = {
@@ -2752,10 +4575,18 @@ heritages = { heritage_italic }
                 GFX_portrait_ALB_tefik_mborja
                 GFX_portrait_italy_ferruccio_parri
                 GFX_portrait_ita_palmiro_togliatti
+                GFX_portrait_AOI_amedeo_di_savoia_aosta
+                GFX_portrait_ITA_vittorio_emanuele_III
+                GFX_portrait_TOS_joseph_ferdinand_von_habsburg
             }
             minister = {
                 GFX_portrait_italy_ferruccio_parri_small
                 GFX_portrait_ita_palmiro_togliatti_small
+                GFX_portrait_ITA_dino_grandi_small
+                GFX_portrait_ITA_ivanoe_bonomi_small
+                GFX_portrait_ITA_alcide_de_gasperi_small
+                GFX_portrait_ITA_luigi_longo_small
+                GFX_portrait_ITA_sandro_pertini_small
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
@@ -2764,9 +4595,7 @@ heritages = { heritage_italic }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
                 GFX_portrait_AOI_amedeo_di_savoia_aosta
-                GFX_portrait_ITA_ferdinando_adalberto
                 GFX_portrait_ITA_vittorio_emanuele_III
-                GFX_portrait_ITA_emilio_de_bono
                 GFX_portrait_ITA_vittorio_emanuele_III
                 GFX_portrait_italy_emperor_mussolini
             }
