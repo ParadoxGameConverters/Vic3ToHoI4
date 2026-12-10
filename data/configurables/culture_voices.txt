@@ -1,0 +1,62 @@
+### INSTRUCTIONS
+# Countries HoI4 doesn't voice get the infantry voices of their primary cultures.
+#
+# A voice is the name before _infantry_idle, _infantry_retreat and so on in HoI4's sound effects, such as GER for
+# GER_infantry_idle. Voices come from HoI4, its DLCs and the converter's blank_mod/sound/vo_conv.asset (the conv_ ones).
+# Voices from DLCs that aren't installed are skipped.
+#
+# A Vic3 culture matches every link naming it. If none do, it matches every link naming its language.
+# A country with several primary cultures, or a culture with several voices, gets all of their lines mixed together.
+#
+# link = { voices = { GER } cultures = { north_german } languages = { language_germanophone } }
+###
+
+### Germanic
+link = { voices = { GER } languages = { language_germanophone language_yiddish } }
+link = { voices = { AUS GER } cultures = { south_german } }	# AUS needs Götterdämmerung
+link = { voices = { HOL } languages = { language_dutch } }
+link = { voices = { DEN } cultures = { danish } }
+link = { voices = { SWE } cultures = { swedish } }
+link = { voices = { NOR } cultures = { norwegian icelandic } }
+link = { voices = { ENG } languages = { language_anglophone language_gaelic } cultures = { welsh } }
+link = { voices = { USA } cultures = { yankee dixie afro_american } }
+link = { voices = { AST ENG } cultures = { australian } }	# AST needs Thunder at Our Gates
+
+### Romance
+link = { voices = { FRA } languages = { language_francophone } cultures = { breton occitan } }
+link = { voices = { BEL FRA } cultures = { wallonian } }	# BEL needs Götterdämmerung
+link = { voices = { ITA } languages = { language_italian } }
+link = { voices = { SPR } languages = { language_hispanophone language_asturleonese language_aragonese language_basque language_ladino } cultures = { catalan galician } }
+link = { voices = { ARG SPR } cultures = { argentine platinean uruguayan paraguayan } }	# ARG needs Trial of Allegiance
+link = { voices = { CHL SPR } cultures = { chilean } }	# CHL needs Trial of Allegiance
+link = { voices = { POR } languages = { language_lusophone } }	# POR needs La Résistance
+link = { voices = { BRA POR } cultures = { brazilian sulista nordestino amazonic paulista afro_brazilian } }	# BRA needs Trial of Allegiance, POR La Résistance
+link = { voices = { ROM } languages = { language_eastern_romance } }
+
+### Slavic, Baltic, Finnic, Hungarian, Greek
+link = { voices = { SOV } languages = { language_east_slavic } }
+link = { voices = { POL } cultures = { polish sorb } }	# POL needs the Anniversary Pack
+link = { voices = { CZE } cultures = { czech slovak } }
+link = { voices = { BUL } languages = { language_bulgarian } }	# BUL needs Battle for the Bosporus
+link = { voices = { LIT } cultures = { lithuanian } }	# LIT needs No Step Back
+link = { voices = { LAT } cultures = { latvian } }	# LAT needs No Step Back
+link = { voices = { EST } cultures = { estonian } }	# EST needs No Step Back
+link = { voices = { FIN } cultures = { finnish karelian } }
+link = { voices = { HUN } languages = { language_hungarian } }
+link = { voices = { GRE } languages = { language_greek } }	# GRE needs Battle for the Bosporus
+
+### Turkic, Middle East, Africa
+link = { voices = { TUR } languages = { language_oghuz } }	# TUR needs Battle for the Bosporus
+link = { voices = { PER conv_PER } languages = { language_persian } }	# PER needs Graveyard of Empires
+link = { voices = { AFG } languages = { language_pashto } }	# AFG needs Graveyard of Empires
+link = { voices = { IRQ } languages = { language_arabic } }	# IRQ needs Graveyard of Empires
+link = { voices = { ETH } languages = { language_amharic language_tigrinya } }	# ETH needs By Blood Alone
+
+### Asia
+link = { voices = { RAJ } languages = { language_hindustani language_western_indic language_northwestern_indic } }	# RAJ needs Graveyard of Empires
+link = { voices = { CHI } languages = { language_mandarin language_yue language_min language_hakka } }
+link = { voices = { JAP } languages = { language_japanese language_ryukyuan } }
+link = { voices = { SIA conv_SIA } languages = { language_siamese language_laotian } }	# SIA needs Thunder at Our Gates
+link = { voices = { conv_CAM } languages = { language_khmeric } }
+link = { voices = { INS } languages = { language_malay } }	# INS needs Thunder at Our Gates
+link = { voices = { PHI } languages = { language_philippinic } }	# PHI needs No Compromise, No Surrender

@@ -20,10 +20,13 @@
 #include "src/hoi4_world/map/strategic_regions_importer.h"
 #include "src/hoi4_world/roles/roles_importer.h"
 #include "src/hoi4_world/roles/stories_creator.h"
+#include "src/hoi4_world/sounds/sound_effects_creator.h"
+#include "src/hoi4_world/sounds/voices_importer.h"
 #include "src/hoi4_world/states/default_states_importer.h"
 #include "src/hoi4_world/states/hoi4_states_converter.h"
 #include "src/hoi4_world/world/hoi4_world_framework_builder.h"
 #include "src/mappers/culture/culture_graphics_mapper_importer.h"
+#include "src/mappers/culture/culture_voices_mapper_importer.h"
 #include "src/mappers/technology/tech_mappings_importer.h"
 #include "src/maps/map_data.h"
 #include "src/maps/map_data_importer.h"
@@ -367,6 +370,12 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
       }
    }
 
+   Log(LogLevel::Info) << "\tGiving voices to countries";
+   std::vector<SoundEffect> sound_effects = CreateSoundEffects(countries,
+       source_world.GetCultureDefinitions(),
+       mappers::ImportCultureVoicesMapper("configurables/culture_voices.txt"),
+       ImportVoices(GetSoundFolders(config.hoi4_directory)));
+
    hoi4::World world(hoi4::WorldOptions{
        .countries = countries,
        .great_powers = great_powers,
@@ -380,6 +389,7 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
        .culture_definitions = source_world.GetCultureDefinitions(),
        .homelands = homelands,
        .primary_culture_countries = primary_culture_countries,
+       .sound_effects = sound_effects,
    });
 
    std::set<DecisionsCategory> decisions_categories;

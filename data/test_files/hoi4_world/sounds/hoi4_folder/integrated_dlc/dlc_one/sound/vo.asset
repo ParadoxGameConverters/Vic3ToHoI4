@@ -1,0 +1,29 @@
+category = {
+	name = "Voices"
+	soundeffects = {
+		GER_infantry_idle
+		GER_infantry_retreat
+	}
+}
+
+soundeffect = 
+{
+    name = "GER_infantry_idle"
+    sounds = {
+		sound = de_Idle_001
+        sound = de_Idle_002
+    }
+	max_audible = 1
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+}
+soundeffect = {
+    name = "GER_infantry_retreat"
+    sounds = {
+		sound = de_Retreat_001
+    }
+}
+sound = {
+	name = "de_Idle_001"
+	file = "ger/de_Idle_001.wav"
+}
