@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <numeric>
 #include <optional>
 #include <vector>
 
@@ -55,11 +56,9 @@ commonItems::Color Brighten(const commonItems::Color& color)
 // A color for a country with nothing to go by, the same for the same tag every time.
 commonItems::Color MakeColor(const std::string& tag)
 {
-   int hash = 0;
-   for (const char character: tag)
-   {
-      hash = ((hash * 31) + character) % 360;
-   }
+   const int hash = std::accumulate(tag.begin(), tag.end(), 0, [](const int sum, const char character) {
+      return ((sum * 31) + character) % 360;
+   });
    const float hue = static_cast<float>(hash) / 360.0F;
    return commonItems::Color(std::array{hue, 0.55F, 0.75F});
 }
