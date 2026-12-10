@@ -7,6 +7,7 @@
 #include <external/fmt/include/fmt/format.h>
 
 #include <regex>
+#include <utility>
 
 
 
@@ -59,13 +60,14 @@ hoi4::Voices hoi4::ImportVoices(const std::vector<std::filesystem::path>& sound_
 
    commonItems::parser file_parser;
    file_parser.registerKeyword("soundeffect", [&](std::istream& input_stream) {
-      name.clear();
-      sounds.clear();
       sound_effect_parser.parseStream(input_stream);
+      const std::string sound_effect_name = std::exchange(name, {});
+      std::vector<std::string> sound_effect_sounds = std::exchange(sounds, {});
 
-      if (std::smatch match; std::regex_match(name, match, kVoiceSoundEffectRegex) && !sounds.empty())
+      if (std::smatch match;
+          std::regex_match(sound_effect_name, match, kVoiceSoundEffectRegex) && !sound_effect_sounds.empty())
       {
-         voices[match[1].str()][match[2].str()] = sounds;
+         voices[match[1].str()][match[2].str()] = std::move(sound_effect_sounds);
       }
    });
    file_parser.IgnoreUnregisteredItems();
