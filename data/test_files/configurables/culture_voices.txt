@@ -1,0 +1,4 @@
+# Test culture voices
+link = { voices = { GER } languages = { language_germanophone } }
+link = { voices = { AUS GER } cultures = { south_german } }
+link = { voices = { SIA conv_SIA } cultures = { thai } languages = { language_laotian } }

@@ -269,3 +269,220 @@ sound =
 	name = "conv_per_retreat_002_alt"
 	file = "converter/per/per_retreat_002_alt.wav"
 }
+
+########### SOUND EFFECTS
+# The converter gives these voices to countries by culture, see configurables/culture_voices.txt
+category = {
+	name = "Voices"
+	soundeffects = {
+		conv_SIA_infantry_idle
+		conv_SIA_infantry_neutral_combat
+		conv_SIA_infantry_positive_combat
+		conv_SIA_infantry_retreat
+		conv_CAM_infantry_idle
+		conv_CAM_infantry_neutral_combat
+		conv_CAM_infantry_positive_combat
+		conv_CAM_infantry_retreat
+		conv_CAM_infantry_move_out
+		conv_PER_infantry_idle
+		conv_PER_infantry_neutral_combat
+		conv_PER_infantry_positive_combat
+		conv_PER_infantry_retreat
+	}
+}
+
+soundeffect = {
+	name = "conv_SIA_infantry_idle"
+	sounds = {
+		sound = "conv_sia_Idle_001"
+		sound = "conv_sia_Idle_002"
+		sound = "conv_sia_Idle_003"
+		sound = "conv_sia_Idle_004"
+		sound = "conv_sia_Idle_005"
+		sound = "conv_sia_Idle_006"
+		sound = "conv_sia_Idle_007"
+		sound = "conv_sia_Idle_008"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_SIA_infantry_neutral_combat"
+	sounds = {
+		sound = "conv_sia_neutral_001"
+		sound = "conv_sia_neutral_002"
+		sound = "conv_sia_neutral_003"
+		sound = "conv_sia_neutral_004"
+		sound = "conv_sia_neutral_005"
+		sound = "conv_sia_neutral_006"
+		sound = "conv_sia_neutral_007"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_SIA_infantry_positive_combat"
+	sounds = {
+		sound = "conv_sia_positive_001"
+		sound = "conv_sia_positive_002"
+		sound = "conv_sia_positive_003"
+		sound = "conv_sia_positive_004"
+		sound = "conv_sia_positive_005"
+		sound = "conv_sia_positive_006"
+		sound = "conv_sia_positive_007"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_SIA_infantry_retreat"
+	sounds = {
+		sound = "conv_sia_retreat_001"
+		sound = "conv_sia_retreat_002"
+		sound = "conv_sia_retreat_003"
+		sound = "conv_sia_retreat_004"
+		sound = "conv_sia_retreat_005"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_CAM_infantry_idle"
+	sounds = {
+		sound = "conv_CAM_Idle_001"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_CAM_infantry_neutral_combat"
+	sounds = {
+		sound = "conv_CAM_Combat_001"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_CAM_infantry_positive_combat"
+	sounds = {
+		sound = "conv_CAM_Winning_001"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_CAM_infantry_retreat"
+	sounds = {
+		sound = "conv_CAM_Retreat_001"
+		sound = "conv_CAM_Retreat_002"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_CAM_infantry_move_out"
+	sounds = {
+		sound = "conv_CAM_Move_001"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_PER_infantry_idle"
+	sounds = {
+		sound = "conv_per_idle_001"
+		sound = "conv_per_idle_001_alt"
+		sound = "conv_per_idle_002"
+		sound = "conv_per_idle_002_alt"
+		sound = "conv_per_idle_002_alt_2"
+		sound = "conv_per_idle_003"
+		sound = "conv_per_idle_003_alt"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_PER_infantry_neutral_combat"
+	sounds = {
+		sound = "conv_per_neutral_001"
+		sound = "conv_per_neutral_002"
+		sound = "conv_per_neutral_002_alt"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_PER_infantry_positive_combat"
+	sounds = {
+		sound = "conv_per_positive_001"
+		sound = "conv_per_positive_001_alt"
+		sound = "conv_per_positive_002"
+		sound = "conv_per_positive_002_alt"
+		sound = "conv_per_positive_002_alt_2"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
+
+soundeffect = {
+	name = "conv_PER_infantry_retreat"
+	sounds = {
+		sound = "conv_per_retreat_001"
+		sound = "conv_per_retreat_001_alt"
+		sound = "conv_per_retreat_001_alt_2"
+		sound = "conv_per_retreat_002"
+		sound = "conv_per_retreat_002_alt"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.45
+	volume_random_offset = { 0.0 -0.15 }
+	playbackrate_random_offset = { 0.0 -0.15 }
+}
