@@ -652,6 +652,7 @@ hoi4::NameList ConvertNameList(const std::set<std::string>& primary_cultures,
     const std::set<std::string>& laws,
     const mappers::LeaderTypeMapper& leader_type_mapper)
 {
+   const bool has_monarchs = hoi4::HasMonarchs(leader_type_mapper.GetCountryLeaderType(laws), laws);
    hoi4::NameList name_list;
    for (const auto& culture: primary_cultures)
    {
@@ -659,15 +660,27 @@ hoi4::NameList ConvertNameList(const std::set<std::string>& primary_cultures,
       {
          const auto& vic_list = culture_itr->second.GetNameList();
 
-         if (hoi4::HasMonarchs(leader_type_mapper.GetCountryLeaderType(laws), laws))
+         if (has_monarchs)
          {
-            name_list.male_names = ConvertNameSet(vic_list.male_regal_first, vic_localizations);
-            name_list.female_names = ConvertNameSet(vic_list.female_regal_first, vic_localizations);
-            name_list.surnames = ConvertNameSet(vic_list.noble_last, vic_localizations);
+            std::ranges::copy(ConvertNameSet(vic_list.male_regal_first, vic_localizations),
+                std::inserter(name_list.male_names, name_list.male_names.end()));
+            std::ranges::copy(ConvertNameSet(vic_list.female_regal_first, vic_localizations),
+                std::inserter(name_list.female_names, name_list.female_names.end()));
+            std::ranges::copy(ConvertNameSet(vic_list.noble_last, vic_localizations),
+                std::inserter(name_list.surnames, name_list.surnames.end()));
          }
          else
          {
-            name_list.surnames = ConvertNameSet(vic_list.common_last, vic_localizations);
+            std::ranges::copy(ConvertNameSet(vic_list.common_last, vic_localizations),
+                std::inserter(name_list.surnames, name_list.surnames.end()));
+         }
+
+         // HoI4 never repeats a name and surname combination, so a handful of surnames quickly runs out
+         if (name_list.surnames.size() < 5)
+         {
+            const std::set<std::string>& other_last = has_monarchs ? vic_list.common_last : vic_list.noble_last;
+            std::ranges::copy(ConvertNameSet(other_last, vic_localizations),
+                std::inserter(name_list.surnames, name_list.surnames.end()));
          }
 
          // The royal first names can often be empty
