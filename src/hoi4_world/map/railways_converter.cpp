@@ -568,12 +568,7 @@ std::vector<hoi4::PossiblePath> CutNetworkAtEndpoints(const std::vector<hoi4::Po
 }
 
 
-// Step 3: keeps only the parts of the network needed to connect the given provinces to each other along the shortest
-// routes. This is an approximate Steiner tree: regions grow outward from every given province, then the cheapest links
-// between regions are taken as in a minimum spanning tree.
-std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::PossiblePath>& paths,
-    const std::set<int>& terminals,
-    const maps::MapData& hoi4_map_data)
+std::map<int, std::set<int>> GatherConnections(const std::vector<hoi4::PossiblePath>& paths)
 {
    std::map<int, std::set<int>> connections;
    for (const hoi4::PossiblePath& path: paths)
@@ -585,73 +580,112 @@ std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::Possible
          connections[provinces[i]].insert(provinces[i - 1]);
       }
    }
-   const auto get_length = [&hoi4_map_data](int province_one, int province_two) {
-      const double length =
-          GetDistanceBetweenProvinces(std::to_string(province_one), std::to_string(province_two), hoi4_map_data);
-      return length == std::numeric_limits<double>::max() ? 1.0 : length;
-   };
+   return connections;
+}
 
-   std::map<int, double> distances;
-   std::map<int, int> region_of;
-   std::map<int, int> previous_of;
+
+double GetConnectionLength(int province_one, int province_two, const maps::MapData& hoi4_map_data)
+{
+   const double length =
+       GetDistanceBetweenProvinces(std::to_string(province_one), std::to_string(province_two), hoi4_map_data);
+   return length == std::numeric_limits<double>::max() ? 1.0 : length;
+}
+
+
+// Every province reachable from a terminal, assigned to the region of its nearest terminal.
+struct TerminalRegions
+{
+   std::map<int, double> distances;  // to the nearest terminal
+   std::map<int, int> region_of;     // the nearest terminal
+   std::map<int, int> previous_of;   // the next province on the way to the nearest terminal
+};
+
+
+TerminalRegions GrowTerminalRegions(const std::map<int, std::set<int>>& connections,
+    const std::set<int>& terminals,
+    const maps::MapData& hoi4_map_data)
+{
+   TerminalRegions regions;
    using QueueEntry = std::pair<double, int>;
    std::priority_queue<QueueEntry, std::vector<QueueEntry>, std::greater<>> queue;
    for (const int terminal: terminals)
    {
       if (connections.contains(terminal))
       {
-         distances[terminal] = 0.0;
-         region_of[terminal] = terminal;
+         regions.distances[terminal] = 0.0;
+         regions.region_of[terminal] = terminal;
          queue.emplace(0.0, terminal);
       }
    }
+
    while (!queue.empty())
    {
       const auto [distance, province] = queue.top();
       queue.pop();
-      if (distance > distances.at(province))
+      if (distance > regions.distances.at(province))
       {
          continue;
       }
       for (const int neighbor: connections.at(province))
       {
-         const double new_distance = distance + get_length(province, neighbor);
-         if (const auto itr = distances.find(neighbor); itr != distances.end() && itr->second <= new_distance)
+         const double new_distance = distance + GetConnectionLength(province, neighbor, hoi4_map_data);
+         if (const auto itr = regions.distances.find(neighbor);
+             itr != regions.distances.end() && itr->second <= new_distance)
          {
             continue;
          }
-         distances[neighbor] = new_distance;
-         region_of[neighbor] = region_of.at(province);
-         previous_of[neighbor] = province;
+         regions.distances[neighbor] = new_distance;
+         regions.region_of[neighbor] = regions.region_of.at(province);
+         regions.previous_of[neighbor] = province;
          queue.emplace(new_distance, neighbor);
       }
    }
 
-   struct Link
-   {
-      double cost;
-      int province_one;
-      int province_two;
-   };
-   std::vector<Link> links;
+   return regions;
+}
+
+
+struct RegionLink
+{
+   double cost;
+   int province_one;
+   int province_two;
+};
+
+
+// Every connection between two regions, cheapest first, costed as the whole route from one terminal to the other.
+std::vector<RegionLink> FindRegionLinks(const std::map<int, std::set<int>>& connections,
+    const TerminalRegions& regions,
+    const maps::MapData& hoi4_map_data)
+{
+   std::vector<RegionLink> links;
    for (const auto& [province, neighbors]: connections)
    {
       for (const int neighbor: neighbors)
       {
-         if (province < neighbor && region_of.contains(province) && region_of.contains(neighbor) &&
-             region_of.at(province) != region_of.at(neighbor))
+         if (province < neighbor && regions.region_of.contains(province) && regions.region_of.contains(neighbor) &&
+             regions.region_of.at(province) != regions.region_of.at(neighbor))
          {
-            links.push_back({.cost = distances.at(province) + get_length(province, neighbor) + distances.at(neighbor),
-                .province_one = province,
-                .province_two = neighbor});
+            links.push_back(
+                {.cost = regions.distances.at(province) + GetConnectionLength(province, neighbor, hoi4_map_data) +
+                         regions.distances.at(neighbor),
+                    .province_one = province,
+                    .province_two = neighbor});
          }
       }
    }
-   std::ranges::sort(links, [](const Link& one, const Link& two) {
+   std::ranges::sort(links, [](const RegionLink& one, const RegionLink& two) {
       return std::tie(one.cost, one.province_one, one.province_two) <
              std::tie(two.cost, two.province_one, two.province_two);
    });
+   return links;
+}
 
+
+// As in a minimum spanning tree, takes the cheapest links that join regions not yet joined, along with the routes from
+// their ends back to their terminals.
+std::set<std::pair<int, int>> JoinRegions(const std::vector<RegionLink>& links, const TerminalRegions& regions)
+{
    std::map<int, int> joined_with;
    const auto find_root = [&joined_with](int terminal) {
       while (joined_with.contains(terminal) && joined_with.at(terminal) != terminal)
@@ -660,18 +694,19 @@ std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::Possible
       }
       return terminal;
    };
+
    std::set<std::pair<int, int>> kept_connections;
-   const auto keep_route_to_terminal = [&](int province) {
-      while (previous_of.contains(province))
+   const auto keep_route_to_terminal = [&kept_connections, &regions](int province) {
+      while (regions.previous_of.contains(province))
       {
-         kept_connections.insert(MakeConnection(province, previous_of.at(province)));
-         province = previous_of.at(province);
+         kept_connections.insert(MakeConnection(province, regions.previous_of.at(province)));
+         province = regions.previous_of.at(province);
       }
    };
-   for (const Link& link: links)
+   for (const RegionLink& link: links)
    {
-      const int root_one = find_root(region_of.at(link.province_one));
-      const int root_two = find_root(region_of.at(link.province_two));
+      const int root_one = find_root(regions.region_of.at(link.province_one));
+      const int root_two = find_root(regions.region_of.at(link.province_two));
       if (root_one == root_two)
       {
          continue;
@@ -682,8 +717,23 @@ std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::Possible
       keep_route_to_terminal(link.province_two);
    }
 
+   return kept_connections;
+}
+
+
+// Step 3: keeps only the parts of the network needed to connect the given provinces to each other along the shortest
+// routes. This is an approximate Steiner tree: regions grow outward from every given province, then the cheapest links
+// between regions are taken as in a minimum spanning tree.
+std::vector<hoi4::PossiblePath> TrimToTerminals(const std::vector<hoi4::PossiblePath>& paths,
+    const std::set<int>& terminals,
+    const maps::MapData& hoi4_map_data)
+{
+   const std::map<int, std::set<int>> connections = GatherConnections(paths);
+   const TerminalRegions regions = GrowTerminalRegions(connections, terminals, hoi4_map_data);
+   const std::vector<RegionLink> links = FindRegionLinks(connections, regions, hoi4_map_data);
+
    std::vector<hoi4::PossiblePath> trimmed_paths;
-   for (const auto& [province_one, province_two]: kept_connections)
+   for (const auto& [province_one, province_two]: JoinRegions(links, regions))
    {
       hoi4::PossiblePath path(province_one);
       path.AddProvince(hoi4::PossiblePathProvinceType{province_two}, hoi4::PossiblePathCostType{0.0});
