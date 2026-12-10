@@ -431,8 +431,8 @@ ethnicities = { african african_diaspora central_african east_african }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = african_gfx
+    graphical_culture_2d = african_2d
 }
 
 #WIP(2)
@@ -583,8 +583,8 @@ ethnicities = { asian asian_east central_asian circumpolar polynesian south_east
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = asian_gfx
+    graphical_culture_2d = asian_2d
 }
 
 #WIP(2)
@@ -712,8 +712,8 @@ ethnicities = { arab }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = middle_eastern_gfx
+    graphical_culture_2d = middle_eastern_2d
 }
 
 #WIP(3)
@@ -827,8 +827,8 @@ ethnicities = { indian }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = asian_gfx
+    graphical_culture_2d = asian_2d
 }
 
 #WIP(4) Native americans is put here while there are no native american portraits
@@ -990,8 +990,8 @@ ethnicities = { south_american native_american }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = southamerican_gfx
+    graphical_culture_2d = southamerican_2d
 }
 
 
@@ -1622,8 +1622,8 @@ heritages = { heritage_south_slavic heritage_west_slavic }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = eastern_european_gfx
+    graphical_culture_2d = eastern_european_2d
 }
 
 #WIP(1)
@@ -1814,8 +1814,8 @@ heritages = { heritage_romanian heritage_magyar }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = eastern_european_gfx
+    graphical_culture_2d = eastern_european_2d
 }
 
 #WIP(2)
@@ -2008,8 +2008,8 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = eastern_european_gfx
+    graphical_culture_2d = eastern_european_2d
 }
 
 #WIP(2)
@@ -2223,8 +2223,8 @@ heritages = { heritage_british }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = commonwealth_gfx
+    graphical_culture_2d = commonwealth_2d
 }
 
 #WIP(2)
@@ -2625,8 +2625,8 @@ heritages = { heritage_east_slavic heritage_tatar }
         GFX_Portrait_crowns_sample
     }
 
-    graphical_culture = western_european_gfx
-    graphical_culture_2d = western_european_2d
+    graphical_culture = eastern_european_gfx
+    graphical_culture_2d = eastern_european_2d
 }
 
 #WIP(2)
