@@ -2,6 +2,9 @@
 
 #include <external/fmt/include/fmt/format.h>
 
+#include <algorithm>
+#include <iterator>
+
 namespace
 {
 std::string GetIndentation(const int indentation)
@@ -41,16 +44,25 @@ void OutIdeologyPathVector(std::ostream& out,
    CloseBrackets(out, indentation);
 }
 
+bool HasPaths(const mappers::PortraitPaths& portrait_paths, const std::string& key)
+{
+   const auto& itr = portrait_paths.find(key);
+   return itr != portrait_paths.end() && !itr->second.empty();
+}
+
 void OutPortraitCategory(std::ostream& out,
     const mappers::PortraitPaths& portrait_paths,
     const std::string& out_name,
     const int indentation)
 {
-   out << fmt::format("{}{} = {{\n", GetIndentation(indentation), out_name);
-   if (const auto& itr = portrait_paths.find(out_name); itr != portrait_paths.end())
+   // An empty category would hide the more general portraits HoI4 falls back to, so leave it out.
+   if (!HasPaths(portrait_paths, out_name))
    {
-      OutGenderPathVector(out, "male", itr->second, indentation + 1);
+      return;
    }
+
+   out << fmt::format("{}{} = {{\n", GetIndentation(indentation), out_name);
+   OutGenderPathVector(out, "male", portrait_paths.at(out_name), indentation + 1);
    CloseBrackets(out, indentation);
 }
 
@@ -60,28 +72,43 @@ void OutPortraitCategory(std::ostream& out,
     const int indentation,
     const std::vector<std::string>& genders)
 {
-   out << fmt::format("{}{} = {{\n", GetIndentation(indentation), out_name);
-   for (const auto& gender: genders)
+   std::vector<std::string> genders_with_paths;
+   std::ranges::copy_if(genders,
+       std::back_inserter(genders_with_paths),
+       [&portrait_paths, &out_name](const std::string& gender) {
+          return HasPaths(portrait_paths, fmt::format("{}_{}", out_name, gender));
+       });
+   if (genders_with_paths.empty())
    {
-      const std::string key = fmt::format("{}_{}", out_name, gender);
-      if (const auto& itr = portrait_paths.find(key); itr != portrait_paths.end())
-      {
-         OutGenderPathVector(out, gender, itr->second, indentation + 1);
-      }
+      return;
+   }
+
+   out << fmt::format("{}{} = {{\n", GetIndentation(indentation), out_name);
+   for (const auto& gender: genders_with_paths)
+   {
+      OutGenderPathVector(out, gender, portrait_paths.at(fmt::format("{}_{}", out_name, gender)), indentation + 1);
    }
    CloseBrackets(out, indentation);
 }
 
 void OutPoliticalCategories(std::ostream& out, const mappers::PortraitPaths& portrait_paths)
 {
-   out << "\tpolitical = {\n";
-   for (const auto& ideology: {"communism", "democratic", "fascism", "neutrality"})
+   const std::vector<std::string> ideologies{"communism", "democratic", "fascism", "neutrality"};
+   std::vector<std::string> ideologies_with_paths;
+   std::ranges::copy_if(ideologies,
+       std::back_inserter(ideologies_with_paths),
+       [&portrait_paths](const std::string& ideology) {
+          return HasPaths(portrait_paths, fmt::format("leader_{}", ideology));
+       });
+   if (ideologies_with_paths.empty())
    {
-      const std::string key = fmt::format("leader_{}", ideology);
-      if (const auto& itr = portrait_paths.find(key); itr != portrait_paths.end())
-      {
-         OutIdeologyPathVector(out, ideology, itr->second, 2);
-      }
+      return;
+   }
+
+   out << "\tpolitical = {\n";
+   for (const auto& ideology: ideologies_with_paths)
+   {
+      OutIdeologyPathVector(out, ideology, portrait_paths.at(fmt::format("leader_{}", ideology)), 2);
    }
    CloseBrackets(out, 1);
 }
@@ -94,8 +121,8 @@ void mappers::OutPortraitPaths(std::ostream& out, const mappers::PortraitPaths& 
    OutPoliticalCategories(out, portrait_paths);
    OutPortraitCategory(out, portrait_paths, "operative", 1, {"male", "female"});
    OutPortraitCategory(out, portrait_paths, "scientist", 1, {"male", "female"});
-   if (const auto& itr = portrait_paths.find("female_leader"); itr != portrait_paths.end())
+   if (HasPaths(portrait_paths, "female_leader"))
    {
-      OutGenderPathVector(out, "female", itr->second, 1);
+      OutGenderPathVector(out, "female", portrait_paths.at("female_leader"), 1);
    }
 }
