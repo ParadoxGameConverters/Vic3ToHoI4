@@ -2332,18 +2332,18 @@ TEST(Hoi4worldCountriesCountryConverter, IdeologySupportDefaultsToAllNeutrality)
 }
 
 
-TEST(Hoi4worldCountriesCountryConverter, StabilityDefaultsToZero)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldCountriesCountryConverter, StabilityDefaultsToThirtyPercent)  // NOLINT(cert-err58-cpp)
 {
    const mappers::CountryMapper country_mapper({{1, "TAG"}});
-   const vic3::Country source_country_one({.number = 1, .capital_state = 2});
+   const vic3::Country source_country_1({.number = 1, .capital_state = 2});
    std::map<int, hoi4::Character> dummy_characters;
    std::map<std::string, mappers::CultureQueue> dummy_culture_queues;
-   vic3::World source_world = vic3::World({});
    const std::map<int, int> vic3_state_ids_to_hoi4_state_ids{{2, 4}};
    mappers::TemplateMap templates;
+   vic3::World source_world = vic3::World({});
 
    const auto country_one = ConvertCountry(source_world,
-       source_country_one,
+       source_country_1,
        commonItems::LocalizationDatabase{{}, {}},
        country_mapper,
        States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
@@ -2365,23 +2365,87 @@ TEST(Hoi4worldCountriesCountryConverter, StabilityDefaultsToZero)  // NOLINT(cer
        dummy_culture_queues);
 
    ASSERT_TRUE(country_one.has_value());
-   EXPECT_THAT(country_one.value_or(Country({})).GetStability(), 0.0F);
+   EXPECT_FLOAT_EQ(country_one.value_or(Country({})).GetStability(), 0.30F);
 }
 
 
-TEST(Hoi4worldCountriesCountryConverter, StabilityConvertsFromLegitimacy)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldCountriesCountryConverter, StabilityRisesWithCloutOfGoverningInterestGroups)  // NOLINT(cert-err58-cpp)
 {
    const mappers::CountryMapper country_mapper({{1, "TAG"}});
-   const vic3::Country source_country_one({.number = 1, .capital_state = 2, .legitimacy = 100});
-   const vic3::Country source_country_two({.number = 1, .capital_state = 2, .legitimacy = 0});
+   const vic3::Country source_country_1({.number = 1, .capital_state = 2, .ig_ids = {1, 2, 3}});
    std::map<int, hoi4::Character> dummy_characters;
    std::map<std::string, mappers::CultureQueue> dummy_culture_queues;
-   vic3::World source_world = vic3::World({});
    const std::map<int, int> vic3_state_ids_to_hoi4_state_ids{{2, 4}};
    mappers::TemplateMap templates;
 
+   std::map<int, vic3::InterestGroup> igs;
+   igs.insert({1,
+       vic3::InterestGroup("ig_in_government_one",
+           InterestGroupCountryId{1},
+           InterestGroupLeader{0},
+           InterestGroupClout{0.4F},
+           InterestGroupInGovernment{true},
+           {})});
+   igs.insert({2,
+       vic3::InterestGroup("ig_in_government_two",
+           InterestGroupCountryId{1},
+           InterestGroupLeader{0},
+           InterestGroupClout{0.2F},
+           InterestGroupInGovernment{true},
+           {})});
+   igs.insert({3,
+       vic3::InterestGroup("ig_in_opposition",
+           InterestGroupCountryId{1},
+           InterestGroupLeader{0},
+           InterestGroupClout{0.3F},
+           InterestGroupInGovernment{false},
+           {})});
+   vic3::World source_world = vic3::World({.igs = igs});
+
    const auto country_one = ConvertCountry(source_world,
-       source_country_one,
+       source_country_1,
+       commonItems::LocalizationDatabase{{}, {}},
+       country_mapper,
+       States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
+       mappers::IdeologyMapper({}, {}),
+       mappers::UnitMapper(templates),
+       {},
+       {},
+       {},
+       {},
+       {},
+       {},
+       mappers::CultureGraphicsMapper{{}},
+       mappers::LeaderTypeMapper({}),
+       mappers::CharacterTraitMapper({}, {}, {}, {}),
+       ShipConverter({}),
+       {0, {}},
+       {},
+       dummy_characters,
+       dummy_culture_queues);
+
+   ASSERT_TRUE(country_one.has_value());
+   EXPECT_FLOAT_EQ(country_one.value_or(Country({})).GetStability(), 0.60F);
+}
+
+
+TEST(Hoi4worldCountriesCountryConverter, StabilityFollowsLoyalistsAndRadicals)  // NOLINT(cert-err58-cpp)
+{
+   const mappers::CountryMapper country_mapper({{1, "TAG"}});
+   const vic3::Country source_country_1(
+       {.number = 1, .capital_state = 2, .population = 1000, .radicals = 100, .loyalists = 300});
+   const vic3::Country source_country_2(
+       {.number = 1, .capital_state = 2, .population = 1000, .radicals = 300, .loyalists = 100});
+   const vic3::Country source_country_3(
+       {.number = 1, .capital_state = 2, .population = 1000, .radicals = 900, .loyalists = 0});
+   std::map<int, hoi4::Character> dummy_characters;
+   std::map<std::string, mappers::CultureQueue> dummy_culture_queues;
+   const std::map<int, int> vic3_state_ids_to_hoi4_state_ids{{2, 4}};
+   mappers::TemplateMap templates;
+   vic3::World source_world = vic3::World({});
+
+   const auto country_one = ConvertCountry(source_world,
+       source_country_1,
        commonItems::LocalizationDatabase{{}, {}},
        country_mapper,
        States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
@@ -2403,7 +2467,29 @@ TEST(Hoi4worldCountriesCountryConverter, StabilityConvertsFromLegitimacy)  // NO
        dummy_culture_queues);
 
    const auto country_two = ConvertCountry(source_world,
-       source_country_two,
+       source_country_2,
+       commonItems::LocalizationDatabase{{}, {}},
+       country_mapper,
+       States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
+       mappers::IdeologyMapper({}, {}),
+       mappers::UnitMapper(templates),
+       {},
+       {},
+       {},
+       {},
+       {},
+       {},
+       mappers::CultureGraphicsMapper{{}},
+       mappers::LeaderTypeMapper({}),
+       mappers::CharacterTraitMapper({}, {}, {}, {}),
+       ShipConverter({}),
+       {0, {}},
+       {},
+       dummy_characters,
+       dummy_culture_queues);
+
+   const auto country_three = ConvertCountry(source_world,
+       source_country_3,
        commonItems::LocalizationDatabase{{}, {}},
        country_mapper,
        States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
@@ -2425,8 +2511,134 @@ TEST(Hoi4worldCountriesCountryConverter, StabilityConvertsFromLegitimacy)  // NO
        dummy_culture_queues);
 
    ASSERT_TRUE(country_one.has_value());
-   EXPECT_EQ(country_one.value_or(Country({})).GetStability(), 0.60F);
-   EXPECT_FLOAT_EQ(country_two.value_or(Country({})).GetStability(), 0.00F);
+   ASSERT_TRUE(country_two.has_value());
+   ASSERT_TRUE(country_three.has_value());
+   EXPECT_FLOAT_EQ(country_one.value_or(Country({})).GetStability(), 0.40F);
+   EXPECT_FLOAT_EQ(country_two.value_or(Country({})).GetStability(), 0.20F);
+   EXPECT_FLOAT_EQ(country_three.value_or(Country({})).GetStability(), 0.00F);
+}
+
+
+TEST(Hoi4worldCountriesCountryConverter, StabilityFallsWithPendingCivilWars)  // NOLINT(cert-err58-cpp)
+{
+   const mappers::CountryMapper country_mapper({{1, "TAG"}});
+   const vic3::Country source_country_1({.number = 1, .capital_state = 2, .pending_civil_war_progress = 0.5F});
+   const vic3::Country source_country_2({.number = 1, .capital_state = 2, .pending_civil_war_progress = 1.0F});
+   std::map<int, hoi4::Character> dummy_characters;
+   std::map<std::string, mappers::CultureQueue> dummy_culture_queues;
+   const std::map<int, int> vic3_state_ids_to_hoi4_state_ids{{2, 4}};
+   mappers::TemplateMap templates;
+   vic3::World source_world = vic3::World({});
+
+   const auto country_one = ConvertCountry(source_world,
+       source_country_1,
+       commonItems::LocalizationDatabase{{}, {}},
+       country_mapper,
+       States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
+       mappers::IdeologyMapper({}, {}),
+       mappers::UnitMapper(templates),
+       {},
+       {},
+       {},
+       {},
+       {},
+       {},
+       mappers::CultureGraphicsMapper{{}},
+       mappers::LeaderTypeMapper({}),
+       mappers::CharacterTraitMapper({}, {}, {}, {}),
+       ShipConverter({}),
+       {0, {}},
+       {},
+       dummy_characters,
+       dummy_culture_queues);
+
+   const auto country_two = ConvertCountry(source_world,
+       source_country_2,
+       commonItems::LocalizationDatabase{{}, {}},
+       country_mapper,
+       States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
+       mappers::IdeologyMapper({}, {}),
+       mappers::UnitMapper(templates),
+       {},
+       {},
+       {},
+       {},
+       {},
+       {},
+       mappers::CultureGraphicsMapper{{}},
+       mappers::LeaderTypeMapper({}),
+       mappers::CharacterTraitMapper({}, {}, {}, {}),
+       ShipConverter({}),
+       {0, {}},
+       {},
+       dummy_characters,
+       dummy_culture_queues);
+
+   ASSERT_TRUE(country_one.has_value());
+   ASSERT_TRUE(country_two.has_value());
+   EXPECT_FLOAT_EQ(country_one.value_or(Country({})).GetStability(), 0.20F);
+   EXPECT_FLOAT_EQ(country_two.value_or(Country({})).GetStability(), 0.10F);
+}
+
+
+TEST(Hoi4worldCountriesCountryConverter, StabilityIsCappedAtOne)  // NOLINT(cert-err58-cpp)
+{
+   const mappers::CountryMapper country_mapper({{1, "TAG"}});
+   const vic3::Country source_country_1(
+       {.number = 1, .capital_state = 2, .ig_ids = {1, 2, 3}, .population = 1000, .loyalists = 1000});
+   std::map<int, hoi4::Character> dummy_characters;
+   std::map<std::string, mappers::CultureQueue> dummy_culture_queues;
+   const std::map<int, int> vic3_state_ids_to_hoi4_state_ids{{2, 4}};
+   mappers::TemplateMap templates;
+
+   std::map<int, vic3::InterestGroup> igs;
+   igs.insert({1,
+       vic3::InterestGroup("ig_in_government_one",
+           InterestGroupCountryId{1},
+           InterestGroupLeader{0},
+           InterestGroupClout{0.4F},
+           InterestGroupInGovernment{true},
+           {})});
+   igs.insert({2,
+       vic3::InterestGroup("ig_in_government_two",
+           InterestGroupCountryId{1},
+           InterestGroupLeader{0},
+           InterestGroupClout{0.2F},
+           InterestGroupInGovernment{true},
+           {})});
+   igs.insert({3,
+       vic3::InterestGroup("ig_in_opposition",
+           InterestGroupCountryId{1},
+           InterestGroupLeader{0},
+           InterestGroupClout{0.3F},
+           InterestGroupInGovernment{false},
+           {})});
+   vic3::World source_world = vic3::World({.igs = igs});
+
+   const auto country_one = ConvertCountry(source_world,
+       source_country_1,
+       commonItems::LocalizationDatabase{{}, {}},
+       country_mapper,
+       States{.vic3_state_ids_to_hoi4_state_ids = vic3_state_ids_to_hoi4_state_ids},
+       mappers::IdeologyMapper({}, {}),
+       mappers::UnitMapper(templates),
+       {},
+       {},
+       {},
+       {},
+       {},
+       {},
+       mappers::CultureGraphicsMapper{{}},
+       mappers::LeaderTypeMapper({}),
+       mappers::CharacterTraitMapper({}, {}, {}, {}),
+       ShipConverter({}),
+       {0, {}},
+       {},
+       dummy_characters,
+       dummy_culture_queues);
+
+   ASSERT_TRUE(country_one.has_value());
+   EXPECT_FLOAT_EQ(country_one.value_or(Country({})).GetStability(), 1.00F);
 }
 
 

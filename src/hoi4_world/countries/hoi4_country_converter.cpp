@@ -5,6 +5,7 @@
 #include <external/fmt/include/fmt/ranges.h>
 
 #include <algorithm>
+#include <cmath>
 #include <numeric>
 #include <ranges>
 #include <vector>
@@ -617,11 +618,33 @@ std::tuple<std::string, std::string, std::string> ConvertLaws(const std::set<std
    return {economy_law, trade_law, military_law};
 }
 
-float ConvertStability(const vic3::Country& country)
+// Stability starts a bit below the HoI4 default, rises with the clout of the governing interest groups and with the
+// share of loyalists, falls with the share of radicals, and falls further when a civil war is brewing.
+float ConvertStability(const vic3::Country& country, const std::map<int, vic3::InterestGroup>& igs)
 {
-   // TODO once we can calculate legitimacy
-   const float stability = std::clamp(static_cast<float>(country.GetLegitimacy()), 0.0F, 100.0F) * 0.8F / 100.0F;
-   return stability == 0.0F ? 0.0F : 0.60F;
+   float government_clout = 0.0F;
+   for (const int ig_id: country.GetInterestGroupIds())
+   {
+      const auto ig_itr = igs.find(ig_id);
+      if (ig_itr == igs.end() || !ig_itr->second.IsInGovernment())
+      {
+         continue;
+      }
+      government_clout += ig_itr->second.GetClout();
+   }
+
+   float loyalist_share = 0.0F;
+   float radical_share = 0.0F;
+   if (country.GetPopulation() > 0)
+   {
+      loyalist_share = static_cast<float>(country.GetLoyalists()) / static_cast<float>(country.GetPopulation());
+      radical_share = static_cast<float>(country.GetRadicals()) / static_cast<float>(country.GetPopulation());
+   }
+
+   const float stability = 0.3F + government_clout / 2.0F + (loyalist_share - radical_share) / 2.0F -
+                           0.2F * country.GetPendingCivilWarProgress();
+
+   return std::clamp(std::round(stability * 20.0F) / 20.0F, 0.0F, 1.0F);
 }
 
 
@@ -1034,7 +1057,7 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
        .overlord = overlord,
        .starting_research_slots = DetermineStartingResearchSlots(source_world, source_country),
        .units = units,
-       .stability = ConvertStability(source_country),
+       .stability = ConvertStability(source_country, source_world.GetInterestGroups()),
        .convoys = num_convoys,
        .task_forces = task_forces,
    });

@@ -55,7 +55,10 @@ struct CountryOptions
    std::vector<int> ig_ids;
    std::set<int> puppets;
    std::optional<int> overlord;
-   int legitimacy = 0;
+   int64_t population = 0;
+   int64_t radicals = 0;
+   int64_t loyalists = 0;
+   float pending_civil_war_progress = 0.0F;
    BudgetLevel tax_level = BudgetLevel::kVeryLow;
    BudgetLevel salary_level = BudgetLevel::kVeryLow;
    BudgetLevel mil_salary_level = BudgetLevel::kVeryLow;
@@ -98,7 +101,10 @@ class Country
        ig_ids_(std::move(options.ig_ids)),
        puppets_(std::move(options.puppets)),
        overlord_(options.overlord),
-       legitimacy_(options.legitimacy),
+       population_(options.population),
+       radicals_(options.radicals),
+       loyalists_(options.loyalists),
+       pending_civil_war_progress_(options.pending_civil_war_progress),
        tax_level_(options.tax_level),
        salary_level_(options.salary_level),
        mil_salary_level_(options.mil_salary_level),
@@ -130,7 +136,11 @@ class Country
    [[nodiscard]] const std::vector<int>& GetInterestGroupIds() const { return ig_ids_; }
    [[nodiscard]] const std::set<int>& GetPuppets() const { return puppets_; }
    [[nodiscard]] const std::optional<int>& GetOverlord() const { return overlord_; }
-   [[nodiscard]] int GetLegitimacy() const { return legitimacy_; }
+   [[nodiscard]] int64_t GetPopulation() const { return population_; }
+   [[nodiscard]] int64_t GetRadicals() const { return radicals_; }
+   [[nodiscard]] int64_t GetLoyalists() const { return loyalists_; }
+   // the progress (0 to 1) of the most advanced civil war that has not yet broken out
+   [[nodiscard]] float GetPendingCivilWarProgress() const { return pending_civil_war_progress_; }
    [[nodiscard]] BudgetLevel GetTaxLevel() const { return tax_level_; }
    [[nodiscard]] BudgetLevel GetGovernmentSalaryLevel() const { return salary_level_; }
    [[nodiscard]] BudgetLevel GetMilitarySalaryLevel() const { return mil_salary_level_; }
@@ -145,6 +155,7 @@ class Country
    void AddInterestGroupId(int ig_id) { ig_ids_.push_back(ig_id); }
    void AddPuppet(int puppet) { puppets_.insert(puppet); }
    void AddOverlord(int overlord) { overlord_ = overlord; }
+   void SetPendingCivilWarProgress(float progress) { pending_civil_war_progress_ = progress; }
    void SetArmyFormations(const std::map<int64_t, MilitaryFormation>& military_formations)
    {
       army_formations_ = military_formations;
@@ -181,7 +192,10 @@ class Country
    std::vector<int> ig_ids_;
    std::set<int> puppets_;
    std::optional<int> overlord_;
-   int legitimacy_;
+   int64_t population_ = 0;
+   int64_t radicals_ = 0;
+   int64_t loyalists_ = 0;
+   float pending_civil_war_progress_ = 0.0F;
    BudgetLevel tax_level_;
    BudgetLevel salary_level_;
    BudgetLevel mil_salary_level_;
