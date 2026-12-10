@@ -27,6 +27,10 @@ bool Building::operator==(const Building& other) const
    {
       return false;
    }
+   if (levels_ != other.levels_)
+   {
+      return false;
+   }
    return true;
 }
 

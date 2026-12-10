@@ -16,6 +16,9 @@ vic3::BuildingImporter::BuildingImporter()
          state_number_ = static_cast<int>(temp_state_number);
       }
    });
+   building_parser_.registerKeyword("levels", [this](std::istream& input_stream) {
+      levels_ = commonItems::getInt(input_stream);
+   });
    building_parser_.registerKeyword("goods_sales", [this](std::istream& input_stream) {
       goods_sales_value_ = static_cast<float>(commonItems::getDouble(input_stream));
    });
@@ -36,6 +39,7 @@ vic3::Building vic3::BuildingImporter::ImportBuilding(std::istream& input_stream
    goods_sales_value_ = 0.0F;
    staffing_level_ = 0.0F;
    production_methods_.clear();
+   levels_ = 0;
 
    building_parser_.parseStream(input_stream);
 
@@ -43,5 +47,6 @@ vic3::Building vic3::BuildingImporter::ImportBuilding(std::istream& input_stream
        state_number_,
        GoodsSalesValue{goods_sales_value_},
        StaffingLevel{staffing_level_},
-       production_methods_};
+       production_methods_,
+       levels_};
 }
