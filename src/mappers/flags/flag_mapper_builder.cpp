@@ -20,7 +20,7 @@ using std::filesystem::path;
 namespace
 {
 
-const char* k_ignore_flag = "ignore";
+const std::vector<std::string> kIdeologies{"communism", "democratic", "fascism", "neutrality"};
 
 
 }  // namespace
@@ -45,19 +45,22 @@ void FlagMapperBuilder::ReadConfig(const path& config_file)
 
 bool FlagMapperBuilder::CreateTargetFolders(const path& output_name)
 {
+   // The folders may already exist with custom flags from the blank mod, so don't clear them.
    base_folder_ = "output" / output_name / "gfx/flags";
-   remove_all(base_folder_);
-   if (!create_directories(base_folder_))
+   create_directories(base_folder_);
+   if (!commonItems::DoesFolderExist(base_folder_))
    {
       Log(LogLevel::Warning) << "Could not create flags folder.";
       return false;
    }
-   if (!create_directories(base_folder_ / "small"))
+   create_directories(base_folder_ / "small");
+   if (!commonItems::DoesFolderExist(base_folder_ / "small"))
    {
       Log(LogLevel::Warning) << "Could not create small flags folder.";
       return false;
    }
-   if (!create_directories(base_folder_ / "medium"))
+   create_directories(base_folder_ / "medium");
+   if (!commonItems::DoesFolderExist(base_folder_ / "medium"))
    {
       Log(LogLevel::Warning) << "Could not create medium flags folder.";
       return false;
@@ -69,7 +72,7 @@ bool FlagMapperBuilder::CreateTargetFolders(const path& output_name)
 
 FlagMapper FlagMapperBuilder::Build(const commonItems::ModFilesystem& hoi4_mod_filesystem)
 {
-   std::map<std::string, path> available_flags;
+   std::map<std::string, std::vector<path>> available_flags;
    std::set<std::string> custom_flags;
    // Check if there are custom flags in blank mod.
    Log(LogLevel::Info) << "Custom flag folder: " << custom_flag_folder_;
@@ -91,33 +94,46 @@ FlagMapper FlagMapperBuilder::Build(const commonItems::ModFilesystem& hoi4_mod_f
       }
    }
 
-   // Find all available flags in HoI mod.
+   // Find all flags in HoI mod, by tag.
+   std::map<std::string, std::map<std::string, path>> flags_by_tag;
    for (const auto& file: hoi4_mod_filesystem.GetAllFilesInFolder("gfx/flags"))
    {
-      const auto& tag = file.stem().string();
-      if (tag.size() != 3)
+      const auto& name = file.stem().string();
+      if (name.size() < 3)
       {
-         // Don't use government-specific flags to redistribute; but do mark
-         // their existence so we don't try to get the tag a base flag.
-         // TODO: Use the government-specific flags as well.
-         const auto real_tag = tag.substr(0, 3);
-         if (!available_flags.contains(real_tag))
-         {
-            available_flags[real_tag] = k_ignore_flag;
-         }
          continue;
       }
+      flags_by_tag[name.substr(0, 3)].emplace(name, file);
+   }
+
+   // A tag's flags can be used if it has a base flag or a flag for every ideology. Most HoI4 tags only have the
+   // ideology flags.
+   for (const auto& [tag, flags]: flags_by_tag)
+   {
       if (forbid_.contains(tag))
       {
          continue;
       }
-      available_flags[tag] = file;
-   }
 
-   // Remove the ignore flags so they don't get used for redistribution.
-   std::erase_if(available_flags, [](const auto& item) {
-      return item.second == k_ignore_flag;
-   });
+      std::vector<path> flags_to_use;
+      if (const auto base_flag = flags.find(tag); base_flag != flags.end())
+      {
+         flags_to_use.push_back(base_flag->second);
+      }
+      int ideology_flags = 0;
+      for (const auto& ideology: kIdeologies)
+      {
+         if (const auto ideology_flag = flags.find(fmt::format("{}_{}", tag, ideology)); ideology_flag != flags.end())
+         {
+            flags_to_use.push_back(ideology_flag->second);
+            ++ideology_flags;
+         }
+      }
+      if (flags.contains(tag) || ideology_flags == static_cast<int>(kIdeologies.size()))
+      {
+         available_flags.emplace(tag, flags_to_use);
+      }
+   }
    FlagMapper flag_mapper(base_folder_, available_flags, custom_flags);
    return flag_mapper;
 }

@@ -14,7 +14,7 @@ class FlagMapper
 {
   public:
    explicit FlagMapper(std::filesystem::path base,
-       std::map<std::string, std::filesystem::path> flags,
+       std::map<std::string, std::vector<std::filesystem::path>> flags,
        std::set<std::string> custom_flags):
        base_flag_folder_(std::move(base)),
        available_flags_(std::move(flags)),
@@ -27,7 +27,8 @@ class FlagMapper
 
   private:
    std::filesystem::path base_flag_folder_;
-   std::map<std::string, std::filesystem::path> available_flags_;
+   // Each available tag's flag files, the base flag and/or its ideology flags.
+   std::map<std::string, std::vector<std::filesystem::path>> available_flags_;
    std::set<std::string> custom_flags_;
 };
 
