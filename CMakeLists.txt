@@ -410,7 +410,7 @@ target_precompile_headers(Vic3ToHoi4lib PUBLIC ${PCH_SOURCES})
 if (PLATFORM STREQUAL "Windows")
 	target_compile_options(Vic3ToHoi4lib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
         /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
-        /external:anglebrackets /external:W0 /WX)
+        /external:anglebrackets /external:W0 /WX /utf-8)
 	target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly.dll.lib)
 elseif (PLATFORM STREQUAL "Linux")
 	target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly)
@@ -429,7 +429,7 @@ target_link_libraries(Vic3ToHoi4 LINK_PUBLIC Vic3ToHoi4lib)
 if (PLATFORM STREQUAL "Windows")
 	target_compile_options(Vic3ToHoi4 PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
         /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
-        /external:anglebrackets /external:W0 /WX)
+        /external:anglebrackets /external:W0 /WX /utf-8)
 	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly.dll.lib)
 elseif (PLATFORM STREQUAL "Linux")
 	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly)
@@ -643,7 +643,7 @@ target_precompile_headers(Vic3ToHoi4Tests REUSE_FROM Vic3ToHoi4lib)
 if (PLATFORM STREQUAL "Windows")
     target_compile_options(Vic3ToHoi4Tests PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
         /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
-        /external:anglebrackets /external:W0 /WX)
+        /external:anglebrackets /external:W0 /WX /utf-8)
 elseif (PLATFORM STREQUAL "Linux")
 endif (PLATFORM STREQUAL "Windows")
 

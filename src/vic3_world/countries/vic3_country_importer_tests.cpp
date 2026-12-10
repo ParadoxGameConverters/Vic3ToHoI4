@@ -36,6 +36,7 @@ TEST(Vic3WorldCountriesCountryImporter, DefaultsAreDefaulted)  // NOLINT(cert-er
    EXPECT_TRUE(country.value_or(Country({})).GetOwnedStates().empty());
    EXPECT_EQ(country.value_or(Country({})).GetCapitalState(), std::nullopt);
    EXPECT_FALSE(country.value_or(Country({})).IsDecentralized());
+   EXPECT_EQ(country.value_or(Country({})).GetGovernment(), std::nullopt);
    EXPECT_TRUE(country.value_or(Country({})).GetActiveLaws().empty());
    EXPECT_TRUE(country.value_or(Country({})).GetPrimaryCultureIds().empty());
    EXPECT_EQ(country.value_or(Country({})).GetLastElection(), std::nullopt);
@@ -61,6 +62,7 @@ TEST(Vic3WorldCountriesCountryImporter, ItemsCanBeInput)  // NOLINT(cert-err58-c
    input << "\tstates={ 1 2 3 }\n";
    input << "\tcapital=12345\n";
    input << "\tcountry_type=\"decentralized\"\n";
+   input << "\tgovernment=\"gov_anarchist_commune\"\n";
    input << "\tcultures={ 35 7 }\n";
    input << "\truler=10\n";
    input << "}";
@@ -77,6 +79,7 @@ TEST(Vic3WorldCountriesCountryImporter, ItemsCanBeInput)  // NOLINT(cert-err58-c
    EXPECT_EQ(country.value_or(Country({})).GetCapitalState(), std::optional<int>(12345));
    EXPECT_TRUE(country.value_or(Country({})).IsDecentralized());
    EXPECT_FALSE(country.value_or(Country({})).IsRecognized());
+   EXPECT_EQ(country.value_or(Country({})).GetGovernment().value_or(""), "gov_anarchist_commune");
    EXPECT_THAT(country.value_or(Country({})).GetPrimaryCultureIds(), testing::UnorderedElementsAre(35, 7));
    EXPECT_EQ(country.value_or(Country({})).GetHeadOfStateId(), 10);
 }
