@@ -9,6 +9,7 @@
 #include "src/hoi4_world/characters/hoi4_character.h"
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
 #include "src/hoi4_world/countries/hoi4_countries_converter.h"
+#include "src/hoi4_world/countries/hoi4_country_colors.h"
 #include "src/hoi4_world/diplomacy/hoi4_war_converter.h"
 #include "src/hoi4_world/focus_trees/focus_tree_assembler.h"
 #include "src/hoi4_world/localizations/localizations_converter.h"
@@ -302,6 +303,7 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
        characters,
        culture_queues,
        config.debug);
+   AdjustCountryColors(countries);
 
    Log(LogLevel::Info) << "\tAssigning portraits to characters";
    ProgressManager::AddProgress(5);

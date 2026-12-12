@@ -163,6 +163,7 @@ class Country
    void RemovePuppets(const std::set<std::string>& puppet_tags);
    void SetRoles(const std::set<std::string>& role_names) { role_names_ = role_names; }
    void SetFocusTree(const FocusTree& focus_tree) { focus_tree_ = focus_tree; }
+   void SetColor(const commonItems::Color& color) { color_ = color; }
 
    std::partial_ordering operator<=>(const Country&) const = default;
 
