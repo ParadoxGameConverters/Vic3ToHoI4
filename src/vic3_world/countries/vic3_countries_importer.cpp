@@ -19,12 +19,12 @@ std::map<int, vic3::Country> vic3::ImportCountries(const std::map<std::string, c
        [color_definitions, &country_importer, &countries](const std::string& number_string,
            std::istream& input_stream) {
           const int country_number = static_cast<int>(std::stoul(number_string));
-          const auto country_string = commonItems::stringOfItem(input_stream).getString();
-          if (country_string.find("{") == std::string::npos)
+          const commonItems::stringOfItem country_item(input_stream);
+          if (country_item.foundScalar())
           {
              return;
           }
-          std::istringstream country_stream(country_string);
+          std::istringstream country_stream(country_item.getString());
 
           std::optional<Country> new_country =
               country_importer.ImportCountry(country_number, country_stream, color_definitions);

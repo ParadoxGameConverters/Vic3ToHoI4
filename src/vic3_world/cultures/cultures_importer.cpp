@@ -44,8 +44,8 @@ std::map<int, Culture> ImportCultures(std::istream& input_stream)
        [&cultures, &active_cultures, &culture, &culture_parser](const std::string& number_string,
            std::istream& input_stream) {
           const int culture_number = std::stoi(number_string);
-          const std::string culture_string = commonItems::stringOfItem(input_stream).getString();
-          if (culture_string.find('{') == std::string::npos)
+          const commonItems::stringOfItem culture_item(input_stream);
+          if (culture_item.foundScalar())
           {
              Log(LogLevel::Error) << "Broken culture definition in save file. This should not happen.";
              return;
@@ -54,7 +54,7 @@ std::map<int, Culture> ImportCultures(std::istream& input_stream)
           culture.name.clear();
           culture.homelands.clear();
 
-          std::istringstream culture_stream(culture_string);
+          std::istringstream culture_stream(culture_item.getString());
           culture_parser.parseStream(culture_stream);
 
           ++active_cultures;

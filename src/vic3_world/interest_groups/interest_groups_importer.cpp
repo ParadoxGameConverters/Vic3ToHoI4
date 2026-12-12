@@ -19,12 +19,12 @@ std::map<int, vic3::InterestGroup> vic3::ImportInterestGroups(std::istream& inpu
    database_parser.registerRegex(commonItems::integerRegex,
        [&ig_importer, &igs](const std::string& number_string, std::istream& input_stream) {
           const int id = std::stoi(number_string);
-          const std::string ig_string = commonItems::stringOfItem(input_stream).getString();
-          if (ig_string.find('{') == std::string::npos)
+          const commonItems::stringOfItem ig_item(input_stream);
+          if (ig_item.foundScalar())
           {
              return;
           }
-          std::istringstream ig_stream(ig_string);
+          std::istringstream ig_stream(ig_item.getString());
 
           igs.emplace(id, ig_importer.ImportInterestGroup(ig_stream));
        });
