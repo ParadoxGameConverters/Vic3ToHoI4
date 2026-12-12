@@ -5,8 +5,11 @@
 #include <external/commonItems/Log.h>
 #include <external/fmt/include/fmt/format.h>
 
+#include <algorithm>
 #include <cctype>
 #include <ranges>
+#include <set>
+#include <vector>
 
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
 #include "src/support/named_type.h"
@@ -57,6 +60,189 @@ std::optional<commonItems::LocalizationBlock> GetAdjectiveLocalizationBlock(cons
    }
 
    return std::nullopt;
+}
+
+
+std::optional<commonItems::LocalizationBlock> GetPrimaryCultureLocalizationBlock(const vic3::Country& country,
+    const commonItems::LocalizationDatabase& vic3_localizations)
+{
+   for (const std::string& culture: country.GetPrimaryCultures())
+   {
+      if (const auto culture_block = vic3_localizations.GetLocalizationBlock(culture); culture_block.has_value())
+      {
+         return culture_block;
+      }
+   }
+
+   return std::nullopt;
+}
+
+
+std::optional<commonItems::LocalizationBlock> GetCapitalLocalizationBlock(const vic3::Country& country,
+    const commonItems::LocalizationDatabase& vic3_localizations,
+    const std::map<int, vic3::State>& vic3_states)
+{
+   if (!country.GetCapitalState().has_value())
+   {
+      return std::nullopt;
+   }
+
+   const auto state_itr = vic3_states.find(*country.GetCapitalState());
+   if (state_itr == vic3_states.end())
+   {
+      return std::nullopt;
+   }
+
+   return vic3_localizations.GetLocalizationBlock(state_itr->second.GetRegion());
+}
+
+
+bool IsNameTaken(const commonItems::LocalizationBlock& name_block, const std::set<std::string>& taken_names)
+{
+   return taken_names.contains(name_block.GetLocalization("english"));
+}
+
+
+std::optional<commonItems::LocalizationBlock> CombineLocalizationBlocks(
+    const std::optional<commonItems::LocalizationBlock>& first_block,
+    const std::optional<commonItems::LocalizationBlock>& second_block)
+{
+   if (!first_block.has_value() || !second_block.has_value())
+   {
+      return std::nullopt;
+   }
+
+   commonItems::LocalizationBlock combined_block = *first_block;
+   // NOLINTBEGIN
+   // bugprone-easily-swappable-parameters: The parameters are defined in commonItems
+   combined_block.ModifyForEveryLanguage(*second_block,
+       [](const std::string& first_localization,
+           const std::string& second_localization,
+           [[maybe_unused]] const std::string& language) {
+          return fmt::format("{} {}", first_localization, second_localization);
+       });
+   // NOLINTEND
+   return combined_block;
+}
+
+
+// Invented descriptors for naming a country after its culture, e.g. "French Front"
+std::vector<std::string> GetDescriptors(const std::string& language)
+{
+   if (language == "braz_por")
+   {
+      return {"Frente", "Ordem", "Levante", "Estado Dissidente", "Liga", "União"};
+   }
+   if (language == "french")
+   {
+      return {"Front", "Ordre", "Soulèvement", "État Dissident", "Ligue", "Union"};
+   }
+   if (language == "german")
+   {
+      return {"Front", "Orden", "Aufstand", "Splitterstaat", "Liga", "Union"};
+   }
+   if (language == "japanese")
+   {
+      return {"戦線", "結社", "蜂起", "分離国家", "連盟", "連合"};
+   }
+   if (language == "polish")
+   {
+      return {"Front", "Zakon", "Powstanie", "Państwo Odłamowe", "Liga", "Unia"};
+   }
+   if (language == "russian")
+   {
+      return {"Фронт", "Орден", "Восстание", "Отколовшееся государство", "Лига", "Союз"};
+   }
+   if (language == "spanish")
+   {
+      return {"Frente", "Orden", "Levantamiento", "Estado Escindido", "Liga", "Unión"};
+   }
+
+   return {"Front", "Order", "Uprising", "Splinter State", "League", "Union"};
+}
+
+
+std::optional<commonItems::LocalizationBlock> BuildDescriptorNameBlock(
+    const std::optional<commonItems::LocalizationBlock>& culture_block,
+    const std::set<std::string>& taken_names)
+{
+   if (!culture_block.has_value())
+   {
+      return std::nullopt;
+   }
+
+   const size_t num_descriptors = GetDescriptors("english").size();
+   for (size_t descriptor_index = 0; descriptor_index < num_descriptors; ++descriptor_index)
+   {
+      commonItems::LocalizationBlock name_block = *culture_block;
+      name_block.ModifyForEveryLanguage(
+          [descriptor_index](const std::string& culture_localization, const std::string& language) {
+             const std::string descriptor = GetDescriptors(language).at(descriptor_index);
+             if (language == "braz_por" || language == "french" || language == "spanish")
+             {
+                return fmt::format("{} {}", descriptor, culture_localization);
+             }
+             return fmt::format("{} {}", culture_localization, descriptor);
+          });
+      if (!IsNameTaken(name_block, taken_names))
+      {
+         return name_block;
+      }
+   }
+
+   return std::nullopt;
+}
+
+
+// Dynamic countries (such as successful revolutionaries) can lack both a localized definition and a dynamic name.
+// Name them, in order of preference, with the first name no other country uses:
+//    1. primary culture and government ("French Anarchist Commune")
+//    2. capital state, which is what Vic3 shows ("Western Serbia")
+//    3. government ("Anarchist Commune")
+//    4. primary culture and an invented descriptor ("French Front")
+commonItems::LocalizationBlock BuildFallbackNameBlock(const std::string& hoi4_country,
+    const vic3::Country& country,
+    const commonItems::LocalizationDatabase& vic3_localizations,
+    const std::map<int, vic3::State>& vic3_states,
+    const std::set<std::string>& taken_names)
+{
+   const std::optional<commonItems::LocalizationBlock> culture_block =
+       GetPrimaryCultureLocalizationBlock(country, vic3_localizations);
+   const std::optional<commonItems::LocalizationBlock> government_block =
+       GetLocalizationBlock(country.GetGovernment(), vic3_localizations);
+
+   const std::vector<std::optional<commonItems::LocalizationBlock>> candidate_blocks{
+       CombineLocalizationBlocks(culture_block, government_block),
+       GetCapitalLocalizationBlock(country, vic3_localizations, vic3_states),
+       government_block,
+       BuildDescriptorNameBlock(culture_block, taken_names),
+   };
+   if (const auto candidate_itr = std::ranges::find_if(candidate_blocks,
+           [&taken_names](const std::optional<commonItems::LocalizationBlock>& candidate_block) {
+              return candidate_block.has_value() && !IsNameTaken(*candidate_block, taken_names);
+           });
+       candidate_itr != candidate_blocks.end())
+   {
+      return **candidate_itr;
+   }
+
+   Log(LogLevel::Warning) << fmt::format("Could not find a name for {} ({}).", hoi4_country, country.GetTag());
+   return {hoi4_country, "english"};
+}
+
+
+bool HasOwnName(int vic3_country_number,
+    const std::map<int, vic3::Country>& vic3_countries,
+    const commonItems::LocalizationDatabase& vic3_localizations)
+{
+   const auto vic3_country_itr = vic3_countries.find(vic3_country_number);
+   if (vic3_country_itr == vic3_countries.end())
+   {
+      return true;
+   }
+
+   return GetLocalizationBlock(vic3_country_itr->second.GetDynamicName(), vic3_localizations).has_value() ||
+          GetLocalizationBlock(vic3_country_itr->second.GetTag(), vic3_localizations).has_value();
 }
 
 
@@ -120,12 +306,21 @@ std::string OverlordModificationFunction(const BaseLocalization& base_localizati
 commonItems::LocalizationDatabase ConvertCountryLocalizations(
     const commonItems::LocalizationDatabase& vic3_localizations,
     const std::map<int, std::string>& country_mappings,
-    const std::map<int, vic3::Country>& vic3_countries)
+    const std::map<int, vic3::Country>& vic3_countries,
+    const std::map<int, vic3::State>& vic3_states)
 {
    commonItems::LocalizationDatabase country_localizations("english",
        {"braz_por", "french", "german", "japanese", "polish", "russian", "spanish"});
 
-   for (const auto& [vic3_country_number, hoi4_country]: country_mappings)
+   // countries without a name of their own go last, so their constructed names can avoid every other country's name
+   std::vector<std::pair<int, std::string>> ordered_country_mappings(country_mappings.begin(), country_mappings.end());
+   std::ranges::stable_partition(ordered_country_mappings,
+       [&vic3_countries, &vic3_localizations](const std::pair<int, std::string>& country_mapping) {
+          return HasOwnName(country_mapping.first, vic3_countries, vic3_localizations);
+       });
+
+   std::set<std::string> taken_names;
+   for (const auto& [vic3_country_number, hoi4_country]: ordered_country_mappings)
    {
       std::string vic3_country_tag;
       const auto vic3_country_itr = vic3_countries.find(vic3_country_number);
@@ -213,6 +408,12 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
       {
          name_block = *country_localization_block;
       }
+      else
+      {
+         name_block = BuildFallbackNameBlock(hoi4_country, vic3_country, vic3_localizations, vic3_states, taken_names);
+      }
+
+      const commonItems::LocalizationBlock unprefixed_name_block = name_block;
 
       if (vic3_country.GetUseOverlordPrefix() && overlord_adjective_block.has_value())
       {
@@ -226,6 +427,7 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
              });
       }
 
+      taken_names.insert(name_block.GetLocalization("english"));
       country_localizations.AddOrModifyLocalizationBlock(hoi4_country, name_block);
       country_localizations.AddOrModifyLocalizationBlock(fmt::format("{}_DEF", hoi4_country), name_block);
 
@@ -294,6 +496,11 @@ commonItems::LocalizationDatabase ConvertCountryLocalizations(
       else if (adjective_localization_block.has_value())
       {
          adjective_block = *adjective_localization_block;
+      }
+      else
+      {
+         adjective_block =
+             GetPrimaryCultureLocalizationBlock(vic3_country, vic3_localizations).value_or(unprefixed_name_block);
       }
 
       if (vic3_country.GetUseOverlordPrefix() && overlord_adjective_block.has_value())
@@ -458,8 +665,6 @@ commonItems::LocalizationDatabase ConvertIdeaLocalizations(const commonItems::Lo
    commonItems::LocalizationDatabase idea_localizations("english",
        {"braz_por", "french", "german", "japanese", "polish", "russian", "spanish"});
 
-#pragma warning(push)
-#pragma warning(disable : 4566)
    commonItems::LocalizationBlock male_localization_block("king", "english");
    male_localization_block.ModifyLocalization("english", "King {}");
    male_localization_block.ModifyLocalization("braz_por", "Rei {}");
@@ -531,7 +736,6 @@ commonItems::LocalizationDatabase ConvertIdeaLocalizations(const commonItems::Lo
    female_localization_description_block.ModifyLocalization("spanish",
        "Reunida en torno a la Reina de [{}.GetName] y las tierras [{}.GetAdjective]s, la nación [{}.GetAdjective] está "
        "unida y orgullosa de su legado imperial.");
-#pragma warning(pop)
 
    for (const auto& [tag, country]: hoi4_countries)
    {
@@ -623,11 +827,12 @@ hoi4::Localizations hoi4::ConvertLocalizations(const commonItems::LocalizationDa
     const std::map<int, vic3::Country>& vic3_countries,
     const std::map<int, vic3::Character>& vic3_characters,
     const std::map<std::string, hoi4::Country>& hoi4_countries,
-    const std::map<int, hoi4::Character>& hoi4_characters)
+    const std::map<int, hoi4::Character>& hoi4_characters,
+    const std::map<int, vic3::State>& vic3_states)
 {
    Log(LogLevel::Info) << "\tConverting localizations";
    commonItems::LocalizationDatabase country_localizations =
-       ConvertCountryLocalizations(vic3_localizations, country_mappings, vic3_countries);
+       ConvertCountryLocalizations(vic3_localizations, country_mappings, vic3_countries, vic3_states);
    commonItems::LocalizationDatabase state_localizations =
        ConvertStateLocalizations(vic3_localizations, hoi4_state_names_to_vic3_state_names);
    commonItems::LocalizationDatabase victory_point_localizations =

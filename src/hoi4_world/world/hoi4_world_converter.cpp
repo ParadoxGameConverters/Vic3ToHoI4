@@ -335,7 +335,8 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
        source_world.GetCountries(),
        source_world.GetCharacters(),
        countries,
-       characters);
+       characters,
+       source_world.GetStates());
 
    hoi4::Railways railways = railways_future.get();
    hoi4::Buildings buildings = buildings_future.get();

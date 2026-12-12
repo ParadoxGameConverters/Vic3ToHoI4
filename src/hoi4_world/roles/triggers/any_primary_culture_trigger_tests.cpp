@@ -121,8 +121,10 @@ TEST(Hoi4worldRolesTriggersAnyPrimaryCultureTriggerTests, FindAllValidReturnsCul
    const Scope this_scope = CountryScope{.country = country};
    const Context context{.root = this_scope, .this_scope = this_scope, .prev = this_scope, .from = this_scope};
 
-   const Scope expected_one = CultureScope{.culture = vic3::CultureDefinition({.name = "culture_one"})};
-   const Scope expected_two = CultureScope{.culture = vic3::CultureDefinition({.name = "culture_two"})};
+   const vic3::CultureDefinition culture_one({.name = "culture_one"});
+   const vic3::CultureDefinition culture_two({.name = "culture_two"});
+   const Scope expected_one = CultureScope{.culture = culture_one};
+   const Scope expected_two = CultureScope{.culture = culture_two};
    EXPECT_THAT(any_primary_culture_trigger.FindAllValid(context, world),
        testing::ElementsAre(expected_one, expected_two));
 }

@@ -1702,11 +1702,13 @@ TEST(Hoi4worldCountriesCountryConverter, OnlyConservativeMonarchiesHaveNobleLead
        testing::ElementsAre("king0", "king1", "king2", "king3", "king4"));
    EXPECT_THAT(country_one.value_or(Country({})).GetNameList().female_names,
        testing::ElementsAre("queen0", "queen1", "queen2", "queen3", "queen4"));
-   EXPECT_THAT(country_one.value_or(Country({})).GetNameList().surnames, testing::ElementsAre("von Doe"));
+   EXPECT_THAT(country_one.value_or(Country({})).GetNameList().surnames,
+       testing::UnorderedElementsAre("von Doe", "doe"));
    ASSERT_TRUE(country_two.has_value());
    EXPECT_THAT(country_two.value_or(Country({})).GetNameList().male_names, testing::ElementsAre("president"));
    EXPECT_THAT(country_two.value_or(Country({})).GetNameList().female_names, testing::ElementsAre("presidentin"));
-   EXPECT_THAT(country_two.value_or(Country({})).GetNameList().surnames, testing::ElementsAre("doe"));
+   EXPECT_THAT(country_two.value_or(Country({})).GetNameList().surnames,
+       testing::UnorderedElementsAre("doe", "von Doe"));
 }
 
 

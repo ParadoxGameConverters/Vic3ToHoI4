@@ -228,18 +228,6 @@ on_actions = {
 				set_country_flag = achievement_has_dropped_nuke
 			}
 			# Removed "Duce Nuke'd Em" because tied to Vanilla settings
-			news_event = { id = nuke_dropped.2 days = 1 }
-			news_event = { id = nuke_dropped.3 days = 1 }
-			news_event = { id = nuke_dropped.4 days = 1 }
-			news_event = { id = nuke_dropped.5 days = 1 }
-			news_event = { id = nuke_dropped.6 days = 1 }
-			news_event = { id = nuke_dropped.7 days = 1 }
-			news_event = { id = nuke_dropped.8 days = 1 }
-			news_event = { id = nuke_dropped.9 days = 1 }
-			news_event = { id = nuke_dropped.10 days = 1 }
-			news_event = { id = nuke_dropped.11 days = 1 }
-			news_event = { id = nuke_dropped.12 days = 1 }
-			news_event = { id = nuke_dropped.13 days = 1 }
 		}
 		random_events = {
 			100 = nuke_dropped.0
@@ -254,15 +242,6 @@ on_actions = {
 	#on_five_year_pulse = {
 	#
 	#}
-
-	on_border_war_lost = {
-		effect = {
-			owner = {
-				country_event = { id = china.14 }
-				country_event = { id = china.16 }
-			}
-		}
-	}
 
 	# FROM is the faction Leader, ROOT is the country leaving the faction
 	on_leave_faction = {

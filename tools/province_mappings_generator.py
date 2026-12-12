@@ -6,7 +6,7 @@ print('0.0.0 = {')
 
 for filename in os.listdir(directory):
   filename = os.path.join(directory, filename)
-  if os.path.isfile(filename):
+  if os.path.isfile(filename) and filename.endswith('.txt'):
     file_string = os.path.splitext(os.path.basename(filename))[0][3:]
     print('\tlink = { comment = "* **********" }')
     print('\tlink = { comment = "' + file_string + '" }')
