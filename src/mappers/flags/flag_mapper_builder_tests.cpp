@@ -54,4 +54,39 @@ TEST(MappersFlagsFlagMapperBuilder, ForbidIsRespectedAndCustomIsUsed)  // NOLINT
    EXPECT_FALSE(commonItems::DoesFileExist("output/CustomFlagsAreUsed/gfx/flags/TAG.tga"));
 }
 
+
+TEST(MappersFlagsFlagMapperBuilder, CompleteIdeologyFlagSetsAreUsed)  // NOLINT(cert-err58-cpp)
+{
+   FlagMapperBuilder builder;
+   builder.ReadConfig("configurables/flag_mapper_config.txt");
+   EXPECT_TRUE(builder.CreateTargetFolders("CompleteIdeologyFlagSetsAreUsed"));
+   commonItems::ModFilesystem flag_mod("test_files/hoi4_world/flags", {});
+   auto flag_mapper = builder.Build(flag_mod);
+
+   // ABC is forbidden and JKL only has a communism flag, so only DEF and GHI can be used.
+   EXPECT_FALSE(flag_mapper.CopyFlags({"Z00", "Z01", "Z02"}));
+   EXPECT_TRUE(commonItems::DoesFileExist("output/CompleteIdeologyFlagSetsAreUsed/gfx/flags/Z00.tga"));
+   EXPECT_TRUE(commonItems::DoesFileExist("output/CompleteIdeologyFlagSetsAreUsed/gfx/flags/Z01_communism.tga"));
+   EXPECT_TRUE(commonItems::DoesFileExist("output/CompleteIdeologyFlagSetsAreUsed/gfx/flags/Z01_democratic.tga"));
+   EXPECT_TRUE(commonItems::DoesFileExist("output/CompleteIdeologyFlagSetsAreUsed/gfx/flags/Z01_fascism.tga"));
+   EXPECT_TRUE(commonItems::DoesFileExist("output/CompleteIdeologyFlagSetsAreUsed/gfx/flags/Z01_neutrality.tga"));
+   EXPECT_FALSE(commonItems::DoesFileExist("output/CompleteIdeologyFlagSetsAreUsed/gfx/flags/Z02_communism.tga"));
+}
+
+
+TEST(MappersFlagsFlagMapperBuilder, TagsWithIdeologyFlagsKeepThem)  // NOLINT(cert-err58-cpp)
+{
+   FlagMapperBuilder builder;
+   builder.ReadConfig("configurables/flag_mapper_config.txt");
+   EXPECT_TRUE(builder.CreateTargetFolders("TagsWithIdeologyFlagsKeepThem"));
+   commonItems::ModFilesystem flag_mod("test_files/hoi4_world/flags", {});
+   auto flag_mapper = builder.Build(flag_mod);
+
+   // GHI already has its flags, so its set isn't handed out and Z00 gets DEF.
+   EXPECT_TRUE(flag_mapper.CopyFlags({"GHI", "Z00"}));
+   EXPECT_FALSE(commonItems::DoesFileExist("output/TagsWithIdeologyFlagsKeepThem/gfx/flags/GHI.tga"));
+   EXPECT_TRUE(commonItems::DoesFileExist("output/TagsWithIdeologyFlagsKeepThem/gfx/flags/Z00.tga"));
+   EXPECT_FALSE(commonItems::DoesFileExist("output/TagsWithIdeologyFlagsKeepThem/gfx/flags/Z00_communism.tga"));
+}
+
 }  // namespace mappers
