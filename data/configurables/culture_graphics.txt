@@ -232,7 +232,8 @@ ethnicities = { caucasian north_caucasian slavic promethean_ethnicity }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -388,7 +389,7 @@ ethnicities = { african african_diaspora central_african east_african }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_ETH_anarchist_council
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -951,7 +952,16 @@ ethnicities = { south_american native_american }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_IAS_council
+            GFX_portrait_ITZ_council
+            GFX_portrait_MIS_council
+            GFX_portrait_NAH_council
+            GFX_portrait_INC_council
+            GFX_portrait_INU_council
+            GFX_portrait_MAY_council
+            GFX_portrait_indigenous_brazil_council
+            GFX_portrait_indigenous_mexico_council
+            GFX_portrait_true_plurinational_bolivia_council
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -1137,7 +1147,9 @@ heritages = { heritage_nordic heritage_baltic heritage_sami }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SMI_sami_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -1372,7 +1384,8 @@ heritages = { heritage_germanic heritage_netherlandish heritage_settler heritage
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -1564,7 +1577,8 @@ heritages = { heritage_south_slavic heritage_west_slavic }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -1752,7 +1766,8 @@ heritages = { heritage_romanian heritage_magyar }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -1946,7 +1961,8 @@ heritages = { heritage_greek heritage_georgian heritage_armenian heritage_anatol
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -2169,7 +2185,8 @@ heritages = { heritage_british }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -2346,7 +2363,8 @@ heritages = { heritage_gallic heritage_north_american_settler }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -2570,7 +2588,9 @@ heritages = { heritage_east_slavic heritage_tatar }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
+            GFX_portrait_SOV_white_transitionary_council
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
@@ -2759,7 +2779,8 @@ heritages = { heritage_italic }
             }
         }
         anarchist = { # Replaces any ideology leader with a council in all anarchist governments
-            #WIP
+            GFX_portrait_DEN_freedom_council
+            GFX_portrait_SPR_anarchist_commune
         }
         monarchist = { # Replaces any ideology leader with a monarch in sufficiently authoritarian monarchies
             male = {
