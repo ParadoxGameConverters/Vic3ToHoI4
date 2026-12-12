@@ -81,11 +81,36 @@ TEST(Outhoi4PortraitPathTests, PortraitPathsAreOutput)  // NOLINT(cert-err58-cpp
        "\t\t\tf_spy1\n"
        "\t\t}\n"
        "\t}\n"
-       "\tscientist = {\n"
-       "\t}\n"
        "\tfemale = {\n"
        "\t\tf_lead0\n"
        "\t\tf_lead1\n"
+       "\t}\n");
+}
+
+
+TEST(Outhoi4PortraitPathTests, EmptyPortraitPathsAreSkipped)  // NOLINT(cert-err58-cpp)
+{
+   const mappers::GraphicsBlock block({
+       .portrait_paths =
+           {
+               {"army", {}},
+               {"leader_communism", {}},
+               {"leader_democratic", {"d0"}},
+               {"operative_male", {}},
+               {"female_leader", {}},
+           },
+   });
+
+   std::stringstream out;
+   mappers::OutPortraitPaths(out, block.portrait_paths);
+
+   EXPECT_EQ(out.str(),
+       "\tpolitical = {\n"
+       "\t\tdemocratic = {\n"
+       "\t\t\tmale = {\n"
+       "\t\t\t\td0\n"
+       "\t\t\t}\n"
+       "\t\t}\n"
        "\t}\n");
 }
 
