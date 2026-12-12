@@ -39,9 +39,9 @@ TEST(MappersFlagsFlagMapper, SingleFlagsAreCopied)  // NOLINT(cert-err58-cpp)
 {
    const path base_folder = CreateTestFolders("SingleFlagsAreCopied");
    FlagMapper flag_mapper(base_folder,
-       std::map<std::string, path>{
-           {"ABC", "test_files/hoi4_world/flags/gfx/flags/ABC.tga"},
-           {"DEF", "test_files/hoi4_world/flags/gfx/flags/DEF.tga"},
+       std::map<std::string, std::vector<path>>{
+           {"ABC", {"test_files/hoi4_world/flags/gfx/flags/ABC.tga"}},
+           {"DEF", {"test_files/hoi4_world/flags/gfx/flags/DEF.tga"}},
        },
        {});
    EXPECT_TRUE(flag_mapper.CopyFlag("TAG"));
@@ -61,9 +61,9 @@ TEST(MappersFlagsFlagMapper, MultipleFlagsAreCopied)  // NOLINT(cert-err58-cpp)
 {
    const path base_folder = CreateTestFolders("MultipleFlagsAreCopied");
    FlagMapper flag_mapper(base_folder,
-       std::map<std::string, path>{
-           {"ABC", "test_files/hoi4_world/flags/gfx/flags/ABC.tga"},
-           {"DEF", "test_files/hoi4_world/flags/gfx/flags/DEF.tga"},
+       std::map<std::string, std::vector<path>>{
+           {"ABC", {"test_files/hoi4_world/flags/gfx/flags/ABC.tga"}},
+           {"DEF", {"test_files/hoi4_world/flags/gfx/flags/DEF.tga"}},
        },
        {});
    auto tags = std::vector<std::string>{"TAG", "Z00"};
@@ -82,9 +82,9 @@ TEST(MappersFlagsFlagMapper, ExistingFlagsAreNotCopied)  // NOLINT(cert-err58-cp
 {
    const path base_folder = CreateTestFolders("ExistingFlagsAreNotCopied");
    FlagMapper flag_mapper(base_folder,
-       std::map<std::string, path>{
-           {"ABC", "test_files/hoi4_world/flags/gfx/flags/ABC.tga"},
-           {"DEF", "test_files/hoi4_world/flags/gfx/flags/DEF.tga"},
+       std::map<std::string, std::vector<path>>{
+           {"ABC", {"test_files/hoi4_world/flags/gfx/flags/ABC.tga"}},
+           {"DEF", {"test_files/hoi4_world/flags/gfx/flags/DEF.tga"}},
        },
        {});
    auto tags = std::vector<std::string>{"TAG", "Z00", "DEF"};
@@ -102,9 +102,9 @@ TEST(MappersFlagsFlagMapper, CustomFlagsAreNotCopied)  // NOLINT(cert-err58-cpp)
 {
    const path base_folder = CreateTestFolders("CustomFlagsAreNotCopied");
    FlagMapper flag_mapper(base_folder,
-       std::map<std::string, path>{
-           {"ABC", "test_files/hoi4_world/flags/gfx/flags/ABC.tga"},
-           {"DEF", "test_files/hoi4_world/flags/gfx/flags/DEF.tga"},
+       std::map<std::string, std::vector<path>>{
+           {"ABC", {"test_files/hoi4_world/flags/gfx/flags/ABC.tga"}},
+           {"DEF", {"test_files/hoi4_world/flags/gfx/flags/DEF.tga"}},
        },
        {"TAG"});
    auto tags = std::vector<std::string>{"TAG", "Z00", "DEF"};
@@ -116,6 +116,31 @@ TEST(MappersFlagsFlagMapper, CustomFlagsAreNotCopied)  // NOLINT(cert-err58-cpp)
    EXPECT_FALSE(commonItems::DoesFileExist(base_folder / "TAG.tga"));
    EXPECT_FALSE(commonItems::DoesFileExist(base_folder / "ABC.tga"));
    EXPECT_FALSE(commonItems::DoesFileExist(base_folder / "DEF.tga"));
+}
+
+
+TEST(MappersFlagsFlagMapper, IdeologyFlagsAreCopied)  // NOLINT(cert-err58-cpp)
+{
+   const path base_folder = CreateTestFolders("IdeologyFlagsAreCopied");
+   FlagMapper flag_mapper(base_folder,
+       std::map<std::string, std::vector<path>>{
+           {"GHI",
+               {
+                   "test_files/hoi4_world/flags/gfx/flags/GHI_communism.tga",
+                   "test_files/hoi4_world/flags/gfx/flags/GHI_democratic.tga",
+                   "test_files/hoi4_world/flags/gfx/flags/GHI_fascism.tga",
+                   "test_files/hoi4_world/flags/gfx/flags/GHI_neutrality.tga",
+               }},
+       },
+       {});
+   EXPECT_TRUE(flag_mapper.CopyFlag("TAG"));
+   for (const std::string ideology: {"communism", "democratic", "fascism", "neutrality"})
+   {
+      EXPECT_TRUE(commonItems::DoesFileExist(base_folder / fmt::format("TAG_{}.tga", ideology)));
+      EXPECT_TRUE(commonItems::DoesFileExist(base_folder / fmt::format("small/TAG_{}.tga", ideology)));
+      EXPECT_TRUE(commonItems::DoesFileExist(base_folder / fmt::format("medium/TAG_{}.tga", ideology)));
+   }
+   EXPECT_FALSE(commonItems::DoesFileExist(base_folder / "TAG.tga"));
 }
 
 }  // namespace mappers

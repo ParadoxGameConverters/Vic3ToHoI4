@@ -151,8 +151,13 @@ void out::OutputCommonCountriesFile(const path& output_name, const hoi4::Country
       throw std::runtime_error(fmt::format("Could not create {}", common_country_file_name.string()));
    }
 
-   common_country << "graphical_culture = western_european_gfx\n";
-   common_country << "graphical_culture_2d = western_european_2d\n";
+   const mappers::GraphicsBlock& graphics_block = country.GetGraphicsBlock();
+   const std::string graphical_culture =
+       graphics_block.graphical_culture.empty() ? "western_european_gfx" : graphics_block.graphical_culture;
+   const std::string graphical_culture_2d =
+       graphics_block.graphical_culture_2d.empty() ? "western_european_2d" : graphics_block.graphical_culture_2d;
+   common_country << fmt::format("graphical_culture = {}\n", graphical_culture);
+   common_country << fmt::format("graphical_culture_2d = {}\n", graphical_culture_2d);
    common_country << fmt::format("color {}", country.GetColor().outputRgb());
 
    common_country.close();
