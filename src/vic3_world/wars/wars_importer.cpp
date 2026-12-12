@@ -18,12 +18,12 @@ std::vector<vic3::War> vic3::ImportWars(std::istream& input_stream)
    commonItems::parser database_parser;
    database_parser.registerRegex(commonItems::integerRegex,
        [&war_importer, &wars]([[maybe_unused]] const std::string& unused, std::istream& input_stream) {
-          const std::string war_string = commonItems::stringOfItem(input_stream).getString();
-          if (war_string.find('{') == std::string::npos)
+          const commonItems::stringOfItem war_item(input_stream);
+          if (war_item.foundScalar())
           {
              return;
           }
-          std::istringstream war_stream(war_string);
+          std::istringstream war_stream(war_item.getString());
 
           if (const std::optional<War> possible_war = war_importer.ImportWar(war_stream); possible_war)
           {
