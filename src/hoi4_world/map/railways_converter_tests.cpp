@@ -9,1406 +9,280 @@
 namespace hoi4
 {
 
-TEST(Hoi4worldMapRailwaysConverterTests, IntrastateRailwaysAreCreated)  // NOLINT(cert-err58-cpp)
+namespace
 {
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
 
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {
-           .states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}, {3, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}},
-       });
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {1, 3})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, IntrastateRailwaysAreLimitedByNumProvinces)  // NOLINT(cert-err58-cpp)
+// Maps Vic3 province xN to HoI4 province N.
+mappers::ProvinceMapper MakeProvinceMapper(const std::vector<int>& provinces)
 {
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {
-           .states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12},
-                           .victory_points = {{1, 1}, {3, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}},
-       });
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, IntrastateRailwaysStartFromCity)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "port"},
-       {"0x000002", "mine"},
-       {"0x000003", "city"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-               {"2", {"1", "3"}},
-               {"3", {"1", "2"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {
-           .states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}, {3, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}},
-       });
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {3, 1}), Railway(4, {3, 2})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, IntrastateRailwaysStartFromPortIfNoCity)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "port"},
-       {"0x000002", "mine"},
-       {"0x000003", "farm"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {
-           .states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}, {3, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}},
-       });
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {1, 3})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, IntrastateRailwaysFromAnyIfNoCityAndNoPort)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "mine"},
-       {"0x000002", "farm"},
-       {"0x000003", "wood"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {
-           .states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}, {3, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}},
-       });
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {1, 3})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoRailwaysThroughNonLandProvinces)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000003", "port"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2"}},
-               {"2", {"1", "3"}},
-               {"3", {"2"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {.states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}},
-                           .naval_base_location = 3,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {3, 1}}});
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoIntrastateRailwaysToSameVic3Province)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000001", "port"},
-       {"0x000001", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {.states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}},
-                           .naval_base_location = 1,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}}});
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoIntrastateRailwaysToSameHoi4Province)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {1}},
-                                                     {"0x000003", {1}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {.states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}},
-                           .naval_base_location = 1,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}}});
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, OneInstanceOfEachIntrastateRailway)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {2}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {.states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}}});
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoRailwayForUnmappedProvinces)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{}, {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   std::stringstream log;
-   std::streambuf* cout_buffer = std::cout.rdbuf();
-   std::cout.rdbuf(log.rdbuf());
-
-   const Railways railways =
-       ConvertRailways(significant_vic3_provinces, province_mapper, hoi4_map_data, hoi4_province_definitions, {});
-
-   std::cout.rdbuf(cout_buffer);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-   EXPECT_THAT(log.str(), testing::HasSubstr("No hoi4 provinces for significant vic3 province 0x000001."));
-   EXPECT_THAT(log.str(), testing::HasSubstr("No hoi4 provinces for significant vic3 province 0x000002."));
-   EXPECT_THAT(log.str(), testing::HasSubstr("No hoi4 provinces for significant vic3 province 0x000003."));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoRailwayForProvincesMappedToNothing)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {}},
-                                                     {"0x000002", {}},
-                                                     {"0x000003", {}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways =
-       ConvertRailways(significant_vic3_provinces, province_mapper, hoi4_map_data, hoi4_province_definitions, {});
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoIntrastateRailwaysForDisconnectedProvinces)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data;
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {.states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}, {3, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}}});
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, IntrastateRailwaysToNonCityNonPortyardAreTrimmed)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {.states =
-               {
-                   State(1,
-                       {
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}},
-                           .naval_base_location = 2,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}}});
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, InterstateRailwaysAreCreated)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "city"},
-       {"0x000100", "city"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                     {"0x000100", {100}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"10", "100", "bad_neighbor_to_verify_catch"}},
-               {"10", {"1"}},
-               {"100", {"1"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "10", "100"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6}, .victory_points = {{1, 1}}}),
-               State(2, {.provinces = {10, 11, 12, 13, 14, 15}, .victory_points = {{10, 1}}}),
-               State(3, {.provinces = {100, 101, 102, 103, 104, 105}, .victory_points = {{100, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {10, 2},
-               {100, 3},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 10}), Railway(4, {1, 100})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoInterstateRailwaysToWastelands)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "city"},
-       {"0x000100", "city"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                     {"0x000100", {100}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"10", "100", "bad_neighbor_to_verify_catch"}},
-               {"10", {"1"}},
-               {"100", {"1"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "10", "100"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6}, .victory_points = {{1, 1}}}),
-               State(2, {.provinces = {10, 11, 12, 13, 14, 15}, .victory_points = {{10, 1}}}),
-               State(3,
-                   {.provinces = {100, 101, 102, 103, 104, 105},
-                       .category = "wasteland",
-                       .victory_points = {{100, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {10, 2},
-               {100, 3},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 10})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoInterstateRailroadsForNonBorderingStates)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "city"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data;
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "10"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6}, .victory_points = {{1, 1}}}),
-               State(2, {.provinces = {7, 8, 9, 10, 11, 12}, .victory_points = {{10, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {10, 2},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-// NOLINTNEXTLINE(cert-err58-cpp)
-TEST(Hoi4worldMapRailwaysConverterTests, NoInterstateRailroadsForStatesWithoutSignificantProvinces)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000010", "city"},
-       {"0x000100", "city"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                     {"0x000100", {100}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"10", "100"}},
-               {"10", {"1"}},
-               {"100", {"1"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "10", "100"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6}, .victory_points = {{1, 1}}}),
-               State(2, {.provinces = {7, 8, 9, 10, 11, 12}, .victory_points = {{10, 1}}}),
-               State(3, {.provinces = {100, 200, 300, 400, 500, 600}, .victory_points = {{100, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {10, 2},
-               {100, 3},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, NoInterstateRailwaysForRepeatedSignificantProvince)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "city"},
-       {"0x000100", "city"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {1}},
-                                                     {"0x000100", {1}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors = {},
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6}, .victory_points = {{1, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre());
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, InterstateRailroadsAreDeduplicated)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "city"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"10"}},
-               {"10", {"1"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "10"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6}, .victory_points = {{1, 1}}}),
-               State(2, {.provinces = {7, 8, 9, 10, 11, 12}, .victory_points = {{10, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {10, 2},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 10})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, LowestCostConnectionFormsInterstateRailroad)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-       {"0x000010", "city"},
-       {"0x000020", "port"},
-       {"0x000030", "mine"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                     {"0x000010", {10}},
-                                                     {"0x000020", {20}},
-                                                     {"0x000030", {30}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"100"}},
-               {"100", {"1000", "1"}},
-               {"1000", {"100", "10"}},
-               {"10", {"1000"}},
-               {"2", {"20"}},
-               {"20", {"2"}},
-               {"3", {"300"}},
-               {"300", {"30", "3"}},
-               {"30", {"300"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "10", "100", "1000", "2", "20", "3", "30", "300"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1,
-                   {
-                       .provinces = {1, 2, 3, 4, 5, 6, 100, 300, 400, 500, 600, 700, 800, 900, 101, 102, 103, 104},
-                       .victory_points = {{2, 1}},
-                   }),
-               State(2,
-                   {
-                       .provinces =
-                           {10, 20, 30, 40, 50, 60, 70, 80, 90, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000},
-                       .victory_points = {{20, 1}},
-                   }),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {100, 1},
-               {2, 1},
-               {3, 1},
-               {300, 1},
-               {10, 2},
-               {1000, 2},
-               {20, 2},
-               {30, 2},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {2, 20})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, RailwaysPreferShorterPaths)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "port"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-               {"2", {"1", "10"}},
-               {"3", {"1", "10"}},
-               {"10", {"2", "3"}},
-           },
-       .the_province_points =
-           {
-               {"1", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 0}})},
-               {"2", maps::ProvincePoints(std::set<maps::Point>{{.x = 10, .y = 1}})},
-               {"3", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-               {"10", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 2}})},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions({
-       .land_provinces = {"1", "2", "3", "10"},
-       .terrain_types =
-           {
-               {"1", "plains"},
-               {"2", "plains"},
-               {"3", "plains"},
-               {"10", "plains"},
-           },
-   });
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, .victory_points = {{1, 1}, {10, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {2, 1},
-               {3, 1},
-               {10, 1},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 3, 10})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, RailwaysPreferFewerProvincesIfDistanceIndeterminate)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "port"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "6"}},
-               {"2", {"1", "3"}},
-               {"3", {"2", "4"}},
-               {"4", {"3", "10"}},
-               {"6", {"1", "7"}},
-               {"7", {"6", "10"}},
-               {"10", {"4", "7"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3", "4", "5", "6", "7", "10"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, .victory_points = {{1, 1}, {10, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {2, 1},
-               {3, 1},
-               {4, 1},
-               {6, 1},
-               {7, 1},
-               {10, 1},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 6, 7, 10})));
-}
-
-
-TEST(Hoi4worldMapRailwaysConverterTests, RailwaysPreferEasierTerrains)  // NOLINT(cert-err58-cpp)
-{
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x100000", "city"},
-       {"0x000100", "urban_vs_plains"},
-       {"0x000200", "plains_vs_forest"},
-       {"0x000300", "forest_vs_hills"},
-       {"0x000400", "hills_vs_desert"},
-       {"0x000500", "desert_vs_marsh"},
-       {"0x000600", "marsh_vs_jungle"},
-       {"0x000700", "jungle_ms_mountain"},
-       {"0x000800", "mountain_vs_unhandled"},
-   };
-
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x100000", {100000}},
-                                                     {"0x000100", {100}},
-                                                     {"0x000200", {200}},
-                                                     {"0x000300", {300}},
-                                                     {"0x000400", {400}},
-                                                     {"0x000500", {500}},
-                                                     {"0x000600", {600}},
-                                                     {"0x000700", {700}},
-                                                     {"0x000800", {800}},
-                                                 },
-       {}};
-   const std::map<std::string, std::set<std::string>> province_neighbors = {
-       {"100000", {"1", "10", "2", "20", "3", "30", "4", "40", "5", "50", "6", "60", "7", "70", "8", "80"}},
-       {"1", {"100000", "100"}},
-       {"2", {"100000", "200"}},
-       {"3", {"100000", "300"}},
-       {"4", {"100000", "400"}},
-       {"5", {"100000", "500"}},
-       {"6", {"100000", "600"}},
-       {"7", {"100000", "700"}},
-       {"8", {"100000", "800"}},
-       {"10", {"100000", "100"}},
-       {"20", {"100000", "200"}},
-       {"30", {"100000", "300"}},
-       {"40", {"100000", "400"}},
-       {"50", {"100000", "500"}},
-       {"60", {"100000", "600"}},
-       {"70", {"100000", "700"}},
-       {"80", {"100000", "800"}},
-       {"100", {"1", "10"}},
-       {"200", {"2", "20"}},
-       {"300", {"3", "30"}},
-       {"400", {"4", "40"}},
-       {"500", {"5", "50"}},
-       {"600", {"6", "60"}},
-       {"700", {"7", "70"}},
-       {"800", {"8", "80"}},
-   };
-   const std::unordered_map<std::string, maps::ProvincePoints> the_province_points = {
-       {"100000", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 0}})},
-       {"1", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"10", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"2", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"20", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"3", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"30", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"4", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"40", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"5", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"50", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"6", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"60", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"7", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"70", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"8", maps::ProvincePoints(std::set<maps::Point>{{.x = 0, .y = 1}})},
-       {"80", maps::ProvincePoints(std::set<maps::Point>{{.x = 2, .y = 1}})},
-       {"100", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-       {"200", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-       {"300", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-       {"400", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-       {"500", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-       {"600", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-       {"700", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-       {"800", maps::ProvincePoints(std::set<maps::Point>{{.x = 1, .y = 2}})},
-   };
-   const std::set<std::string> land_provinces = {
-       "100000",
-       "1",
-       "2",
-       "3",
-       "4",
-       "5",
-       "6",
-       "7",
-       "8",
-       "10",
-       "20",
-       "30",
-       "40",
-       "50",
-       "60",
-       "70",
-       "80",
-       "100",
-       "200",
-       "300",
-       "400",
-       "500",
-       "600",
-       "700",
-       "800",
-   };
-   const maps::ProvinceDefinitions province_definitions({
-       .land_provinces = land_provinces,
-       .terrain_types =
-           {
-               {"100000", "urban"},
-               {"1", "plains"},
-               {"10", "urban"},
-               {"2", "forest"},
-               {"20", "plains"},
-               {"3", "hills"},
-               {"30", "forest"},
-               {"4", "desert"},
-               {"40", "hills"},
-               {"5", "marsh"},
-               {"50", "desert"},
-               {"6", "jungle"},
-               {"60", "marsh"},
-               {"7", "mountain"},
-               {"70", "jungle"},
-               {"8", "unhandled"},
-               {"80", "mountain"},
-               {"100", "urban"},
-               {"200", "urban"},
-               {"300", "urban"},
-               {"400", "urban"},
-               {"500", "urban"},
-               {"600", "urban"},
-               {"700", "urban"},
-               {"800", "urban"},
-           },
-   });
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors = province_neighbors,
-       .the_province_points = the_province_points,
-       .province_definitions = province_definitions,
-   }};
-
-   std::set<int> provinces;
-   for (int i = 1; i < 60; ++i)
+   std::map<std::string, std::vector<int>> vic3_to_hoi4_province_map;
+   for (const int province: provinces)
    {
-      provinces.insert(i);
+      vic3_to_hoi4_province_map.emplace(fmt::format("x{}", province), std::vector{province});
    }
-   provinces.insert({10, 20, 30, 40, 50, 60, 70, 80, 100, 200, 300, 400, 500, 600, 700, 800, 100000});
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1,
-                   {
-                       .provinces = provinces,
-                       .victory_points = {{100000, 1},
-                           {100, 1},
-                           {200, 1},
-                           {300, 1},
-                           {400, 1},
-                           {500, 1},
-                           {600, 1},
-                           {700, 1},
-                           {800, 1}},
-                   }),
-           },
-       .province_to_state_id_map =
-           {
-               {10, 1},
-               {20, 1},
-               {30, 1},
-               {40, 1},
-               {50, 1},
-               {60, 1},
-               {70, 1},
-               {80, 1},
-               {100, 1},
-               {200, 1},
-               {300, 1},
-               {400, 1},
-               {500, 1},
-               {600, 1},
-               {700, 1},
-               {800, 1},
-               {100000, 1},
-           },
-   };
-
-   const Railways railways =
-       ConvertRailways(significant_vic3_provinces, province_mapper, hoi4_map_data, province_definitions, hoi4_states);
-
-   EXPECT_THAT(railways.railways,
-       testing::ElementsAre(Railway(4, {100000, 10, 100}),
-           Railway(4, {100000, 20, 200}),
-           Railway(4, {100000, 30, 300}),
-           Railway(4, {100000, 40, 400}),
-           Railway(4, {100000, 50, 500}),
-           Railway(4, {100000, 60, 600}),
-           Railway(4, {100000, 70, 700}),
-           Railway(4, {100000, 80, 800})));
+   return mappers::ProvinceMapper{vic3_to_hoi4_province_map, {}};
 }
 
 
-TEST(Hoi4worldMapRailwaysConverterTests, RailwaysSharingRouteAreMerged)  // NOLINT(cert-err58-cpp)
+maps::MapData MakeMapData(const std::vector<std::pair<int, int>>& borders)
 {
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-       {"0x000011", "city"},
-       {"0x000012", "port"},
-       {"0x000013", "mine"},
-   };
+   std::map<std::string, std::set<std::string>> neighbors;
+   for (const auto& [province_one, province_two]: borders)
+   {
+      neighbors[std::to_string(province_one)].insert(std::to_string(province_two));
+      neighbors[std::to_string(province_two)].insert(std::to_string(province_one));
+   }
+   return maps::MapData{{.province_neighbors = neighbors}};
+}
 
+
+maps::ProvinceDefinitions MakeProvinceDefinitions(const std::vector<int>& land_provinces)
+{
+   std::set<std::string> land;
+   for (const int province: land_provinces)
+   {
+      land.insert(std::to_string(province));
+   }
+   return maps::ProvinceDefinitions{{.land_provinces = land}};
+}
+
+
+States MakeStates(const std::set<int>& provinces,
+    const std::map<int, int>& victory_points,
+    std::optional<int> naval_base_location = std::nullopt)
+{
+   States states{
+       .states = {State(1,
+           {
+               .provinces = provinces,
+               .victory_points = victory_points,
+               .naval_base_location = naval_base_location,
+           })},
+   };
+   for (const int province: provinces)
+   {
+      states.province_to_state_id_map.emplace(province, 1);
+   }
+   return states;
+}
+
+
+std::map<int, vic3::State> MakeVic3States(const std::map<int, std::set<int>>& state_provinces)
+{
+   std::map<int, vic3::State> states;
+   for (const auto& [state_number, provinces]: state_provinces)
+   {
+      states.emplace(state_number, vic3::State({.id = state_number, .provinces = provinces}));
+   }
+   return states;
+}
+
+
+vic3::Buildings MakeVic3Railways(const std::map<int, int>& railway_levels)
+{
+   std::map<int, std::vector<vic3::Building>> buildings;
+   for (const auto& [state_number, levels]: railway_levels)
+   {
+      buildings[state_number].emplace_back(vic3::kBuildingTypeRailway,
+          state_number,
+          vic3::GoodsSalesValue{0.0F},
+          vic3::StaffingLevel{0.0F},
+          std::vector<std::string>{},
+          levels);
+   }
+   return vic3::Buildings{buildings};
+}
+
+
+// Vic3 province N is xN.
+vic3::ProvinceDefinitions MakeVic3ProvinceDefinitions(int num_provinces)
+{
+   std::vector<std::string> definitions;
+   for (int province = 1; province <= num_provinces; ++province)
+   {
+      definitions.push_back(fmt::format("x{}", province));
+   }
+   return vic3::ProvinceDefinitions{definitions};
+}
+
+}  // namespace
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, NoSplinePathsMeanNoRailways)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({},
+       MakeProvinceMapper({1, 2}),
+       MakeMapData({{1, 2}}),
+       MakeProvinceDefinitions({1, 2}),
+       MakeStates({1, 2}, {{1, 1}, {2, 1}}));
+
+   EXPECT_TRUE(railways.railways.empty());
+   EXPECT_TRUE(railways.supply_nodes.empty());
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, SplinePathsBecomeRailways)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x3"}},
+       MakeProvinceMapper({1, 2, 3}),
+       MakeMapData({{1, 2}, {2, 3}}),
+       MakeProvinceDefinitions({1, 2, 3}),
+       MakeStates({1, 2, 3}, {{1, 1}, {3, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2, 3})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, SplinePathsWithinOneHoi4ProvinceAreJoined)  // NOLINT(cert-err58-cpp)
+{
    const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                     {"0x000011", {11}},
-                                                     {"0x000012", {12}},
-                                                     {"0x000013", {13}},
+                                                     {"x1", {1}},
+                                                     {"x1b", {1}},
+                                                     {"x2", {2}},
+                                                     {"x3", {3}},
                                                  },
        {}};
 
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2"}},
-               {"2", {"1", "3"}},
-               {"3", {"2"}},
-               {"11", {"13"}},
-               {"12", {"13"}},
-               {"13", {"11", "12"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3", "11", "12", "13"},
-   }};
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
+   const Railways railways = ConvertRailways({{"x1", "x1b", "x2", "x3"}},
        province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       {
-           .states =
-               {
-                   State(1,
-                       StateOptions{
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{1, 1}, {3, 1}},
-                           .naval_base_location = 2,
-                       }),
-                   State(2,
-                       StateOptions{
-                           .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                           .victory_points = {{11, 1}, {13, 1}},
-                           .naval_base_location = 12,
-                       }),
-               },
-           .province_to_state_id_map = {{1, 1}, {2, 1}, {3, 1}, {11, 2}, {12, 2}, {13, 2}},
-       });
+       MakeMapData({{1, 2}, {2, 3}}),
+       MakeProvinceDefinitions({1, 2, 3}),
+       MakeStates({1, 2, 3}, {{1, 1}, {3, 1}}));
 
-   EXPECT_THAT(railways.railways,
-       testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {2, 3}), Railway(4, {11, 13}), Railway(4, {13, 12})));
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2, 3})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, GapsInSplinePathsAreFilled)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x3"}},
+       MakeProvinceMapper({1, 3}),
+       MakeMapData({{1, 2}, {2, 3}}),
+       MakeProvinceDefinitions({1, 2, 3}),
+       MakeStates({1, 2, 3}, {{1, 1}, {3, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2, 3})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, SplinePathsThatDoubleBackLoseTheLoop)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x4", "x2", "x3"}},
+       MakeProvinceMapper({1, 2, 3, 4}),
+       MakeMapData({{1, 2}, {2, 3}, {2, 4}}),
+       MakeProvinceDefinitions({1, 2, 3, 4}),
+       MakeStates({1, 2, 3, 4}, {{1, 1}, {3, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2, 3})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, NonLandProvincesBreakSplinePaths)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x5", "x3", "x4"}},
+       MakeProvinceMapper({1, 2, 3, 4, 5}),
+       MakeMapData({{1, 2}, {2, 5}, {5, 3}, {3, 4}}),
+       MakeProvinceDefinitions({1, 2, 3, 4}),
+       MakeStates({1, 2, 3, 4, 5}, {{1, 1}, {2, 1}, {3, 1}, {4, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {3, 4})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, UnmappedProvincesBreakSplinePaths)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x_sea", "x3", "x4"}},
+       MakeProvinceMapper({1, 2, 3, 4}),
+       MakeMapData({{1, 2}, {3, 4}}),
+       MakeProvinceDefinitions({1, 2, 3, 4}),
+       MakeStates({1, 2, 3, 4}, {{1, 1}, {2, 1}, {3, 1}, {4, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {3, 4})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, BranchesThatLeadNowhereAreTrimmed)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x3"}, {"x2", "x4"}},
+       MakeProvinceMapper({1, 2, 3, 4}),
+       MakeMapData({{1, 2}, {2, 3}, {2, 4}}),
+       MakeProvinceDefinitions({1, 2, 3, 4}),
+       MakeStates({1, 2, 3, 4}, {{1, 1}, {3, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2, 3})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, ShortestRouteBetweenVictoryPointsIsKept)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x3"}, {"x1", "x4", "x5", "x3"}},
+       MakeProvinceMapper({1, 2, 3, 4, 5}),
+       MakeMapData({{1, 2}, {2, 3}, {1, 4}, {4, 5}, {5, 3}}),
+       MakeProvinceDefinitions({1, 2, 3, 4, 5}),
+       MakeStates({1, 2, 3, 4, 5}, {{1, 1}, {3, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2, 3})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, RailwaysAreSplitAtVictoryPoints)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x3"}},
+       MakeProvinceMapper({1, 2, 3}),
+       MakeMapData({{1, 2}, {2, 3}}),
+       MakeProvinceDefinitions({1, 2, 3}),
+       MakeStates({1, 2, 3}, {{1, 1}, {2, 1}, {3, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {2, 3})));
+}
+
+
+TEST(Hoi4worldMapRailwaysConverterTests, VictoryPointsOffTheSplinePathsAreConnected)  // NOLINT(cert-err58-cpp)
+{
+   const Railways railways = ConvertRailways({{"x1", "x2", "x3"}},
+       MakeProvinceMapper({1, 2, 3}),
+       MakeMapData({{1, 2}, {2, 3}, {2, 4}}),
+       MakeProvinceDefinitions({1, 2, 3, 4}),
+       MakeStates({1, 2, 3, 4}, {{1, 1}, {3, 1}, {4, 1}}));
+
+   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {2, 3}), Railway(4, {2, 4})));
 }
 
 
 TEST(Hoi4worldMapRailwaysConverterTests, RailwayLevelsAreSetBasedOnStateInfrastructure)  // NOLINT(cert-err58-cpp)
 {
-   std::map<std::string, vic3::ProvinceType> significant_vic3_provinces;
-   for (int i = 1; i < 102; ++i)
-   {
-      significant_vic3_provinces.emplace(fmt::format("x000{:0>3}", i), "city");
-   }
-
-   std::map<std::string, std::vector<int>> vic3_to_hoi4_province_map;
-   for (int i = 1; i < 102; ++i)
-   {
-      vic3_to_hoi4_province_map.emplace(fmt::format("x000{:0>3}", i), std::vector{i});
-   }
-   const mappers::ProvinceMapper province_mapper{vic3_to_hoi4_province_map, {}};
-
-   std::map<std::string, std::set<std::string>> neighbors;
-   for (int i = 1; i < 101; ++i)
-   {
-      neighbors.emplace(fmt::format("{}", i), std::set<std::string>{{"101"}});
-      neighbors.emplace("101", std::set{{fmt::format("{}", i)}});
-   }
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors = neighbors,
-   }};
-
-   std::set<std::string> land_provinces;
-   for (int i = 1; i < 102; ++i)
-   {
-      land_provinces.insert(fmt::format("{}", i));
-   }
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = land_provinces,
-   }};
-
+   std::vector<std::vector<std::string>> spline_paths;
+   std::map<std::string, std::vector<int>> vic3_to_hoi4_province_map{{"x101", {101}}};
+   std::vector<std::pair<int, int>> borders;
+   std::vector<int> land_provinces{101};
    std::vector<State> hoi4_states;
+   std::map<int, StateId> province_to_state_id_map;
    for (int i = 1; i < 101; ++i)
    {
+      spline_paths.push_back({"x101", fmt::format("x{}", i)});
+      vic3_to_hoi4_province_map.emplace(fmt::format("x{}", i), std::vector{i});
+      borders.emplace_back(i, 101);
+      land_provinces.push_back(i);
       hoi4_states.emplace_back(i,
           StateOptions{
-              .provinces = {1, 2, 3, 4, 5, 6, i},
+              .provinces = {i},
               .victory_points = {{i, 1}},
               .vic3_infrastructure = static_cast<float>(i) * 2.F,
           });
+      province_to_state_id_map.emplace(i, i);
    }
    hoi4_states.emplace_back(101,
        StateOptions{
-           .provinces = {1, 2, 3, 4, 5, 6, 101},
+           .provinces = {101},
            .victory_points = {{101, 1}},
            .vic3_infrastructure = 0.F,
        });
+   province_to_state_id_map.emplace(101, 101);
 
-   std::map<int, StateId> province_to_state_id_map;
-   for (int i = 1; i < 102; ++i)
-   {
-      province_to_state_id_map.emplace(i, i);
-   }
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
+   const Railways railways = ConvertRailways(spline_paths,
+       mappers::ProvinceMapper{vic3_to_hoi4_province_map, {}},
+       MakeMapData(borders),
+       MakeProvinceDefinitions(land_provinces),
        {
            .states = hoi4_states,
            .province_to_state_id_map = province_to_state_id_map,
@@ -1431,162 +305,65 @@ TEST(Hoi4worldMapRailwaysConverterTests, RailwayLevelsAreSetBasedOnStateInfrastr
 
 TEST(Hoi4worldMapRailwaysConverterTests, SupplyNodesAreRecorded)  // NOLINT(cert-err58-cpp)
 {
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
+   const Railways railways = ConvertRailways({{"x1", "x2", "x3"}},
+       MakeProvinceMapper({1, 2, 3}),
+       MakeMapData({{1, 2}, {2, 3}}),
+       MakeProvinceDefinitions({1, 2, 3}),
+       MakeStates({1, 2, 3}, {{1, 1}, {2, 1}, {3, 1}}));
 
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1,
-                   {
-                       .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                       .victory_points = {{1, 1}, {2, 1}, {3, 1}},
-                   }),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {2, 1},
-               {3, 1},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {1, 3})));
    EXPECT_THAT(railways.supply_nodes, testing::ElementsAre(1, 2, 3));
 }
 
 
 TEST(Hoi4worldMapRailwaysConverterTests, NoSupplyNodesInNavalBases)  // NOLINT(cert-err58-cpp)
 {
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000002", "port"},
-       {"0x000003", "mine"},
-   };
+   const Railways railways = ConvertRailways({{"x1", "x2", "x3"}},
+       MakeProvinceMapper({1, 2, 3}),
+       MakeMapData({{1, 2}, {2, 3}}),
+       MakeProvinceDefinitions({1, 2, 3}),
+       MakeStates({1, 2, 3}, {{1, 1}, {2, 1}}, 3));
 
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000002", {2}},
-                                                     {"0x000003", {3}},
-                                                 },
-       {}};
-
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"2", "3"}},
-           },
-   }};
-
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "2", "3"},
-   }};
-
-   const States hoi4_states{
-       .states =
-           {
-               State(1,
-                   {
-                       .provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18},
-                       .victory_points = {{1, 1}, {2, 1}},
-                       .naval_base_location = 3,
-                   }),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {2, 1},
-               {3, 1},
-           },
-   };
-
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
-
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 2}), Railway(4, {1, 3})));
    EXPECT_THAT(railways.supply_nodes, testing::ElementsAre(1, 2));
 }
 
 
-TEST(Hoi4worldMapRailwaysConverterTests, RailwaysAreMerged)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldMapRailwaysConverterTests, PathsThroughStatesWithRailwaysAreBuilt)  // NOLINT(cert-err58-cpp)
 {
-   const std::map<std::string, vic3::ProvinceType> significant_vic3_provinces{
-       {"0x000001", "city"},
-       {"0x000010", "mine"},
-       {"0x000100", "city"},
-   };
+   const std::vector<std::vector<std::string>> built_paths =
+       GetBuiltRailwayPaths({{"x1", "x2"}, {"x2", "x3"}, {"x1", "x3"}},
+           MakeVic3States({{1, {1}}, {2, {2}}, {3, {3}}}),
+           MakeVic3Railways({{1, 1}, {2, 5}, {3, 2}}),
+           MakeVic3ProvinceDefinitions(3));
 
-   const mappers::ProvinceMapper province_mapper{{
-                                                     {"0x000001", {1}},
-                                                     {"0x000010", {10}},
-                                                     {"0x000100", {100}},
-                                                 },
-       {}};
+   EXPECT_THAT(built_paths,
+       testing::ElementsAre(std::vector<std::string>{"x1", "x2"},
+           std::vector<std::string>{"x2", "x3"},
+           std::vector<std::string>{"x1", "x3"}));
+}
 
-   const maps::MapData hoi4_map_data{{
-       .province_neighbors =
-           {
-               {"1", {"10"}},
-               {"10", {"1", "100"}},
-               {"100", {"10"}},
-           },
-   }};
 
-   const maps::ProvinceDefinitions hoi4_province_definitions{{
-       .land_provinces = {"1", "10", "100"},
-   }};
+TEST(Hoi4worldMapRailwaysConverterTests, PathsThroughStatesWithoutRailwaysAreNotBuilt)  // NOLINT(cert-err58-cpp)
+{
+   // state 2 has a railway building with no levels, state 3 has none at all
+   const std::vector<std::vector<std::string>> built_paths =
+       GetBuiltRailwayPaths({{"x1", "x2"}, {"x1", "x3"}, {"x1", "x4"}},
+           MakeVic3States({{1, {1}}, {2, {2}}, {3, {3}}, {4, {4}}}),
+           MakeVic3Railways({{1, 1}, {2, 0}, {4, 1}}),
+           MakeVic3ProvinceDefinitions(4));
 
-   const States hoi4_states{
-       .states =
-           {
-               State(1, {.provinces = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, .victory_points = {{1, 1}}}),
-               State(2, {.provinces = {100, 101, 102, 103, 104, 105}, .victory_points = {{100, 1}}}),
-           },
-       .province_to_state_id_map =
-           {
-               {1, 1},
-               {10, 1},
-               {100, 2},
-           },
-   };
+   EXPECT_THAT(built_paths, testing::ElementsAre(std::vector<std::string>{"x1", "x4"}));
+}
 
-   const Railways railways = ConvertRailways(significant_vic3_provinces,
-       province_mapper,
-       hoi4_map_data,
-       hoi4_province_definitions,
-       hoi4_states);
 
-   EXPECT_THAT(railways.railways, testing::ElementsAre(Railway(4, {1, 10, 100})));
+TEST(Hoi4worldMapRailwaysConverterTests, ProvincesOutsideStatesDoNotStopRailways)  // NOLINT(cert-err58-cpp)
+{
+   // x2 is in no state, for example a strait between two states
+   const std::vector<std::vector<std::string>> built_paths = GetBuiltRailwayPaths({{"x1", "x2", "x3"}, {"x2"}},
+       MakeVic3States({{1, {1}}, {3, {3}}}),
+       MakeVic3Railways({{1, 1}, {3, 1}}),
+       MakeVic3ProvinceDefinitions(3));
+
+   EXPECT_THAT(built_paths, testing::ElementsAre(std::vector<std::string>{"x1", "x2", "x3"}));
 }
 
 }  // namespace hoi4
