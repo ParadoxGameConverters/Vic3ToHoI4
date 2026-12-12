@@ -18,26 +18,9 @@ constexpr float kRelatedDistance = 30.0F;    // between a subject or splinter an
 constexpr int kMaximumShifts = 24;
 
 
-float GetBrightness(const commonItems::Color& color)
-{
-   return (299.0F * static_cast<float>(color.r()) + 587.0F * static_cast<float>(color.g()) +
-              114.0F * static_cast<float>(color.b())) /
-          1000.0F;
-}
-
-
-float GetDistance(const commonItems::Color& one, const commonItems::Color& two)
-{
-   const auto red = static_cast<float>(one.r() - two.r());
-   const auto green = static_cast<float>(one.g() - two.g());
-   const auto blue = static_cast<float>(one.b() - two.b());
-   return std::sqrt((red * red) + (green * green) + (blue * blue));
-}
-
-
 bool IsUsable(const commonItems::Color& color)
 {
-   return GetBrightness(color) >= kMinimumBrightness;
+   return hoi4::GetBrightness(color) >= kMinimumBrightness;
 }
 
 
@@ -117,26 +100,34 @@ std::optional<commonItems::Color> FindRelatedColor(const hoi4::Country& country,
 }
 
 
+// Whether a color can be told apart from every color already placed, and is far enough from the color of the country
+// it comes from, if any.
+bool IsDistinct(const commonItems::Color& candidate,
+    const std::map<std::string, commonItems::Color>& placed_colors,
+    const std::optional<commonItems::Color>& related_color)
+{
+   if (related_color && hoi4::GetDistance(candidate, *related_color) < kRelatedDistance)
+   {
+      return false;
+   }
+   return std::ranges::all_of(placed_colors, [&candidate](const auto& placed) {
+      return hoi4::GetDistance(candidate, placed.second) >= kMinimumDistance;
+   });
+}
+
+
 commonItems::Color MakeDistinct(const commonItems::Color& color,
     const std::map<std::string, commonItems::Color>& placed_colors,
     const std::optional<commonItems::Color>& related_color = std::nullopt)
 {
-   const auto is_distinct = [&placed_colors, &related_color](const commonItems::Color& candidate) {
-      if (related_color && GetDistance(candidate, *related_color) < kRelatedDistance)
-      {
-         return false;
-      }
-      return std::ranges::all_of(placed_colors, [&candidate](const auto& placed) {
-         return GetDistance(candidate, placed.second) >= kMinimumDistance;
-      });
-   };
-   if (is_distinct(color))
+   if (IsDistinct(color, placed_colors, related_color))
    {
       return color;
    }
    for (int step = 1; step <= kMaximumShifts; ++step)
    {
-      if (const commonItems::Color shifted = Brighten(Shift(color, step)); is_distinct(shifted))
+      if (const commonItems::Color shifted = Brighten(Shift(color, step));
+          IsDistinct(shifted, placed_colors, related_color))
       {
          return shifted;
       }
@@ -146,6 +137,22 @@ commonItems::Color MakeDistinct(const commonItems::Color& color,
 
 }  // namespace
 
+
+
+float hoi4::GetBrightness(const commonItems::Color& color)
+{
+   return (0.299F * static_cast<float>(color.r())) + (0.587F * static_cast<float>(color.g())) +
+          (0.114F * static_cast<float>(color.b()));
+}
+
+
+float hoi4::GetDistance(const commonItems::Color& one, const commonItems::Color& two)
+{
+   const auto red = static_cast<float>(one.r() - two.r());
+   const auto green = static_cast<float>(one.g() - two.g());
+   const auto blue = static_cast<float>(one.b() - two.b());
+   return std::sqrt((red * red) + (green * green) + (blue * blue));
+}
 
 
 void hoi4::AdjustCountryColors(std::map<std::string, Country>& countries)

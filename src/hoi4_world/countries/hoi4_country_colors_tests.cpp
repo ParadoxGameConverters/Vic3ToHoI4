@@ -10,31 +10,30 @@
 
 
 
-namespace
-{
-
-float GetBrightness(const commonItems::Color& color)
-{
-   return (299.0F * static_cast<float>(color.r()) + 587.0F * static_cast<float>(color.g()) +
-              114.0F * static_cast<float>(color.b())) /
-          1000.0F;
-}
-
-
-float GetDistance(const commonItems::Color& one, const commonItems::Color& two)
-{
-   const auto red = static_cast<float>(one.r() - two.r());
-   const auto green = static_cast<float>(one.g() - two.g());
-   const auto blue = static_cast<float>(one.b() - two.b());
-   return std::sqrt((red * red) + (green * green) + (blue * blue));
-}
-
-}  // namespace
-
-
-
 namespace hoi4
 {
+
+TEST(Hoi4worldCountriesCountryColors, BrightnessWeighsGreenOverRedOverBlue)  // NOLINT(cert-err58-cpp)
+{
+   EXPECT_FLOAT_EQ(GetBrightness(commonItems::Color(std::array{0, 0, 0})), 0.0F);
+   EXPECT_NEAR(GetBrightness(commonItems::Color(std::array{255, 255, 255})), 255.0F, 0.01F);
+   EXPECT_NEAR(GetBrightness(commonItems::Color(std::array{100, 0, 0})), 29.9F, 0.01F);
+   EXPECT_NEAR(GetBrightness(commonItems::Color(std::array{0, 100, 0})), 58.7F, 0.01F);
+   EXPECT_NEAR(GetBrightness(commonItems::Color(std::array{0, 0, 100})), 11.4F, 0.01F);
+}
+
+
+TEST(Hoi4worldCountriesCountryColors, DistanceIsStraightLineDistanceInRgb)  // NOLINT(cert-err58-cpp)
+{
+   const commonItems::Color color(std::array{10, 20, 30});
+   EXPECT_FLOAT_EQ(GetDistance(color, color), 0.0F);
+   EXPECT_FLOAT_EQ(GetDistance(color, commonItems::Color(std::array{13, 24, 30})), 5.0F);
+   EXPECT_FLOAT_EQ(GetDistance(commonItems::Color(std::array{13, 24, 30}), color), 5.0F);
+   EXPECT_NEAR(GetDistance(commonItems::Color(std::array{0, 0, 0}), commonItems::Color(std::array{255, 255, 255})),
+       441.67F,
+       0.01F);
+}
+
 
 TEST(Hoi4worldCountriesCountryColors, DistinctColorsAreKept)  // NOLINT(cert-err58-cpp)
 {
