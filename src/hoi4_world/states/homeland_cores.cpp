@@ -33,9 +33,9 @@ std::map<std::string, int> hoi4::GetOwnedManpower(const std::vector<State>& stat
    std::map<std::string, int> owned_manpower;
    for (const State& state: states)
    {
-      if (state.GetOwner())
+      if (const std::optional<std::string>& owner = state.GetOwner(); owner.has_value())
       {
-         owned_manpower[*state.GetOwner()] += state.GetManpower();
+         owned_manpower[*owner] += state.GetManpower();
       }
    }
    return owned_manpower;

@@ -13,12 +13,12 @@ namespace
 
 vic3::InterestGroup MakeIg(const std::string& type, float clout, int leader = 0)
 {
-   return vic3::InterestGroup(type,
+   return {type,
        InterestGroupCountryId{1},
        InterestGroupLeader{leader},
        InterestGroupClout{clout},
        InterestGroupInGovernment{false},
-       {});
+       {}};
 }
 
 }  // namespace

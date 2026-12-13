@@ -101,12 +101,13 @@ float hoi4::GetArmyLawWarSupport(const std::set<std::string>& active_laws)
 
 float hoi4::GetWarWarSupport(const vic3::Country& country)
 {
-   if (!country.GetWarSupport().has_value())
+   const std::optional<float>& war_support = country.GetWarSupport();
+   if (!war_support.has_value())
    {
       return 0.0F;
    }
 
-   const float vic3_war_support = std::clamp(*country.GetWarSupport(), 0.0F, 100.0F) / 100.0F;
+   const float vic3_war_support = std::clamp(*war_support, 0.0F, 100.0F) / 100.0F;
    return (vic3_war_support - 0.5F) * 2.0F * kMaxWarWarSupport;
 }
 

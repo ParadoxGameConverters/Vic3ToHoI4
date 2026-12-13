@@ -19,7 +19,7 @@ TEST(Vic3WorldWarsWarParticipantsImporter, WarWithoutParticipantsHasNone)  // NO
    const auto participants = importer.ImportWarParticipants(input);
 
    ASSERT_TRUE(participants.has_value());
-   EXPECT_TRUE(participants->empty());
+   EXPECT_TRUE(participants.value_or(std::vector<std::pair<int, float>>{}).empty());
 }
 
 
@@ -35,7 +35,8 @@ TEST(Vic3WorldWarsWarParticipantsImporter, ParticipantsAreImported)  // NOLINT(c
    const auto participants = importer.ImportWarParticipants(input);
 
    ASSERT_TRUE(participants.has_value());
-   EXPECT_THAT(*participants, testing::ElementsAre(std::pair{67109418, 99.5F}, std::pair{5, -56.5F}));
+   EXPECT_THAT(participants.value_or(std::vector<std::pair<int, float>>{}),
+       testing::ElementsAre(std::pair{67109418, 99.5F}, std::pair{5, -56.5F}));
 }
 
 
@@ -48,7 +49,7 @@ TEST(Vic3WorldWarsWarParticipantsImporter, IncompleteParticipantsAreSkipped)  //
    const auto participants = importer.ImportWarParticipants(input);
 
    ASSERT_TRUE(participants.has_value());
-   EXPECT_THAT(*participants, testing::ElementsAre(std::pair{7, 70.0F}));
+   EXPECT_THAT(participants.value_or(std::vector<std::pair<int, float>>{}), testing::ElementsAre(std::pair{7, 70.0F}));
 }
 
 
@@ -75,7 +76,7 @@ TEST(Vic3WorldWarsWarParticipantsImporter, ImporterCanBeReused)  // NOLINT(cert-
    const auto participants = importer.ImportWarParticipants(live_input);
 
    ASSERT_TRUE(participants.has_value());
-   EXPECT_THAT(*participants, testing::ElementsAre(std::pair{6, 30.0F}));
+   EXPECT_THAT(participants.value_or(std::vector<std::pair<int, float>>{}), testing::ElementsAre(std::pair{6, 30.0F}));
 }
 
 }  // namespace vic3
