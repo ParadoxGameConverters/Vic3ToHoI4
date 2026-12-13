@@ -25,12 +25,12 @@ const std::map<std::string, vic3::CultureDefinition>& GetCultures()
 
 const CultureVoicesMapper& GetMapper()
 {
-   static const CultureVoicesMapper kMapper({
-       {.languages = {"language_germanophone"}, .voices = {"GER"}},
-       {.cultures = {"south_german"}, .voices = {"AUS", "GER"}},
-       {.cultures = {"thai"}, .voices = {"SIA"}},
-       {.cultures = {"thai"}, .voices = {"conv_SIA"}},
-   });
+   static const CultureVoicesMapper kMapper(
+       {
+           {"south_german", {"AUS", "GER"}},
+           {"thai", {"SIA", "conv_SIA"}},
+       },
+       {{"language_germanophone", {"GER"}}});
    return kMapper;
 }
 
@@ -55,13 +55,13 @@ TEST(MappersCultureCultureVoicesMapper, CulturesMatchByLanguage)  // NOLINT(cert
 }
 
 
-TEST(MappersCultureCultureVoicesMapper, CultureMatchesAreUsedBeforeLanguageMatches)  // NOLINT(cert-err58-cpp)
+TEST(MappersCultureCultureVoicesMapper, CultureVoicesAreUsedBeforeLanguageVoices)  // NOLINT(cert-err58-cpp)
 {
    EXPECT_THAT(GetMapper().GetVoices({"south_german"}, GetCultures()), testing::ElementsAre("AUS", "GER"));
 }
 
 
-TEST(MappersCultureCultureVoicesMapper, AllMatchingMappingsAreCombined)  // NOLINT(cert-err58-cpp)
+TEST(MappersCultureCultureVoicesMapper, CulturesGetTheirOwnVoices)  // NOLINT(cert-err58-cpp)
 {
    EXPECT_THAT(GetMapper().GetVoices({"thai"}, GetCultures()), testing::ElementsAre("SIA", "conv_SIA"));
 }

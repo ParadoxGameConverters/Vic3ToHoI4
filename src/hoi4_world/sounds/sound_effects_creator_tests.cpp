@@ -24,11 +24,12 @@ const std::map<std::string, vic3::CultureDefinition>& GetCultures()
 
 const mappers::CultureVoicesMapper& GetMapper()
 {
-   static const mappers::CultureVoicesMapper kMapper({
-       {.languages = {"language_germanophone"}, .voices = {"GER"}},
-       {.cultures = {"thai"}, .voices = {"SIA", "conv_SIA"}},
-       {.cultures = {"khmer"}, .voices = {"conv_CAM"}},
-   });
+   static const mappers::CultureVoicesMapper kMapper(
+       {
+           {"thai", {"SIA", "conv_SIA"}},
+           {"khmer", {"conv_CAM"}},
+       },
+       {{"language_germanophone", {"GER"}}});
    return kMapper;
 }
 

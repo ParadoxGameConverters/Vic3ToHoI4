@@ -25,4 +25,31 @@ TEST(MappersCultureCultureVoicesMapperImporter, MappingsAreImported)  // NOLINT(
    EXPECT_THAT(mapper.GetVoices({"lao"}, cultures), testing::ElementsAre("SIA", "conv_SIA"));
 }
 
+
+TEST(MappersCultureCultureVoicesMapperImporter, VoicesOfLinksAreCombinedWithoutRepeats)  // NOLINT(cert-err58-cpp)
+{
+   const CultureVoicesMapper mapper = ImportCultureVoicesMapper("configurables/culture_voices.txt");
+
+   const std::map<std::string, vic3::CultureDefinition> cultures{
+       {"dutch", vic3::CultureDefinition({.name = "dutch", .language = "language_dutch"})},
+   };
+
+   EXPECT_THAT(mapper.GetVoices({"flemish"}, cultures), testing::ElementsAre("HOL", "BEL", "FRA"));
+   EXPECT_THAT(mapper.GetVoices({"dutch"}, cultures), testing::ElementsAre("HOL", "BEL", "FRA"));
+}
+
+
+TEST(MappersCultureCultureVoicesMapperImporter, LinksWithoutVoicesAreSkipped)  // NOLINT(cert-err58-cpp)
+{
+   const CultureVoicesMapper mapper = ImportCultureVoicesMapper("configurables/culture_voices.txt");
+
+   const std::map<std::string, vic3::CultureDefinition> cultures{
+       {"swiss", vic3::CultureDefinition({.name = "swiss", .language = "language_germanophone"})},
+       {"romansh", vic3::CultureDefinition({.name = "romansh", .language = "language_romansh"})},
+   };
+
+   EXPECT_THAT(mapper.GetVoices({"swiss"}, cultures), testing::ElementsAre("GER"));
+   EXPECT_TRUE(mapper.GetVoices({"romansh"}, cultures).empty());
+}
+
 }  // namespace mappers

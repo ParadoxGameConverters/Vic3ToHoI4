@@ -9,41 +9,40 @@ std::vector<std::string> mappers::CultureVoicesMapper::GetVoices(const std::set<
     const std::map<std::string, vic3::CultureDefinition>& cultures) const
 {
    std::vector<std::string> voices;
-   const auto add_voices = [&voices](const CultureVoicesMapping& mapping) {
-      std::ranges::copy_if(mapping.voices, std::back_inserter(voices), [&voices](const std::string& voice) {
-         return std::ranges::find(voices, voice) == voices.end();
-      });
-   };
-
    for (const std::string& culture: primary_cultures)
    {
-      bool matched = false;
-      for (const CultureVoicesMapping& mapping: mappings_)
-      {
-         if (mapping.cultures.contains(culture))
-         {
-            add_voices(mapping);
-            matched = true;
-         }
-      }
-      if (matched)
+      const std::vector<std::string>* culture_voices = GetCultureVoices(culture, cultures);
+      if (culture_voices == nullptr)
       {
          continue;
       }
-
-      const auto culture_itr = cultures.find(culture);
-      if (culture_itr == cultures.end())
-      {
-         continue;
-      }
-      for (const CultureVoicesMapping& mapping: mappings_)
-      {
-         if (mapping.languages.contains(culture_itr->second.GetLanguage()))
-         {
-            add_voices(mapping);
-         }
-      }
+      std::ranges::copy_if(*culture_voices, std::back_inserter(voices), [&voices](const std::string& voice) {
+         return std::ranges::find(voices, voice) == voices.end();
+      });
    }
 
    return voices;
+}
+
+
+const std::vector<std::string>* mappers::CultureVoicesMapper::GetCultureVoices(const std::string& culture,
+    const std::map<std::string, vic3::CultureDefinition>& cultures) const
+{
+   if (const auto voices = cultures_to_voices_.find(culture); voices != cultures_to_voices_.end())
+   {
+      return &voices->second;
+   }
+
+   const auto culture_itr = cultures.find(culture);
+   if (culture_itr == cultures.end())
+   {
+      return nullptr;
+   }
+   if (const auto voices = languages_to_voices_.find(culture_itr->second.GetLanguage());
+       voices != languages_to_voices_.end())
+   {
+      return &voices->second;
+   }
+
+   return nullptr;
 }

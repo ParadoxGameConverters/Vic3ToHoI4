@@ -5,40 +5,78 @@
 #include <external/commonItems/ParserHelpers.h>
 #include <external/fmt/include/fmt/format.h>
 
+#include <algorithm>
+#include <iterator>
+
+
+
+namespace
+{
+
+void AddVoices(const std::vector<std::string>& new_voices, std::vector<std::string>& voices)
+{
+   std::ranges::copy_if(new_voices, std::back_inserter(voices), [&voices](const std::string& voice) {
+      return std::ranges::find(voices, voice) == voices.end();
+   });
+}
+
+}  // namespace
+
 
 
 mappers::CultureVoicesMapper mappers::ImportCultureVoicesMapper(const std::filesystem::path& mapping_file)
 {
-   std::vector<CultureVoicesMapping> mappings;
-   CultureVoicesMapping mapping;
+   std::map<std::string, std::vector<std::string>> cultures_to_voices;
+   std::map<std::string, std::vector<std::string>> languages_to_voices;
+   int num_links = 0;
+
+   std::vector<std::string> link_voices;
+   std::vector<std::string> link_cultures;
+   std::vector<std::string> link_languages;
 
    commonItems::parser mapping_parser;
-   mapping_parser.registerKeyword("cultures", [&mapping](std::istream& input_stream) {
-      for (const std::string& culture: commonItems::getStrings(input_stream))
-      {
-         mapping.cultures.insert(culture);
-      }
+   mapping_parser.registerKeyword("cultures", [&link_cultures](std::istream& input_stream) {
+      link_cultures = commonItems::getStrings(input_stream);
    });
-   mapping_parser.registerKeyword("languages", [&mapping](std::istream& input_stream) {
-      for (const std::string& language: commonItems::getStrings(input_stream))
-      {
-         mapping.languages.insert(language);
-      }
+   mapping_parser.registerKeyword("languages", [&link_languages](std::istream& input_stream) {
+      link_languages = commonItems::getStrings(input_stream);
    });
-   mapping_parser.registerKeyword("voices", [&mapping](std::istream& input_stream) {
-      mapping.voices = commonItems::getStrings(input_stream);
+   mapping_parser.registerKeyword("voices", [&link_voices](std::istream& input_stream) {
+      link_voices = commonItems::getStrings(input_stream);
    });
    mapping_parser.IgnoreUnregisteredItems();
 
    commonItems::parser file_parser;
-   file_parser.registerKeyword("link", [&mappings, &mapping, &mapping_parser](std::istream& input_stream) {
-      mapping = CultureVoicesMapping();
-      mapping_parser.parseStream(input_stream);
-      mappings.push_back(mapping);
-   });
+   file_parser.registerKeyword("link",
+       [&cultures_to_voices,
+           &languages_to_voices,
+           &num_links,
+           &link_voices,
+           &link_cultures,
+           &link_languages,
+           &mapping_parser](std::istream& input_stream) {
+          link_voices.clear();
+          link_cultures.clear();
+          link_languages.clear();
+          mapping_parser.parseStream(input_stream);
+          if (link_voices.empty())
+          {
+             return;
+          }
+
+          for (const std::string& culture: link_cultures)
+          {
+             AddVoices(link_voices, cultures_to_voices[culture]);
+          }
+          for (const std::string& language: link_languages)
+          {
+             AddVoices(link_voices, languages_to_voices[language]);
+          }
+          ++num_links;
+       });
    file_parser.IgnoreUnregisteredItems();
    file_parser.parseFile(mapping_file);
 
-   Log(LogLevel::Info) << fmt::format("\tImported {} culture voices mappings.", mappings.size());
-   return CultureVoicesMapper(mappings);
+   Log(LogLevel::Info) << fmt::format("\tImported {} culture voices mappings.", num_links);
+   return {cultures_to_voices, languages_to_voices};
 }

@@ -6,6 +6,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "src/vic3_world/cultures/culture_definition.h"
@@ -15,26 +16,28 @@
 namespace mappers
 {
 
-struct CultureVoicesMapping
-{
-   std::set<std::string> cultures;
-   std::set<std::string> languages;
-   std::vector<std::string> voices;
-};
-
-
 class CultureVoicesMapper
 {
   public:
-   explicit CultureVoicesMapper(std::vector<CultureVoicesMapping> mappings): mappings_(std::move(mappings)) {}
+   CultureVoicesMapper(std::map<std::string, std::vector<std::string>> cultures_to_voices,
+       std::map<std::string, std::vector<std::string>> languages_to_voices):
+       cultures_to_voices_(std::move(cultures_to_voices)),
+       languages_to_voices_(std::move(languages_to_voices))
+   {
+   }
 
-   // The voices of all the primary cultures, in the order they're found, without repeats. A culture matches mappings
-   // that name it, or failing that, mappings that name its language.
+   // The voices of all the primary cultures, in the order they're found, without repeats. A culture gets its own
+   // voices, or failing that, the voices of its language.
    [[nodiscard]] std::vector<std::string> GetVoices(const std::set<std::string>& primary_cultures,
        const std::map<std::string, vic3::CultureDefinition>& cultures) const;
 
   private:
-   std::vector<CultureVoicesMapping> mappings_;
+   // The voices of the culture. If it has none, the voices of its language.
+   [[nodiscard]] const std::vector<std::string>* GetCultureVoices(const std::string& culture,
+       const std::map<std::string, vic3::CultureDefinition>& cultures) const;
+
+   std::map<std::string, std::vector<std::string>> cultures_to_voices_;
+   std::map<std::string, std::vector<std::string>> languages_to_voices_;
 };
 
 }  // namespace mappers
