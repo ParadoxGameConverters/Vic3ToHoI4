@@ -13,6 +13,6 @@ l_latin:
  DYNAMIC_RESOURCESNOTIP: "Bonae statica et historica."
  DYNAMIC_RESOURCESYESTIP: "Victoriae facultates tecta."
  CREATE_FACTIONS: "Factiones ex societatibus"
- CREATE_FACTIONSTIP: "Utrum magnae potentiae in Victoria sociae in factione HoI4 incipiant. Coniunctiones potentiae in ludo factiones fieri possunt."
+ CREATE_FACTIONSTIP: "Utrum magnae potentiae cum sociis suis ex Victoria in factione HoI4 incipiant. Coniunctiones potentiae in ludo factiones fieri possunt."
  CREATE_FACTIONSNOTIP: "Nullae factiones initio."
- CREATE_FACTIONSYESTIP: "Magnae potentiae sociae ideologiis congruentibus in factione incipiunt."
+ CREATE_FACTIONSYESTIP: "Quaeque magna potentia factionem cum sociis ideologiis congruentibus ducens incipit."

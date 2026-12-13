@@ -14,6 +14,6 @@ l_german:
  DYNAMIC_RESOURCESYESTIP: "Ressourcen aus Victoria-Gebäuden."
  
  CREATE_FACTIONS: "Fraktionen aus Bündnissen"
- CREATE_FACTIONSTIP: "Ob in Victoria verbündete Großmächte in einer HoI4-Fraktion beginnen. Machtblöcke können im Spiel weiterhin zu Fraktionen werden."
+ CREATE_FACTIONSTIP: "Ob Großmächte mit ihren Verbündeten aus Victoria in einer HoI4-Fraktion beginnen. Machtblöcke können im Spiel weiterhin zu Fraktionen werden."
  CREATE_FACTIONSNOTIP: "Keine Fraktionen zu Beginn."
- CREATE_FACTIONSYESTIP: "Verbündete Großmächte mit vereinbaren Ideologien beginnen in einer Fraktion."
+ CREATE_FACTIONSYESTIP: "Jede Großmacht führt zu Beginn eine Fraktion mit ihren Verbündeten mit vereinbaren Ideologien."

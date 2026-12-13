@@ -13,6 +13,6 @@ l_english:
  DYNAMIC_RESOURCESNOTIP: "Static, 'historical' resources."
  DYNAMIC_RESOURCESYESTIP: "Resources from Victoria buildings."
  CREATE_FACTIONS: "Factions From Alliances"
- CREATE_FACTIONSTIP: "Whether great powers allied in Victoria start in a HoI4 faction. Power blocs can still become factions during play."
+ CREATE_FACTIONSTIP: "Whether great powers start in a HoI4 faction with their allies from Victoria. Power blocs can still become factions during play."
  CREATE_FACTIONSNOTIP: "No factions at start."
- CREATE_FACTIONSYESTIP: "Allied great powers with compatible ideologies start in a faction."
+ CREATE_FACTIONSYESTIP: "Each great power starts leading a faction with its allies of compatible ideology."

@@ -22,8 +22,8 @@ namespace hoi4
 [[nodiscard]] bool GovernmentsAllowFaction(std::string_view leader_ideology, std::string_view ally_ideology);
 
 
-// Puts allied great powers into factions at the start, as Vic2ToHoI4 does: each great power not yet in a faction leads
-// one with the great powers it is allied with whose ideology fits its own. A faction needs at least two members.
+// Puts great powers and their allies into factions at the start: each independent great power not yet in a faction
+// leads one with all its independent allies that are not yet in a faction and whose ideology fits its own.
 void CreateAllianceFactions(const std::set<std::pair<int, int>>& vic3_alliances,
     const std::set<std::string>& great_powers,
     const mappers::CountryMapper& country_mapper,

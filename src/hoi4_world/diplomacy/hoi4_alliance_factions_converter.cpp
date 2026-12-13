@@ -51,7 +51,7 @@ void hoi4::CreateAllianceFactions(const std::set<std::pair<int, int>>& vic3_alli
     const mappers::CountryMapper& country_mapper,
     std::map<std::string, Country>& countries)
 {
-   std::set<std::pair<std::string, std::string>> alliances;
+   std::map<std::string, std::set<std::string>> allies;
    for (const auto& [first, second]: vic3_alliances)
    {
       const std::optional<std::string> first_tag = country_mapper.GetHoiTag(first);
@@ -60,8 +60,8 @@ void hoi4::CreateAllianceFactions(const std::set<std::pair<int, int>>& vic3_alli
       {
          continue;
       }
-      alliances.emplace(*first_tag, *second_tag);
-      alliances.emplace(*second_tag, *first_tag);
+      allies[*first_tag].insert(*second_tag);
+      allies[*second_tag].insert(*first_tag);
    }
 
    std::set<std::string> countries_in_factions;
@@ -72,13 +72,17 @@ void hoi4::CreateAllianceFactions(const std::set<std::pair<int, int>>& vic3_alli
       {
          continue;
       }
+      const auto leader_allies = allies.find(leader_tag);
+      if (leader_allies == allies.end())
+      {
+         continue;
+      }
       Country& leader = countries.at(leader_tag);
 
       std::set<std::string> faction_members;
-      for (const std::string& ally_tag: great_powers)
+      for (const std::string& ally_tag: leader_allies->second)
       {
-         if (ally_tag == leader_tag || countries_in_factions.contains(ally_tag) ||
-             !IsIndependent(countries, ally_tag) || !alliances.contains({leader_tag, ally_tag}))
+         if (ally_tag == leader_tag || countries_in_factions.contains(ally_tag) || !IsIndependent(countries, ally_tag))
          {
             continue;
          }

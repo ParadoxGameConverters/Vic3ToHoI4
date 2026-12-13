@@ -63,23 +63,70 @@ TEST(Hoi4worldDiplomacyHoi4alliancefactionsconverter, IncompatibleIdeologiesForm
 }
 
 
-TEST(Hoi4worldDiplomacyHoi4alliancefactionsconverter, OnlyAlliedGreatPowersJoinFactions)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldDiplomacyHoi4alliancefactionsconverter, GreatPowersBringSmallAllies)  // NOLINT(cert-err58-cpp)
 {
    std::map<std::string, Country> countries{
        {"AAA", Country({.tag = "AAA"})},
        {"BBB", Country({.tag = "BBB"})},
-       {"CCC", Country({.tag = "CCC"})},
        {"SML", Country({.tag = "SML"})},
    };
 
-   CreateAllianceFactions({{1, 4}},
-       {"AAA", "BBB", "CCC"},
-       mappers::CountryMapper({{1, "AAA"}, {2, "BBB"}, {3, "CCC"}, {4, "SML"}}),
+   CreateAllianceFactions({{1, 3}},
+       {"AAA", "BBB"},
+       mappers::CountryMapper({{1, "AAA"}, {2, "BBB"}, {3, "SML"}}),
        countries);
 
-   EXPECT_TRUE(countries.at("AAA").GetFactionMembers().empty());
+   EXPECT_THAT(countries.at("AAA").GetFactionMembers(), testing::ElementsAre("SML"));
    EXPECT_TRUE(countries.at("BBB").GetFactionMembers().empty());
-   EXPECT_TRUE(countries.at("CCC").GetFactionMembers().empty());
+   EXPECT_TRUE(countries.at("SML").GetFactionMembers().empty());
+}
+
+
+TEST(Hoi4worldDiplomacyHoi4alliancefactionsconverter, OnlyGreatPowersLeadFactions)  // NOLINT(cert-err58-cpp)
+{
+   std::map<std::string, Country> countries{
+       {"AAA", Country({.tag = "AAA"})},
+       {"ONE", Country({.tag = "ONE"})},
+       {"TWO", Country({.tag = "TWO"})},
+   };
+
+   CreateAllianceFactions({{2, 3}}, {"AAA"}, mappers::CountryMapper({{1, "AAA"}, {2, "ONE"}, {3, "TWO"}}), countries);
+
+   EXPECT_TRUE(countries.at("AAA").GetFactionMembers().empty());
+   EXPECT_TRUE(countries.at("ONE").GetFactionMembers().empty());
+   EXPECT_TRUE(countries.at("TWO").GetFactionMembers().empty());
+}
+
+
+TEST(Hoi4worldDiplomacyHoi4alliancefactionsconverter, AlliesAlreadyInAFactionAreSkipped)  // NOLINT(cert-err58-cpp)
+{
+   std::map<std::string, Country> countries{
+       {"AAA", Country({.tag = "AAA"})},
+       {"BBB", Country({.tag = "BBB"})},
+       {"ONE", Country({.tag = "ONE"})},
+       {"TWO", Country({.tag = "TWO"})},
+   };
+
+   CreateAllianceFactions({{1, 3}, {2, 3}, {2, 4}},
+       {"AAA", "BBB"},
+       mappers::CountryMapper({{1, "AAA"}, {2, "BBB"}, {3, "ONE"}, {4, "TWO"}}),
+       countries);
+
+   EXPECT_THAT(countries.at("AAA").GetFactionMembers(), testing::ElementsAre("ONE"));
+   EXPECT_THAT(countries.at("BBB").GetFactionMembers(), testing::ElementsAre("TWO"));
+}
+
+
+TEST(Hoi4worldDiplomacyHoi4alliancefactionsconverter, SubjectAlliesAreSkipped)  // NOLINT(cert-err58-cpp)
+{
+   std::map<std::string, Country> countries{
+       {"AAA", Country({.tag = "AAA"})},
+       {"SUB", Country({.tag = "SUB", .overlord = "OVR"})},
+   };
+
+   CreateAllianceFactions({{1, 2}}, {"AAA"}, mappers::CountryMapper({{1, "AAA"}, {2, "SUB"}}), countries);
+
+   EXPECT_TRUE(countries.at("AAA").GetFactionMembers().empty());
 }
 
 

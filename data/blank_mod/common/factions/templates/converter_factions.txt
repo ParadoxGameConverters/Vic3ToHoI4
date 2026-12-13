@@ -1,4 +1,4 @@
-# Factions of allied great powers at the start, created by the converter when its create_factions option is on.
+# Factions of great powers and their allies at the start, created by the converter when its create_factions option is on.
 # The converter names each faction <TAG>_alliance_faction.
 faction_template_converter_alliance = {
 	manifest = faction_manifest_strength_in_unity
