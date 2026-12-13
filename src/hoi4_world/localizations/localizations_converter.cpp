@@ -842,21 +842,218 @@ commonItems::LocalizationBlock BuildFactionNameBlock(const std::string& key,
 }
 
 
+using FactionNouns = std::map<std::string, std::string>;  // language -> noun
+
+
+// Five kinds of faction per ideology, so factions read like their members: democracies form alliances, communists
+// form blocs, fascists form axes. Anything else (monarchies, authoritarian regimes) gets the neutrality names.
+const std::map<std::string, std::vector<FactionNouns>>& GetFactionNouns()
+{
+   static const std::map<std::string, std::vector<FactionNouns>> kFactionNouns{
+       {"democratic",
+           {
+               {{"english", "Alliance"},
+                   {"braz_por", "Aliança"},
+                   {"french", "Alliance"},
+                   {"german", "Allianz"},
+                   {"japanese", "同盟"},
+                   {"polish", "Sojusz"},
+                   {"russian", "союз"},
+                   {"spanish", "Alianza"}},
+               {{"english", "Entente"},
+                   {"braz_por", "Entente"},
+                   {"french", "Entente"},
+                   {"german", "Entente"},
+                   {"japanese", "協商"},
+                   {"polish", "Ententa"},
+                   {"russian", "Антанта"},
+                   {"spanish", "Entente"}},
+               {{"english", "Accord"},
+                   {"braz_por", "Acordo"},
+                   {"french", "Accord"},
+                   {"german", "Abkommen"},
+                   {"japanese", "協定"},
+                   {"polish", "Porozumienie"},
+                   {"russian", "соглашение"},
+                   {"spanish", "Acuerdo"}},
+               {{"english", "Concord"},
+                   {"braz_por", "Concórdia"},
+                   {"french", "Concorde"},
+                   {"german", "Eintracht"},
+                   {"japanese", "協和"},
+                   {"polish", "Zgoda"},
+                   {"russian", "согласие"},
+                   {"spanish", "Concordia"}},
+               {{"english", "League"},
+                   {"braz_por", "Liga"},
+                   {"french", "Ligue"},
+                   {"german", "Liga"},
+                   {"japanese", "連盟"},
+                   {"polish", "Liga"},
+                   {"russian", "лига"},
+                   {"spanish", "Liga"}},
+           }},
+       {"communism",
+           {
+               {{"english", "Bloc"},
+                   {"braz_por", "Bloco"},
+                   {"french", "Bloc"},
+                   {"german", "Block"},
+                   {"japanese", "ブロック"},
+                   {"polish", "Blok"},
+                   {"russian", "блок"},
+                   {"spanish", "Bloque"}},
+               {{"english", "Fraternal Union"},
+                   {"braz_por", "União Fraterna"},
+                   {"french", "Union fraternelle"},
+                   {"german", "Bruderbund"},
+                   {"japanese", "友好連合"},
+                   {"polish", "Bratni Związek"},
+                   {"russian", "братский союз"},
+                   {"spanish", "Unión Fraternal"}},
+               {{"english", "Workers' Pact"},
+                   {"braz_por", "Pacto Operário"},
+                   {"french", "Pacte ouvrier"},
+                   {"german", "Arbeiterpakt"},
+                   {"japanese", "労働者協定"},
+                   {"polish", "Pakt Robotniczy"},
+                   {"russian", "рабочий пакт"},
+                   {"spanish", "Pacto Obrero"}},
+               {{"english", "Socialist Commonwealth"},
+                   {"braz_por", "Comunidade Socialista"},
+                   {"french", "Communauté socialiste"},
+                   {"german", "Sozialistische Gemeinschaft"},
+                   {"japanese", "社会主義共同体"},
+                   {"polish", "Wspólnota Socjalistyczna"},
+                   {"russian", "социалистическое содружество"},
+                   {"spanish", "Comunidad Socialista"}},
+               {{"english", "Red Front"},
+                   {"braz_por", "Frente Vermelha"},
+                   {"french", "Front rouge"},
+                   {"german", "Rote Front"},
+                   {"japanese", "赤色戦線"},
+                   {"polish", "Czerwony Front"},
+                   {"russian", "красный фронт"},
+                   {"spanish", "Frente Rojo"}},
+           }},
+       {"fascism",
+           {
+               {{"english", "Axis"},
+                   {"braz_por", "Eixo"},
+                   {"french", "Axe"},
+                   {"german", "Achse"},
+                   {"japanese", "枢軸"},
+                   {"polish", "Oś"},
+                   {"russian", "ось"},
+                   {"spanish", "Eje"}},
+               {{"english", "Steel Pact"},
+                   {"braz_por", "Pacto de Aço"},
+                   {"french", "Pacte d'acier"},
+                   {"german", "Stahlpakt"},
+                   {"japanese", "鋼鉄協定"},
+                   {"polish", "Pakt Stalowy"},
+                   {"russian", "стальной пакт"},
+                   {"spanish", "Pacto de Acero"}},
+               {{"english", "New Order"},
+                   {"braz_por", "Nova Ordem"},
+                   {"french", "Ordre nouveau"},
+                   {"german", "Neuordnung"},
+                   {"japanese", "新秩序"},
+                   {"polish", "Nowy Ład"},
+                   {"russian", "новый порядок"},
+                   {"spanish", "Nuevo Orden"}},
+               {{"english", "Anti-Comintern Pact"},
+                   {"braz_por", "Pacto Anticomintern"},
+                   {"french", "Pacte anti-Komintern"},
+                   {"german", "Antikominternpakt"},
+                   {"japanese", "防共協定"},
+                   {"polish", "Pakt Antykominternowski"},
+                   {"russian", "антикоминтерновский пакт"},
+                   {"spanish", "Pacto Antikomintern"}},
+               {{"english", "Iron League"},
+                   {"braz_por", "Liga de Ferro"},
+                   {"french", "Ligue de fer"},
+                   {"german", "Eiserner Bund"},
+                   {"japanese", "鉄の同盟"},
+                   {"polish", "Żelazna Liga"},
+                   {"russian", "железная лига"},
+                   {"spanish", "Liga de Hierro"}},
+           }},
+       {"neutrality",
+           {
+               {{"english", "Coalition"},
+                   {"braz_por", "Coligação"},
+                   {"french", "Coalition"},
+                   {"german", "Koalition"},
+                   {"japanese", "連合"},
+                   {"polish", "Koalicja"},
+                   {"russian", "коалиция"},
+                   {"spanish", "Coalición"}},
+               {{"english", "Holy Alliance"},
+                   {"braz_por", "Santa Aliança"},
+                   {"french", "Sainte-Alliance"},
+                   {"german", "Heilige Allianz"},
+                   {"japanese", "神聖同盟"},
+                   {"polish", "Święte Przymierze"},
+                   {"russian", "священный союз"},
+                   {"spanish", "Santa Alianza"}},
+               {{"english", "Concert"},
+                   {"braz_por", "Concerto"},
+                   {"french", "Concert"},
+                   {"german", "Konzert"},
+                   {"japanese", "協調"},
+                   {"polish", "Koncert"},
+                   {"russian", "концерт"},
+                   {"spanish", "Concierto"}},
+               {{"english", "Compact"},
+                   {"braz_por", "Pacto"},
+                   {"french", "Pacte"},
+                   {"german", "Pakt"},
+                   {"japanese", "盟約"},
+                   {"polish", "Pakt"},
+                   {"russian", "пакт"},
+                   {"spanish", "Pacto"}},
+               {{"english", "Union"},
+                   {"braz_por", "União"},
+                   {"french", "Union"},
+                   {"german", "Union"},
+                   {"japanese", "合同"},
+                   {"polish", "Unia"},
+                   {"russian", "уния"},
+                   {"spanish", "Unión"}},
+           }},
+   };
+   return kFactionNouns;
+}
+
+
+// Picks one of the faction kinds of the leader's ideology. The pick depends only on the leader's tag, so it is the
+// same in every conversion.
+const FactionNouns& PickFactionNouns(const hoi4::Country& leader)
+{
+   const std::string& ideology = leader.GetIdeology();
+   const std::string& tag = leader.GetTag();
+   const std::map<std::string, std::vector<FactionNouns>>& faction_nouns = GetFactionNouns();
+   auto ideology_itr = faction_nouns.find(ideology);
+   if (ideology_itr == faction_nouns.end())
+   {
+      ideology_itr = faction_nouns.find("neutrality");
+   }
+
+   int tag_sum = 0;
+   for (const char character: tag)
+   {
+      tag_sum += static_cast<unsigned char>(character);
+   }
+   const std::vector<FactionNouns>& choices = ideology_itr->second;
+   return choices.at(static_cast<size_t>(tag_sum) % choices.size());
+}
+
+
 // <TAG>_alliance_faction, the name of the faction of allies a great power leads at the start.
 void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi4_countries,
     commonItems::LocalizationDatabase& country_localizations)
 {
-   const std::map<std::string, std::string> alliance_nouns{
-       {"english", "Alliance"},
-       {"braz_por", "Aliança"},
-       {"french", "Alliance"},
-       {"german", "Allianz"},
-       {"japanese", "同盟"},
-       {"polish", "Sojusz"},
-       {"russian", "союз"},
-       {"spanish", "Alianza"},
-   };
-
    for (const auto& [tag, country]: hoi4_countries)
    {
       const std::optional<commonItems::LocalizationBlock> adjective_block =
@@ -866,7 +1063,7 @@ void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi
       {
          const std::string key = fmt::format("{}_alliance_faction", tag);
          country_localizations.AddOrModifyLocalizationBlock(key,
-             BuildFactionNameBlock(key, *adjective_block, alliance_nouns));
+             BuildFactionNameBlock(key, *adjective_block, PickFactionNouns(country)));
       }
    }
 }
