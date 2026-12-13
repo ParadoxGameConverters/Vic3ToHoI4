@@ -21,12 +21,12 @@ vic3::Buildings vic3::ImportBuildings(std::istream& input_stream)
    commonItems::parser database_parser;
    database_parser.registerRegex(commonItems::integerRegex,
        [&buildings, &building_importer]([[maybe_unused]] const std::string& unused, std::istream& input_stream) {
-          const auto building_string = commonItems::stringOfItem(input_stream).getString();
-          if (building_string.find("{") == std::string::npos)
+          const commonItems::stringOfItem building_item(input_stream);
+          if (building_item.foundScalar())
           {
              return;
           }
-          std::istringstream building_stream(building_string);
+          std::istringstream building_stream(building_item.getString());
 
           const Building new_building = building_importer.ImportBuilding(building_stream);
           if (!new_building.GetStateNumber())

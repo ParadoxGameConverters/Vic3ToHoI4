@@ -127,16 +127,16 @@ jobs:
         artifacts: Vic3ToHoI4-1.0-win-x64.zip, Output\Vic3ToHoI4-1.0-win-x64.exe
         token: ${{ secrets.API_TOKEN_GITHUB }}
 
-    # - name: "Upload binaries to latest release"
-      # if: ${{ github.event_name == 'push' && steps.main_head.outputs.is_latest == 'true' }}
-      # uses: ncipollo/release-action@v1
-      # with:
-        # tag: latest
-        # allowUpdates: true
-        # omitBodyDuringUpdate: true
-        # omitNameDuringUpdate: true
-        # artifacts: Vic3ToHoI4-latest-win-x64.zip, Output\Vic3ToHoI4-latest-win-x64.exe
-        # token: ${{ secrets.API_TOKEN_GITHUB }}
+    - name: "Upload binaries to latest release"
+      if: ${{ github.event_name == 'push' && steps.main_head.outputs.is_latest == 'true' }}
+      uses: ncipollo/release-action@v1
+      with:
+        tag: latest
+        allowUpdates: true
+        omitBodyDuringUpdate: true
+        omitNameDuringUpdate: true
+        artifacts: Vic3ToHoI4-latest-win-x64.zip, Output\Vic3ToHoI4-latest-win-x64.exe
+        token: ${{ secrets.API_TOKEN_GITHUB }}
 
     - name: "Prepare pull request artifact"
       if: ${{ github.event_name == 'pull_request' }}
@@ -167,16 +167,16 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
 
-    # - name: Publish commit id
-      # uses: ParadoxGameConverters/publish_commit_id@main
-      # env:
-        # API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
-      # with:
-        # destination_file: 'Vic3ToHoI4.txt'
-        # user_email: 'idhrendur@hotmail.com'
-        # user_name: 'idhrendur'
-        # destination_branch: 'main'
-        # commit_message: "Publish Vic3ToHoI4's commit id"
+    - name: Publish commit id
+      uses: ParadoxGameConverters/publish_commit_id@main
+      env:
+        API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
+      with:
+        destination_file: 'Vic3ToHoI4.txt'
+        user_email: 'idhrendur@hotmail.com'
+        user_name: 'idhrendur'
+        destination_branch: 'main'
+        commit_message: "Publish Vic3ToHoI4's commit id"
 
     - name: Cleanup
       uses: colpal/actions-clean@v1

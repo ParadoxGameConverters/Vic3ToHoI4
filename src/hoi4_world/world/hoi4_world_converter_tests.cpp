@@ -46,14 +46,14 @@ TEST(Hoi4worldWorldHoi4worldconverter, CountriesAreConverted)  // NOLINT(cert-er
    const vic3::Country source_country_one({
        .number = 1,
        .tag = "TAG",
-       .color = commonItems::Color{std::array{1, 2, 3}},
+       .color = commonItems::Color{std::array{200, 50, 50}},
        .head_of_state_id = 1,
        .character_ids = {1},
    });
    const vic3::Country source_country_two({
        .number = 3,
        .tag = "TWO",
-       .color = commonItems::Color{std::array{2, 4, 6}},
+       .color = commonItems::Color{std::array{50, 100, 200}},
        .head_of_state_id = 3,
        .character_ids = {2, 3},
    });
@@ -194,7 +194,7 @@ TEST(Hoi4worldWorldHoi4worldconverter, CountriesAreConverted)  // NOLINT(cert-er
                                 Country(CountryOptions{
                                     .source_country_number = 1,
                                     .tag = "TAG",
-                                    .color = commonItems::Color{std::array{1, 2, 3}},
+                                    .color = commonItems::Color{std::array{200, 50, 50}},
                                     .ideology_support = {{"neutrality", 100}},
                                     .technologies = expected_techs_one,
                                     .legacy_ship_variants = expected_legacy_ship_variants_one,
@@ -208,7 +208,7 @@ TEST(Hoi4worldWorldHoi4worldconverter, CountriesAreConverted)  // NOLINT(cert-er
                Country(CountryOptions{
                    .source_country_number = 3,
                    .tag = "TWO",
-                   .color = commonItems::Color{std::array{2, 4, 6}},
+                   .color = commonItems::Color{std::array{50, 100, 200}},
                    .ideology_support = {{"neutrality", 100}},
                    .technologies = expected_techs_two,
                    .legacy_ship_variants = expected_legacy_ship_variants_two,
