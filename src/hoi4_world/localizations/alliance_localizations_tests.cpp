@@ -67,12 +67,9 @@ TEST(Hoi4worldLocalizationsAlliancelocalizations, NoNamesWithoutIdeologyOrFallba
 }
 
 
-TEST(Hoi4worldLocalizationsAlliancelocalizations, NameBlockFollowsLanguageWordOrder)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldLocalizationsAlliancelocalizations, AdjectiveReplacesPlaceholder)  // NOLINT(cert-err58-cpp)
 {
-   const AllianceLocalizations alliance_localizations({
-       .noun_first_languages = {"spanish"},
-       .no_space_languages = {"japanese"},
-   });
+   const AllianceLocalizations alliance_localizations({});
    commonItems::LocalizationBlock adjective_block("TAG_ADJ", "english");
    adjective_block.ModifyLocalization("english", "Testy");
    adjective_block.ModifyLocalization("spanish", "Pruebamente");
@@ -82,13 +79,30 @@ TEST(Hoi4worldLocalizationsAlliancelocalizations, NameBlockFollowsLanguageWordOr
    const commonItems::LocalizationBlock name_block =
        alliance_localizations.BuildFactionNameBlock("TAG_alliance_faction",
            adjective_block,
-           {{"english", "Alliance"}, {"spanish", "Alianza"}, {"japanese", "同盟"}});
+           {{"english", "$ADJ$ Alliance"}, {"spanish", "Alianza $ADJ$"}, {"japanese", "$ADJ$同盟"}});
 
    EXPECT_THAT(name_block.GetLocalizations(),
        testing::UnorderedElementsAre(testing::Pair("english", "Testy Alliance"),
            testing::Pair("spanish", "Alianza Pruebamente"),
            testing::Pair("japanese", "テスト同盟"),
            testing::Pair("german", "Testisch Alliance")));
+}
+
+
+TEST(Hoi4worldLocalizationsAlliancelocalizations, NamesWithoutPlaceholderStandAlone)  // NOLINT(cert-err58-cpp)
+{
+   const AllianceLocalizations alliance_localizations({});
+   commonItems::LocalizationBlock adjective_block("TAG_ADJ", "english");
+   adjective_block.ModifyLocalization("english", "Testy");
+   adjective_block.ModifyLocalization("spanish", "Pruebamente");
+
+   const commonItems::LocalizationBlock name_block =
+       alliance_localizations.BuildFactionNameBlock("TAG_alliance_faction",
+           adjective_block,
+           {{"english", "Axis"}, {"spanish", "Eje"}});
+
+   EXPECT_THAT(name_block.GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Axis"), testing::Pair("spanish", "Eje")));
 }
 
 }  // namespace hoi4

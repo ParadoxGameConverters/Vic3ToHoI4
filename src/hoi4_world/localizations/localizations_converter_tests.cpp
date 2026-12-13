@@ -622,13 +622,12 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, AllianceFactionNamesFollowLea
    EXPECT_THAT(country_localizations.GetLocalizationBlock("COM_alliance_faction")
                    .value_or(commonItems::LocalizationBlock{"", ""})
                    .GetLocalizations(),
-       testing::UnorderedElementsAre(testing::Pair("english", "TWOish Socialist Commonwealth"),
-           testing::Pair("spanish", "Comunidad Socialista TWOano")));
+       testing::UnorderedElementsAre(testing::Pair("english", "Socialist Commonwealth"),
+           testing::Pair("spanish", "Comunidad Socialista")));
    EXPECT_THAT(country_localizations.GetLocalizationBlock("FAS_alliance_faction")
                    .value_or(commonItems::LocalizationBlock{"", ""})
                    .GetLocalizations(),
-       testing::UnorderedElementsAre(testing::Pair("english", "THRish Anti-Comintern Pact"),
-           testing::Pair("spanish", "Pacto Antikomintern THRano")));
+       testing::UnorderedElementsAre(testing::Pair("english", "Axis"), testing::Pair("spanish", "Eje")));
 }
 
 

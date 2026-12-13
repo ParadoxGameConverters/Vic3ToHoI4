@@ -1,7 +1,5 @@
 #include "src/hoi4_world/localizations/alliance_localizations.h"
 
-#include <external/fmt/include/fmt/format.h>
-
 
 
 std::optional<hoi4::FactionNames> hoi4::AllianceLocalizations::PickFactionNames(const Country& leader) const
@@ -31,7 +29,7 @@ commonItems::LocalizationBlock hoi4::AllianceLocalizations::BuildFactionNameBloc
     const FactionNames& faction_names) const
 {
    commonItems::LocalizationBlock name_block(key, adjective_block);
-   name_block.ModifyForEveryLanguage([this, &faction_names](const std::string& adjective, const std::string& language) {
+   name_block.ModifyForEveryLanguage([&faction_names](const std::string& adjective, const std::string& language) {
       auto name_itr = faction_names.find(language);
       if (name_itr == faction_names.end())
       {
@@ -41,15 +39,15 @@ commonItems::LocalizationBlock hoi4::AllianceLocalizations::BuildFactionNameBloc
       {
          return adjective;
       }
-      const std::string& name = name_itr->second;
 
-      if (no_space_languages_.contains(language))
+      std::string name = name_itr->second;
+      static const std::string kAdjectivePlaceholder = "$ADJ$";
+      for (size_t position = name.find(kAdjectivePlaceholder); position != std::string::npos;
+           position = name.find(kAdjectivePlaceholder, position + adjective.size()))
       {
-         return noun_first_languages_.contains(language) ? fmt::format("{}{}", name, adjective)
-                                                         : fmt::format("{}{}", adjective, name);
+         name.replace(position, kAdjectivePlaceholder.size(), adjective);
       }
-      return noun_first_languages_.contains(language) ? fmt::format("{} {}", name, adjective)
-                                                      : fmt::format("{} {}", adjective, name);
+      return name;
    });
    return name_block;
 }

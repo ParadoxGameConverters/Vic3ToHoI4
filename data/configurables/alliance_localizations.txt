@@ -1,42 +1,40 @@
 # Names of the factions that great powers lead at the start, when the "Factions From Alliances" option is on.
 #
-# Each link is one kind of faction for leaders of one HoI4 ideology. For every faction the converter picks one link
-# of its leader's ideology (by the leader's tag, so the pick is the same in every conversion) and joins the leader's
-# adjective to the name, e.g. "British" + "Entente" = "British Entente".
+# Each link is one kind of faction for leaders of one HoI4 ideology, in every language. For every faction the
+# converter picks one link of its leader's ideology (by the leader's tag, so the pick is the same in every
+# conversion).
 #
-# noun_first: languages where the name comes before the adjective ("Entente britannique").
-# no_space: languages where the adjective and the name are written together.
-# fallback_ideology: the links used for leaders whose ideology has no links of its own.
+# $ADJ$ is replaced by the leader's adjective in that language, e.g. "$ADJ$ Alliance" becomes "British Alliance".
+# Names without $ADJ$ are used as they are, e.g. "Axis".
 # A language missing from a link uses the english name.
+# fallback_ideology: the links used for leaders whose ideology has no links of its own.
 
-noun_first = { braz_por french spanish }
-no_space = { japanese }
 fallback_ideology = neutrality
 
 # Democracies form alliances
-link = { ideology = democratic english = "Alliance" braz_por = "Aliança" french = "Alliance" german = "Allianz" japanese = "同盟" polish = "Sojusz" russian = "союз" spanish = "Alianza" }
+link = { ideology = democratic english = "$ADJ$ Alliance" braz_por = "Aliança $ADJ$" french = "Alliance $ADJ$" german = "$ADJ$ Allianz" japanese = "$ADJ$同盟" polish = "$ADJ$ Sojusz" russian = "$ADJ$ союз" spanish = "Alianza $ADJ$" }
 link = { ideology = democratic english = "Entente" braz_por = "Entente" french = "Entente" german = "Entente" japanese = "協商" polish = "Ententa" russian = "Антанта" spanish = "Entente" }
-link = { ideology = democratic english = "Accord" braz_por = "Acordo" french = "Accord" german = "Abkommen" japanese = "協定" polish = "Porozumienie" russian = "соглашение" spanish = "Acuerdo" }
-link = { ideology = democratic english = "Concord" braz_por = "Concórdia" french = "Concorde" german = "Eintracht" japanese = "協和" polish = "Zgoda" russian = "согласие" spanish = "Concordia" }
-link = { ideology = democratic english = "League" braz_por = "Liga" french = "Ligue" german = "Liga" japanese = "連盟" polish = "Liga" russian = "лига" spanish = "Liga" }
+link = { ideology = democratic english = "$ADJ$ Accord" braz_por = "Acordo $ADJ$" french = "Accord $ADJ$" german = "$ADJ$ Abkommen" japanese = "$ADJ$協定" polish = "$ADJ$ Porozumienie" russian = "$ADJ$ соглашение" spanish = "Acuerdo $ADJ$" }
+link = { ideology = democratic english = "Concord of Nations" braz_por = "Concórdia das Nações" french = "Concorde des nations" german = "Eintracht der Nationen" japanese = "諸国協和" polish = "Zgoda Narodów" russian = "Согласие народов" spanish = "Concordia de las Naciones" }
+link = { ideology = democratic english = "$ADJ$ League" braz_por = "Liga $ADJ$" french = "Ligue $ADJ$" german = "$ADJ$ Liga" japanese = "$ADJ$連盟" polish = "$ADJ$ Liga" russian = "$ADJ$ лига" spanish = "Liga $ADJ$" }
 
 # Communists form blocs
-link = { ideology = communism english = "Bloc" braz_por = "Bloco" french = "Bloc" german = "Block" japanese = "ブロック" polish = "Blok" russian = "блок" spanish = "Bloque" }
-link = { ideology = communism english = "Fraternal Union" braz_por = "União Fraterna" french = "Union fraternelle" german = "Bruderbund" japanese = "友好連合" polish = "Bratni Związek" russian = "братский союз" spanish = "Unión Fraternal" }
-link = { ideology = communism english = "Workers' Pact" braz_por = "Pacto Operário" french = "Pacte ouvrier" german = "Arbeiterpakt" japanese = "労働者協定" polish = "Pakt Robotniczy" russian = "рабочий пакт" spanish = "Pacto Obrero" }
-link = { ideology = communism english = "Socialist Commonwealth" braz_por = "Comunidade Socialista" french = "Communauté socialiste" german = "Sozialistische Gemeinschaft" japanese = "社会主義共同体" polish = "Wspólnota Socjalistyczna" russian = "социалистическое содружество" spanish = "Comunidad Socialista" }
-link = { ideology = communism english = "Red Front" braz_por = "Frente Vermelha" french = "Front rouge" german = "Rote Front" japanese = "赤色戦線" polish = "Czerwony Front" russian = "красный фронт" spanish = "Frente Rojo" }
+link = { ideology = communism english = "$ADJ$ Bloc" braz_por = "Bloco $ADJ$" french = "Bloc $ADJ$" german = "$ADJ$ Block" japanese = "$ADJ$ブロック" polish = "$ADJ$ Blok" russian = "$ADJ$ блок" spanish = "Bloque $ADJ$" }
+link = { ideology = communism english = "Fraternal Union" braz_por = "União Fraterna" french = "Union fraternelle" german = "Bruderbund" japanese = "友好連合" polish = "Bratni Związek" russian = "Братский союз" spanish = "Unión Fraternal" }
+link = { ideology = communism english = "$ADJ$ Workers' Pact" braz_por = "Pacto Operário $ADJ$" french = "Pacte ouvrier $ADJ$" german = "$ADJ$ Arbeiterpakt" japanese = "$ADJ$労働者協定" polish = "$ADJ$ Pakt Robotniczy" russian = "$ADJ$ рабочий пакт" spanish = "Pacto Obrero $ADJ$" }
+link = { ideology = communism english = "Socialist Commonwealth" braz_por = "Comunidade Socialista" french = "Communauté socialiste" german = "Sozialistische Gemeinschaft" japanese = "社会主義共同体" polish = "Wspólnota Socjalistyczna" russian = "Социалистическое содружество" spanish = "Comunidad Socialista" }
+link = { ideology = communism english = "Red Front" braz_por = "Frente Vermelha" french = "Front rouge" german = "Rote Front" japanese = "赤色戦線" polish = "Czerwony Front" russian = "Красный фронт" spanish = "Frente Rojo" }
 
 # Fascists form axes
-link = { ideology = fascism english = "Axis" braz_por = "Eixo" french = "Axe" german = "Achse" japanese = "枢軸" polish = "Oś" russian = "ось" spanish = "Eje" }
-link = { ideology = fascism english = "Steel Pact" braz_por = "Pacto de Aço" french = "Pacte d'acier" german = "Stahlpakt" japanese = "鋼鉄協定" polish = "Pakt Stalowy" russian = "стальной пакт" spanish = "Pacto de Acero" }
-link = { ideology = fascism english = "New Order" braz_por = "Nova Ordem" french = "Ordre nouveau" german = "Neuordnung" japanese = "新秩序" polish = "Nowy Ład" russian = "новый порядок" spanish = "Nuevo Orden" }
-link = { ideology = fascism english = "Anti-Comintern Pact" braz_por = "Pacto Anticomintern" french = "Pacte anti-Komintern" german = "Antikominternpakt" japanese = "防共協定" polish = "Pakt Antykominternowski" russian = "антикоминтерновский пакт" spanish = "Pacto Antikomintern" }
-link = { ideology = fascism english = "Iron League" braz_por = "Liga de Ferro" french = "Ligue de fer" german = "Eiserner Bund" japanese = "鉄の同盟" polish = "Żelazna Liga" russian = "железная лига" spanish = "Liga de Hierro" }
+link = { ideology = fascism english = "Axis" braz_por = "Eixo" french = "Axe" german = "Achse" japanese = "枢軸" polish = "Oś" russian = "Ось" spanish = "Eje" }
+link = { ideology = fascism english = "Pact of Steel" braz_por = "Pacto de Aço" french = "Pacte d'acier" german = "Stahlpakt" japanese = "鋼鉄協約" polish = "Pakt Stalowy" russian = "Стальной пакт" spanish = "Pacto de Acero" }
+link = { ideology = fascism english = "New Order" braz_por = "Nova Ordem" french = "Ordre nouveau" german = "Neuordnung" japanese = "新秩序" polish = "Nowy Ład" russian = "Новый порядок" spanish = "Nuevo Orden" }
+link = { ideology = fascism english = "Anti-Comintern Pact" braz_por = "Pacto Anticomintern" french = "Pacte anti-Komintern" german = "Antikominternpakt" japanese = "防共協定" polish = "Pakt Antykominternowski" russian = "Антикоминтерновский пакт" spanish = "Pacto Antikomintern" }
+link = { ideology = fascism english = "$ADJ$ Iron League" braz_por = "Liga de Ferro $ADJ$" french = "Ligue de fer $ADJ$" german = "$ADJ$ Eiserner Bund" japanese = "$ADJ$鉄の同盟" polish = "$ADJ$ Żelazna Liga" russian = "$ADJ$ железная лига" spanish = "Liga de Hierro $ADJ$" }
 
 # Monarchies, authoritarian and other regimes form coalitions
-link = { ideology = neutrality english = "Coalition" braz_por = "Coligação" french = "Coalition" german = "Koalition" japanese = "連合" polish = "Koalicja" russian = "коалиция" spanish = "Coalición" }
-link = { ideology = neutrality english = "Holy Alliance" braz_por = "Santa Aliança" french = "Sainte-Alliance" german = "Heilige Allianz" japanese = "神聖同盟" polish = "Święte Przymierze" russian = "священный союз" spanish = "Santa Alianza" }
-link = { ideology = neutrality english = "Concert" braz_por = "Concerto" french = "Concert" german = "Konzert" japanese = "協調" polish = "Koncert" russian = "концерт" spanish = "Concierto" }
-link = { ideology = neutrality english = "Compact" braz_por = "Pacto" french = "Pacte" german = "Pakt" japanese = "盟約" polish = "Pakt" russian = "пакт" spanish = "Pacto" }
-link = { ideology = neutrality english = "Union" braz_por = "União" french = "Union" german = "Union" japanese = "合同" polish = "Unia" russian = "уния" spanish = "Unión" }
+link = { ideology = neutrality english = "$ADJ$ Coalition" braz_por = "Coligação $ADJ$" french = "Coalition $ADJ$" german = "$ADJ$ Koalition" japanese = "$ADJ$連合" polish = "$ADJ$ Koalicja" russian = "$ADJ$ коалиция" spanish = "Coalición $ADJ$" }
+link = { ideology = neutrality english = "Holy Alliance" braz_por = "Santa Aliança" french = "Sainte-Alliance" german = "Heilige Allianz" japanese = "神聖同盟" polish = "Święte Przymierze" russian = "Священный союз" spanish = "Santa Alianza" }
+link = { ideology = neutrality english = "Concert of Powers" braz_por = "Concerto das Potências" french = "Concert des puissances" german = "Mächtekonzert" japanese = "列強協調" polish = "Koncert Mocarstw" russian = "Концерт держав" spanish = "Concierto de las Potencias" }
+link = { ideology = neutrality english = "$ADJ$ Compact" braz_por = "Pacto $ADJ$" french = "Pacte $ADJ$" german = "$ADJ$ Pakt" japanese = "$ADJ$盟約" polish = "$ADJ$ Pakt" russian = "$ADJ$ пакт" spanish = "Pacto $ADJ$" }
+link = { ideology = neutrality english = "$ADJ$ Union" braz_por = "União $ADJ$" french = "Union $ADJ$" german = "$ADJ$ Union" japanese = "$ADJ$合同" polish = "$ADJ$ Unia" russian = "$ADJ$ уния" spanish = "Unión $ADJ$" }

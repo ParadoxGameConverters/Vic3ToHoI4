@@ -1,9 +1,7 @@
 # a comment
-noun_first = { french spanish }
-no_space = { japanese }
 fallback_ideology = neutrality
 
-link = { ideology = democratic english = "Alliance" french = "Alliance" japanese = "同盟" }
+link = { ideology = democratic english = "$ADJ$ Alliance" french = "Alliance $ADJ$" japanese = "$ADJ$同盟" }
 link = { ideology = democratic english = "Entente" }
 link = { ideology = fascism english = "Axis" french = "Axe" }
 link = { english = "No Ideology" }

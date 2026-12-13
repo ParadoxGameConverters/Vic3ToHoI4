@@ -15,8 +15,6 @@ TEST(Hoi4worldLocalizationsAlliancelocalizationsimporter, MissingFileGivesNoName
    const AllianceLocalizations alliance_localizations = ImportAllianceLocalizations("missing_file.txt");
 
    EXPECT_TRUE(alliance_localizations.GetNamesByIdeology().empty());
-   EXPECT_TRUE(alliance_localizations.GetNounFirstLanguages().empty());
-   EXPECT_TRUE(alliance_localizations.GetNoSpaceLanguages().empty());
    EXPECT_TRUE(alliance_localizations.GetFallbackIdeology().empty());
 }
 
@@ -27,14 +25,13 @@ TEST(Hoi4worldLocalizationsAlliancelocalizationsimporter, AllianceLocalizationsC
        ImportAllianceLocalizations("test_files/hoi4_world/localizations/alliance_localizations.txt");
 
    EXPECT_THAT(alliance_localizations.GetNamesByIdeology(),
-       testing::UnorderedElementsAre(testing::Pair("democratic",
-                                         std::vector<FactionNames>{
-                                             {{"english", "Alliance"}, {"french", "Alliance"}, {"japanese", "同盟"}},
-                                             {{"english", "Entente"}},
-                                         }),
+       testing::UnorderedElementsAre(
+           testing::Pair("democratic",
+               std::vector<FactionNames>{
+                   {{"english", "$ADJ$ Alliance"}, {"french", "Alliance $ADJ$"}, {"japanese", "$ADJ$同盟"}},
+                   {{"english", "Entente"}},
+               }),
            testing::Pair("fascism", std::vector<FactionNames>{{{"english", "Axis"}, {"french", "Axe"}}})));
-   EXPECT_THAT(alliance_localizations.GetNounFirstLanguages(), testing::UnorderedElementsAre("french", "spanish"));
-   EXPECT_THAT(alliance_localizations.GetNoSpaceLanguages(), testing::UnorderedElementsAre("japanese"));
    EXPECT_EQ(alliance_localizations.GetFallbackIdeology(), "neutrality");
 }
 

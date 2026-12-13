@@ -24,18 +24,6 @@ hoi4::AllianceLocalizations hoi4::ImportAllianceLocalizations(const std::filesys
        });
 
    commonItems::parser file_parser;
-   file_parser.registerKeyword("noun_first", [&options](std::istream& input_stream) {
-      for (const std::string& language: commonItems::getStrings(input_stream))
-      {
-         options.noun_first_languages.insert(language);
-      }
-   });
-   file_parser.registerKeyword("no_space", [&options](std::istream& input_stream) {
-      for (const std::string& language: commonItems::getStrings(input_stream))
-      {
-         options.no_space_languages.insert(language);
-      }
-   });
    file_parser.registerKeyword("fallback_ideology", [&options](std::istream& input_stream) {
       options.fallback_ideology = commonItems::getString(input_stream);
    });
