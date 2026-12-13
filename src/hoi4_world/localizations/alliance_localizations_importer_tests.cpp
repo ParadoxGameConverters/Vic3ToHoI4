@@ -39,8 +39,7 @@ TEST(Hoi4worldLocalizationsAlliancelocalizationsimporter, AllianceLocalizationsC
 }
 
 
-TEST(Hoi4worldLocalizationsAlliancelocalizationsimporter,
-    LinksWithoutIdeologyAreSkippedWithWarning)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldLocalizationsAlliancelocalizationsimporter, NoIdeologyLinksAreSkipped)  // NOLINT(cert-err58-cpp)
 {
    std::stringstream log;
    std::streambuf* cout_buffer = std::cout.rdbuf();
