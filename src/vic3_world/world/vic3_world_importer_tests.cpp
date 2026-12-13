@@ -349,4 +349,44 @@ TEST(Vic3worldWorldVic3worldimporter, PactsBecomeSubjectsAndOverlords)  // NOLIN
 }
 
 
+TEST(Vic3worldWorldVic3worldimporter, FormationsAreGroupedByCountry)  // NOLINT(cert-err58-cpp)
+{
+   const std::map<int64_t, MilitaryFormation> military_formations = {
+       {1, MilitaryFormation{.country = 10, .type = MilitaryFormationType::kArmy}},
+       {2, MilitaryFormation{.country = 10, .type = MilitaryFormationType::kFleet}},
+       {3, MilitaryFormation{.country = 10, .type = MilitaryFormationType::kArmy}},
+       {4, MilitaryFormation{.country = 20, .type = MilitaryFormationType::kArmy}},
+   };
+
+   const auto armies = GroupFormationsByCountry(military_formations, true);
+   const auto navies = GroupFormationsByCountry(military_formations, false);
+
+   ASSERT_EQ(armies.size(), 2);
+   EXPECT_THAT(armies.at(10), testing::UnorderedElementsAre(testing::Key(1), testing::Key(3)));
+   EXPECT_THAT(armies.at(20), testing::UnorderedElementsAre(testing::Key(4)));
+   ASSERT_EQ(navies.size(), 1);
+   EXPECT_THAT(navies.at(10), testing::UnorderedElementsAre(testing::Key(2)));
+}
+
+
+TEST(Vic3worldWorldVic3worldimporter, CombatUnitsAreAssignedToTheirFormations)  // NOLINT(cert-err58-cpp)
+{
+   std::map<int, std::map<int64_t, MilitaryFormation>> formations_by_country = {
+       {10, {{1, MilitaryFormation{.country = 10, .type = MilitaryFormationType::kArmy}}}},
+   };
+   const std::vector<CombatUnit> combat_units = {
+       CombatUnit{.current_manpower = 1, .country = 10, .formation = 1},
+       CombatUnit{.current_manpower = 2, .country = 10, .formation = 2},
+       CombatUnit{.current_manpower = 3, .country = 20, .formation = 1},
+       CombatUnit{.current_manpower = 4, .formation = 1},
+       CombatUnit{.current_manpower = 5, .country = 10},
+   };
+
+   AssignCombatUnitsToFormations(combat_units, formations_by_country);
+
+   EXPECT_THAT(formations_by_country.at(10).at(1).combat_units,
+       testing::ElementsAre(CombatUnit{.current_manpower = 1, .country = 10, .formation = 1}));
+}
+
+
 }  // namespace vic3
