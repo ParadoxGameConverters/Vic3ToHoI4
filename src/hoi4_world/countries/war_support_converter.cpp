@@ -8,7 +8,7 @@
 namespace
 {
 
-constexpr float kBaseWarSupport = 0.40F;
+constexpr float kBaseWarSupport = 0.35F;
 constexpr float kMaxArmedForcesWarSupport = 0.15F;
 constexpr float kLeaderCloutFactor = 0.5F;
 constexpr float kMaxWarWarSupport = 0.1F;

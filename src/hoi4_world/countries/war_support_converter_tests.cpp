@@ -113,9 +113,9 @@ TEST(Hoi4worldCountriesWarSupportConverter, WarSupportIsRoundedAndClamped)  // N
 }
 
 
-TEST(Hoi4worldCountriesWarSupportConverter, WarSupportStartsAtFortyPercent)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldCountriesWarSupportConverter, WarSupportStartsAtThirtyFivePercent)  // NOLINT(cert-err58-cpp)
 {
-   EXPECT_FLOAT_EQ(ConvertWarSupport(vic3::Country({}), "neutrality", {}, {}), 0.40F);
+   EXPECT_FLOAT_EQ(ConvertWarSupport(vic3::Country({}), "neutrality", {}, {}), 0.35F);
 }
 
 
@@ -134,8 +134,8 @@ TEST(Hoi4worldCountriesWarSupportConverter, WarSupportAddsAllTerms)  // NOLINT(c
        {10, vic3::Character({.id = 10, .ideology = "ideology_jingoist_leader"})},
    };
 
-   // 0.40 + 0.05 (communism) + 0.10 (armed forces) + 0.10 (jingoist) + 0.10 (mass conscription) + 0.10 (war)
-   EXPECT_FLOAT_EQ(ConvertWarSupport(country, "communism", igs, characters), 0.85F);
+   // 0.35 + 0.05 (communism) + 0.10 (armed forces) + 0.10 (jingoist) + 0.10 (mass conscription) + 0.10 (war)
+   EXPECT_FLOAT_EQ(ConvertWarSupport(country, "communism", igs, characters), 0.80F);
 }
 
 
@@ -145,12 +145,12 @@ TEST(Hoi4worldCountriesWarSupportConverter, WarSupportCoversTheConvertedLaws)  /
    const vic3::Country losing_democracy({.active_laws = {"law_mass_conscription"}, .war_support = 0.0F});
    const vic3::Country losing_militia_democracy({.active_laws = {"law_national_militia"}, .war_support = 0.0F});
 
-   // 0.40 + 0.15 - 0.10 = 0.45, already above the floor
-   EXPECT_FLOAT_EQ(ConvertWarSupport(losing_fascists, "fascism", {}, {}), 0.45F);
-   // 0.40 - 0.20 + 0.10 - 0.10 = 0.20, above the 0.10 floor
-   EXPECT_FLOAT_EQ(ConvertWarSupport(losing_democracy, "democratic", {}, {}), 0.20F);
-   // 0.40 - 0.20 - 0.05 - 0.10 = 0.05, no floor without mass conscription
-   EXPECT_FLOAT_EQ(ConvertWarSupport(losing_militia_democracy, "democratic", {}, {}), 0.05F);
+   // 0.35 + 0.15 - 0.10 = 0.40, already above the floor
+   EXPECT_FLOAT_EQ(ConvertWarSupport(losing_fascists, "fascism", {}, {}), 0.40F);
+   // 0.35 - 0.20 + 0.10 - 0.10 = 0.15, above the 0.10 floor
+   EXPECT_FLOAT_EQ(ConvertWarSupport(losing_democracy, "democratic", {}, {}), 0.15F);
+   // 0.35 - 0.20 - 0.05 - 0.10 = 0.00, no floor without mass conscription
+   EXPECT_FLOAT_EQ(ConvertWarSupport(losing_militia_democracy, "democratic", {}, {}), 0.00F);
 }
 
 

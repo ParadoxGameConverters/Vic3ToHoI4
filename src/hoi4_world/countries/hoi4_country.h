@@ -78,7 +78,7 @@ struct CountryOptions
    int starting_research_slots = 3;
    std::vector<Unit> units;
    float stability = 0.0F;
-   float war_support = 0.40F;
+   float war_support = 0.35F;
    int convoys = 0;
    std::vector<TaskForce> task_forces;
    std::vector<War> wars;
@@ -204,7 +204,7 @@ class Country
    std::optional<std::string> overlord_;
    int starting_research_slots_;
    float stability_ = 0.0F;
-   float war_support_ = 0.40F;
+   float war_support_ = 0.35F;
    std::vector<Unit> units_;
    int convoys_;
    std::vector<TaskForce> task_forces_;
