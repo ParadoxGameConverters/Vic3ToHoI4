@@ -40,6 +40,7 @@
 #include "src/vic3_world/military/military_formations_importer.h"
 #include "src/vic3_world/military/ship_versions_importer.hpp"
 #include "src/vic3_world/pacts/pacts_importer.h"
+#include "src/vic3_world/power_blocs/power_blocs_importer.h"
 #include "src/vic3_world/provinces/vic3_province_definitions.h"
 #include "src/vic3_world/provinces/vic3_province_definitions_loader.h"
 #include "src/vic3_world/states/state_regions_importer.h"
@@ -418,6 +419,35 @@ void ApplySubjectRelationships(const std::map<int, vic3::Pact>& pacts, std::map<
 }
 
 
+void AssignMembersToPowerBlocs(const std::map<int, vic3::Country>& countries,
+    std::map<int, vic3::PowerBloc>& power_blocs)
+{
+   for (const vic3::Country& country: countries | std::views::values)
+   {
+      if (country.IsDead())
+      {
+         continue;
+      }
+
+      const std::optional<int>& power_bloc_id = country.GetPowerBloc();
+      if (!power_bloc_id)
+      {
+         continue;
+      }
+
+      auto power_bloc = power_blocs.find(*power_bloc_id);
+      if (power_bloc == power_blocs.end())
+      {
+         Log(LogLevel::Warning) << fmt::format("Could not find power bloc {} for country {}.",
+             *power_bloc_id,
+             country.GetNumber());
+         continue;
+      }
+      power_bloc->second.AddMember(country.GetNumber());
+   }
+}
+
+
 std::map<std::string, int> MapCountryTagsToId(std::map<int, vic3::Country>& countries)
 {
    std::map<std::string, int> tag_to_id_map;
@@ -606,6 +636,9 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    save_parser.registerKeyword("diplomatic_plays", [&world_options](std::istream& input_stream) {
       world_options.wars = ImportWars(input_stream);
    });
+   save_parser.registerKeyword("power_bloc_manager", [&world_options](std::istream& input_stream) {
+      world_options.power_blocs = ImportPowerBlocs(input_stream);
+   });
    save_parser.registerKeyword("ship_templates_manager", [&ship_versions](std::istream& input_stream) {
       ship_versions = ImportShipVersions(input_stream);
    });
@@ -650,6 +683,7 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    ProgressManager::AddProgress(1);
    vic3::IdeologiesImporter ideologies_importer;
    world_options.ideologies = ideologies_importer.ImportIdeologies(mod_filesystem);
+   AssignMembersToPowerBlocs(world_options.countries, world_options.power_blocs);
    ProgressManager::AddProgress(1);
    return World(world_options);
 }

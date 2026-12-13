@@ -56,6 +56,7 @@ struct CountryOptions
    std::vector<int> ig_ids;
    std::set<int> puppets;
    std::optional<int> overlord;
+   std::optional<int> power_bloc;
    int legitimacy = 0;
    BudgetLevel tax_level = BudgetLevel::kVeryLow;
    BudgetLevel salary_level = BudgetLevel::kVeryLow;
@@ -100,6 +101,7 @@ class Country
        ig_ids_(std::move(options.ig_ids)),
        puppets_(std::move(options.puppets)),
        overlord_(options.overlord),
+       power_bloc_(options.power_bloc),
        legitimacy_(options.legitimacy),
        tax_level_(options.tax_level),
        salary_level_(options.salary_level),
@@ -133,6 +135,7 @@ class Country
    [[nodiscard]] const std::vector<int>& GetInterestGroupIds() const { return ig_ids_; }
    [[nodiscard]] const std::set<int>& GetPuppets() const { return puppets_; }
    [[nodiscard]] const std::optional<int>& GetOverlord() const { return overlord_; }
+   [[nodiscard]] const std::optional<int>& GetPowerBloc() const { return power_bloc_; }
    [[nodiscard]] int GetLegitimacy() const { return legitimacy_; }
    [[nodiscard]] BudgetLevel GetTaxLevel() const { return tax_level_; }
    [[nodiscard]] BudgetLevel GetGovernmentSalaryLevel() const { return salary_level_; }
@@ -185,6 +188,7 @@ class Country
    std::vector<int> ig_ids_;
    std::set<int> puppets_;
    std::optional<int> overlord_;
+   std::optional<int> power_bloc_;
    int legitimacy_;
    BudgetLevel tax_level_;
    BudgetLevel salary_level_;
