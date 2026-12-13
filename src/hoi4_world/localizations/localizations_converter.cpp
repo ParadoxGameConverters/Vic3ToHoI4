@@ -1,4 +1,4 @@
-﻿#include "src/hoi4_world/localizations/localizations_converter.h"
+#include "src/hoi4_world/localizations/localizations_converter.h"
 
 #include <external/commonItems/Localization/LocalizationBlock.h>
 #include <external/commonItems/Localization/LocalizationDatabase.h>
@@ -842,11 +842,11 @@ commonItems::LocalizationBlock BuildFactionNameBlock(const std::string& key,
 }
 
 
-// <TAG>_alliance_faction, the name of the faction of allies a great power leads at the start.
-void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi4_countries,
-    commonItems::LocalizationDatabase& country_localizations)
+// The noun in the name of a faction of allies, by the ideology of its leader: democracies form an alliance, communists
+// a bloc, fascists an axis and the non-aligned an entente.
+const std::map<std::string, std::string>& GetFactionNouns(const std::string& ideology)
 {
-   const std::map<std::string, std::string> alliance_nouns{
+   static const std::map<std::string, std::string> kAllianceNouns{
        {"english", "Alliance"},
        {"braz_por", "Aliança"},
        {"french", "Alliance"},
@@ -856,7 +856,56 @@ void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi
        {"russian", "союз"},
        {"spanish", "Alianza"},
    };
+   static const std::map<std::string, std::map<std::string, std::string>> kNounsByIdeology{
+       {"democratic", kAllianceNouns},
+       {"communism",
+           {
+               {"english", "Bloc"},
+               {"braz_por", "Bloco"},
+               {"french", "Bloc"},
+               {"german", "Block"},
+               {"japanese", "ブロック"},
+               {"polish", "Blok"},
+               {"russian", "блок"},
+               {"spanish", "Bloque"},
+           }},
+       {"fascism",
+           {
+               {"english", "Axis"},
+               {"braz_por", "Eixo"},
+               {"french", "Axe"},
+               {"german", "Achse"},
+               {"japanese", "枢軸"},
+               {"polish", "Oś"},
+               {"russian", "ось"},
+               {"spanish", "Eje"},
+           }},
+       {"neutrality",
+           {
+               {"english", "Entente"},
+               {"braz_por", "Entente"},
+               {"french", "Entente"},
+               {"german", "Entente"},
+               {"japanese", "協商"},
+               {"polish", "Ententa"},
+               {"russian", "Антанта"},
+               {"spanish", "Entente"},
+           }},
+   };
 
+   if (const auto nouns = kNounsByIdeology.find(ideology); nouns != kNounsByIdeology.end())
+   {
+      return nouns->second;
+   }
+   return kAllianceNouns;
+}
+
+
+// <TAG>_alliance_faction, the name of the faction of allies a great power leads at the start, after the leader and its
+// ideology.
+void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi4_countries,
+    commonItems::LocalizationDatabase& country_localizations)
+{
    for (const auto& [tag, country]: hoi4_countries)
    {
       const std::optional<commonItems::LocalizationBlock> adjective_block =
@@ -866,7 +915,7 @@ void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi
       {
          const std::string key = fmt::format("{}_alliance_faction", tag);
          country_localizations.AddOrModifyLocalizationBlock(key,
-             BuildFactionNameBlock(key, *adjective_block, alliance_nouns));
+             BuildFactionNameBlock(key, *adjective_block, GetFactionNouns(country.GetIdeology())));
       }
    }
 }
