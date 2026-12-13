@@ -286,48 +286,6 @@ void AssignCharactersToCountries(const std::map<int, vic3::Character>& character
 }
 
 
-std::map<int, std::map<int64_t, vic3::MilitaryFormation>> GroupFormationsByCountry(
-    const std::map<int64_t, vic3::MilitaryFormation>& military_formations,
-    bool armies)
-{
-   std::map<int, std::map<int64_t, vic3::MilitaryFormation>> formations_by_country;
-   for (const auto& [formation_number, formation]: military_formations)
-   {
-      if ((formation.type == vic3::MilitaryFormationType::kArmy) == armies)
-      {
-         formations_by_country[formation.country].emplace(formation_number, formation);
-      }
-   }
-
-   return formations_by_country;
-}
-
-
-void AssignCombatUnitsToFormations(const std::vector<vic3::CombatUnit>& combat_units,
-    std::map<int, std::map<int64_t, vic3::MilitaryFormation>>& formations_by_country)
-{
-   for (const vic3::CombatUnit& combat_unit: combat_units)
-   {
-      if (!combat_unit.country || !combat_unit.formation)
-      {
-         continue;
-      }
-      auto country_itr = formations_by_country.find(combat_unit.country.value());
-      if (country_itr == formations_by_country.end())
-      {
-         continue;
-      }
-      auto formation_itr = country_itr->second.find(combat_unit.formation.value());
-      if (formation_itr == country_itr->second.end())
-      {
-         continue;
-      }
-
-      formation_itr->second.combat_units.push_back(combat_unit);
-   }
-}
-
-
 void AssignMilitaryFormationsToCountries(std::map<int64_t, vic3::MilitaryFormation> military_formations,
     const std::vector<vic3::CombatUnit>& combat_units,
     std::map<int64_t, std::vector<std::string>> ships,
@@ -341,12 +299,78 @@ void AssignMilitaryFormationsToCountries(std::map<int64_t, vic3::MilitaryFormati
       }
    }
 
-   std::map<int, std::map<int64_t, vic3::MilitaryFormation>> army_formations_by_country =
-       GroupFormationsByCountry(military_formations, /*armies=*/true);
-   std::map<int, std::map<int64_t, vic3::MilitaryFormation>> navy_formations_by_country =
-       GroupFormationsByCountry(military_formations, /*armies=*/false);
-   AssignCombatUnitsToFormations(combat_units, army_formations_by_country);
-   AssignCombatUnitsToFormations(combat_units, navy_formations_by_country);
+   std::map<int, std::map<int64_t, vic3::MilitaryFormation>> army_formations_by_country;
+   std::map<int, std::map<int64_t, vic3::MilitaryFormation>> navy_formations_by_country;
+   for (const auto& [formation_number, formation]: military_formations)
+   {
+      if (formation.type == vic3::MilitaryFormationType::kArmy)
+      {
+         auto [iterator, success] = army_formations_by_country.emplace(formation.country,
+             std::map<int64_t, vic3::MilitaryFormation>{{formation_number, formation}});
+         if (!success)
+         {
+            iterator->second.emplace(formation_number, formation);
+         }
+      }
+      else
+      {
+         auto [iterator, success] = navy_formations_by_country.emplace(formation.country,
+             std::map<int64_t, vic3::MilitaryFormation>{{formation_number, formation}});
+         if (!success)
+         {
+            iterator->second.emplace(formation_number, formation);
+         }
+      }
+   }
+
+   for (const vic3::CombatUnit& combat_unit: combat_units)
+   {
+      if (!combat_unit.country)
+      {
+         continue;
+      }
+      auto country_itr = army_formations_by_country.find(combat_unit.country.value());
+      if (country_itr == army_formations_by_country.end())
+      {
+         continue;
+      }
+
+      if (!combat_unit.formation)
+      {
+         continue;
+      }
+      auto formation_itr = country_itr->second.find(combat_unit.formation.value());
+      if (formation_itr == country_itr->second.end())
+      {
+         continue;
+      }
+
+      formation_itr->second.combat_units.push_back(combat_unit);
+   }
+   for (const vic3::CombatUnit& combat_unit: combat_units)
+   {
+      if (!combat_unit.country)
+      {
+         continue;
+      }
+      auto country_itr = navy_formations_by_country.find(combat_unit.country.value());
+      if (country_itr == navy_formations_by_country.end())
+      {
+         continue;
+      }
+
+      if (!combat_unit.formation)
+      {
+         continue;
+      }
+      auto formation_itr = country_itr->second.find(combat_unit.formation.value());
+      if (formation_itr == country_itr->second.end())
+      {
+         continue;
+      }
+
+      formation_itr->second.combat_units.push_back(combat_unit);
+   }
 
    for (const auto& [country_number, army_formations]: army_formations_by_country)
    {
