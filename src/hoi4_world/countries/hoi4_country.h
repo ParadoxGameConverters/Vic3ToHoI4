@@ -13,6 +13,7 @@
 #include "src/hoi4_world/military/equipment_variant.h"
 #include "src/hoi4_world/military/ship.h"
 #include "src/hoi4_world/military/task_force.h"
+#include "src/hoi4_world/power_blocs/hoi4_power_bloc.h"
 #include "src/hoi4_world/technology/technologies.h"
 #include "src/mappers/country/country_mapper.h"
 #include "src/mappers/culture/culture_graphics_mapping.h"
@@ -75,6 +76,8 @@ struct CountryOptions
    std::optional<int64_t> monarch_idea_id;
    std::set<std::string> puppets;
    std::optional<std::string> overlord;
+   std::optional<PowerBloc> power_bloc;
+   std::optional<std::string> power_bloc_leader;
    int starting_research_slots = 3;
    std::vector<Unit> units;
    float stability = 0.0F;
@@ -115,6 +118,8 @@ class Country
        monarch_idea_id_(country_options.monarch_idea_id),
        puppets_(std::move(country_options.puppets)),
        overlord_(std::move(country_options.overlord)),
+       power_bloc_(std::move(country_options.power_bloc)),
+       power_bloc_leader_(std::move(country_options.power_bloc_leader)),
        starting_research_slots_(country_options.starting_research_slots),
        stability_(country_options.stability),
        units_(country_options.units),
@@ -150,6 +155,10 @@ class Country
    [[nodiscard]] const std::optional<int64_t>& GetMonarchIdeaIds() const { return monarch_idea_id_; }
    [[nodiscard]] const std::set<std::string>& GetPuppets() const { return puppets_; }
    [[nodiscard]] const std::optional<std::string>& GetOverlord() const { return overlord_; }
+   // the power bloc this country leads
+   [[nodiscard]] const std::optional<PowerBloc>& GetPowerBloc() const { return power_bloc_; }
+   // the leader of the power bloc this country is a member of
+   [[nodiscard]] const std::optional<std::string>& GetPowerBlocLeader() const { return power_bloc_leader_; }
    [[nodiscard]] int GetStartingResearchSlots() const { return starting_research_slots_; }
    [[nodiscard]] float GetStability() const { return stability_; }
    [[nodiscard]] static float GetWarSupport() { return 0.60F; }
@@ -160,6 +169,8 @@ class Country
    [[nodiscard]] const FocusTree& GetFocusTree() const { return focus_tree_; }
 
    void AddWar(War war) { wars_.emplace_back(std::move(war)); }
+   void SetPowerBloc(const PowerBloc& power_bloc) { power_bloc_ = power_bloc; }
+   void SetPowerBlocLeader(const std::string& leader) { power_bloc_leader_ = leader; }
    void RemovePuppets(const std::set<std::string>& puppet_tags);
    void SetRoles(const std::set<std::string>& role_names) { role_names_ = role_names; }
    void SetFocusTree(const FocusTree& focus_tree) { focus_tree_ = focus_tree; }
@@ -198,6 +209,8 @@ class Country
    std::optional<int64_t> monarch_idea_id_;
    std::set<std::string> puppets_;
    std::optional<std::string> overlord_;
+   std::optional<PowerBloc> power_bloc_;
+   std::optional<std::string> power_bloc_leader_;
    int starting_research_slots_;
    float stability_ = 0.0F;
    std::vector<Unit> units_;
