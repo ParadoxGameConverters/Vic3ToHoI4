@@ -548,6 +548,41 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesWithoutCu
 }
 
 
+TEST(Hoi4worldLocalizationsLocalizationsconverter, AllianceFactionsUseAdjective)  // NOLINT(cert-err58-cpp)
+{
+   commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});
+   commonItems::LocalizationBlock adjective_block("VIC_ADJ", "english");
+   adjective_block.ModifyLocalization("english", "Testy");
+   adjective_block.ModifyLocalization("spanish", "Pruebamente");
+   vic3_localizations.AddOrModifyLocalizationBlock("VIC_ADJ", adjective_block);
+   commonItems::LocalizationBlock name_block("VIC", "english");
+   name_block.ModifyLocalization("english", "Test");
+   name_block.ModifyLocalization("spanish", "Prueba");
+   vic3_localizations.AddOrModifyLocalizationBlock("VIC", name_block);
+
+   const Localizations hoi4_localizations = ConvertLocalizations(vic3_localizations,
+       {{1, "HOI"}},
+       {},
+       {},
+       mappers::ProvinceMapper({}, {}),
+       {{1, vic3::Country({.tag = "VIC"})}},
+       {},
+       {
+           {"HOI", Country({.tag = "HOI", .faction_members = {"TWO"}})},
+           {"TWO", Country({.tag = "TWO"})},
+       },
+       {},
+       {});
+
+   const std::optional<commonItems::LocalizationBlock> faction_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("HOI_alliance_faction");
+   EXPECT_THAT(faction_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Testy Alliance"),
+           testing::Pair("spanish", "Alianza Pruebamente")));
+   EXPECT_FALSE(hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("TWO_alliance_faction").has_value());
+}
+
+
 TEST(Hoi4worldLocalizationsLocalizationsconverter, NoStateNameMappingsNoStateLocalizations)  // NOLINT(cert-err58-cpp)
 {
    commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});

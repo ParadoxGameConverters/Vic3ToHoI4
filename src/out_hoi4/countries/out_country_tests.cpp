@@ -717,6 +717,29 @@ TEST(Outhoi4CountriesOutcountryTests, OverlordsAreOutputToCountryHistoryFile)  /
    EXPECT_THAT(country_file_stream.str(), testing::HasSubstr(expected));
 }
 
+TEST(Outhoi4CountriesOutcountryTests, FactionsAreOutputToCountryHistoryFile)  // NOLINT(cert-err58-cpp)
+{
+   create_directories("output/FactionsAreOutputToCountryHistoryFile/history/countries");
+
+   const hoi4::Country country({.tag = "LED", .faction_members = {"ONE", "TWO"}});
+   OutputCountryHistory("FactionsAreOutputToCountryHistoryFile", country, {});
+
+   std::ifstream country_file("output/FactionsAreOutputToCountryHistoryFile/history/countries/LED.txt");
+   ASSERT_TRUE(country_file.is_open());
+   std::stringstream country_file_stream;
+   country_file_stream << country_file.rdbuf();
+
+   EXPECT_THAT(country_file_stream.str(),
+       testing::HasSubstr("create_faction_from_template = {\n"
+                          "\ttemplate = faction_template_converter_alliance\n"
+                          "\tname = LED_alliance_faction\n"
+                          "}\n"
+                          "add_to_faction = LED\n"
+                          "add_to_faction = ONE\n"
+                          "add_to_faction = TWO\n"));
+}
+
+
 TEST(Outhoi4CountriesOutcountryTests, FascistOverlordsAreOutputToCountryHistoryFile)  // NOLINT(cert-err58-cpp)
 {
    create_directories("output/FascistOverlordsAreOutputToCountryHistoryFile/history/countries");

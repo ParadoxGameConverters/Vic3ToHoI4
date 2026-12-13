@@ -9,6 +9,7 @@
 #include "src/hoi4_world/characters/hoi4_character.h"
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
 #include "src/hoi4_world/countries/hoi4_countries_converter.h"
+#include "src/hoi4_world/diplomacy/hoi4_alliance_factions_converter.h"
 #include "src/hoi4_world/diplomacy/hoi4_war_converter.h"
 #include "src/hoi4_world/focus_trees/focus_tree_assembler.h"
 #include "src/hoi4_world/localizations/localizations_converter.h"
@@ -325,6 +326,10 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
    ProgressManager::AddProgress(5);
 
    ConvertWars(source_world.GetWars(), world_mapper.country_mapper, countries);
+   if (config.create_factions)
+   {
+      CreateAllianceFactions(source_world.GetAlliances(), great_powers, world_mapper.country_mapper, countries);
+   }
    ProgressManager::AddProgress(1);
 
    hoi4::Localizations localizations = ConvertLocalizations(source_world.GetLocalizations(),

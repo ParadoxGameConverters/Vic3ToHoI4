@@ -12,3 +12,7 @@ l_latin:
  DYNAMIC_RESOURCESTIP: "Ut opes a Victoria salvas convertas."
  DYNAMIC_RESOURCESNOTIP: "Bonae statica et historica."
  DYNAMIC_RESOURCESYESTIP: "Victoriae facultates tecta."
+ CREATE_FACTIONS: "Factiones ex societatibus"
+ CREATE_FACTIONSTIP: "Utrum magnae potentiae in Victoria sociae in factione HoI4 incipiant. Coniunctiones potentiae in ludo factiones fieri possunt."
+ CREATE_FACTIONSNOTIP: "Nullae factiones initio."
+ CREATE_FACTIONSYESTIP: "Magnae potentiae sociae ideologiis congruentibus in factione incipiunt."

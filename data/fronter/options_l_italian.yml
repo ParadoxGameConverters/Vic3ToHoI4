@@ -12,3 +12,7 @@ l_italian:
  DYNAMIC_RESOURCESTIP: "Se convertire le risorse dal salvataggio Victoria."
  DYNAMIC_RESOURCESNOTIP: "Risorse statiche e storiche."
  DYNAMIC_RESOURCESYESTIP: "Risorse dagli edifici Victoria."
+ CREATE_FACTIONS: "Fazioni dalle alleanze"
+ CREATE_FACTIONSTIP: "Se le grandi potenze alleate in Victoria iniziano in una fazione di HoI4. I blocchi di potere possono comunque diventare fazioni durante la partita."
+ CREATE_FACTIONSNOTIP: "Nessuna fazione all'inizio."
+ CREATE_FACTIONSYESTIP: "Le grandi potenze alleate con ideologie compatibili iniziano in una fazione."

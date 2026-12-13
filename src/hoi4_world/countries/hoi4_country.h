@@ -81,6 +81,7 @@ struct CountryOptions
    int convoys = 0;
    std::vector<TaskForce> task_forces;
    std::vector<War> wars;
+   std::set<std::string> faction_members;
 };
 
 
@@ -120,7 +121,8 @@ class Country
        units_(country_options.units),
        convoys_(country_options.convoys),
        task_forces_(country_options.task_forces),
-       wars_(country_options.wars)
+       wars_(country_options.wars),
+       faction_members_(std::move(country_options.faction_members))
    {
    }
 
@@ -156,6 +158,8 @@ class Country
    [[nodiscard]] const std::vector<TaskForce>& GetTaskForces() const { return task_forces_; }
    [[nodiscard]] const std::vector<Unit>& GetUnits() const { return units_; }
    [[nodiscard]] const std::vector<War>& GetWars() const { return wars_; }
+   // the other members of the faction this country leads at the start
+   [[nodiscard]] const std::set<std::string>& GetFactionMembers() const { return faction_members_; }
    [[nodiscard]] bool HasRole(const std::string& role) const { return role_names_.contains(role); }
    [[nodiscard]] const FocusTree& GetFocusTree() const { return focus_tree_; }
 
@@ -163,6 +167,7 @@ class Country
    void RemovePuppets(const std::set<std::string>& puppet_tags);
    void SetRoles(const std::set<std::string>& role_names) { role_names_ = role_names; }
    void SetFocusTree(const FocusTree& focus_tree) { focus_tree_ = focus_tree; }
+   void SetFactionMembers(const std::set<std::string>& faction_members) { faction_members_ = faction_members; }
 
    std::partial_ordering operator<=>(const Country&) const = default;
 
@@ -204,6 +209,7 @@ class Country
    int convoys_;
    std::vector<TaskForce> task_forces_;
    std::vector<War> wars_;
+   std::set<std::string> faction_members_;
    std::set<std::string> role_names_;
    FocusTree focus_tree_;
 };

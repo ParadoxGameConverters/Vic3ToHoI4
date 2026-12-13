@@ -816,7 +816,63 @@ commonItems::LocalizationDatabase ConvertIdeaLocalizations(const commonItems::Lo
    return idea_localizations;
 }
 
+
+
+// Names a faction after its leader, e.g. "British Alliance", for languages that put the noun first and those that
+// don't.
+commonItems::LocalizationBlock BuildFactionNameBlock(const std::string& key,
+    const commonItems::LocalizationBlock& adjective_block,
+    const std::map<std::string, std::string>& nouns)
+{
+   commonItems::LocalizationBlock name_block(key, adjective_block);
+   name_block.ModifyForEveryLanguage([&nouns](const std::string& adjective, const std::string& language) {
+      const auto noun_itr = nouns.find(language);
+      const std::string& noun = noun_itr != nouns.end() ? noun_itr->second : nouns.at("english");
+      if (language == "braz_por" || language == "french" || language == "spanish")
+      {
+         return fmt::format("{} {}", noun, adjective);
+      }
+      if (language == "japanese")
+      {
+         return fmt::format("{}{}", adjective, noun);
+      }
+      return fmt::format("{} {}", adjective, noun);
+   });
+   return name_block;
+}
+
+
+// <TAG>_alliance_faction, the name of the faction of allies a great power leads at the start.
+void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi4_countries,
+    commonItems::LocalizationDatabase& country_localizations)
+{
+   const std::map<std::string, std::string> alliance_nouns{
+       {"english", "Alliance"},
+       {"braz_por", "Aliança"},
+       {"french", "Alliance"},
+       {"german", "Allianz"},
+       {"japanese", "同盟"},
+       {"polish", "Sojusz"},
+       {"russian", "союз"},
+       {"spanish", "Alianza"},
+   };
+
+   for (const auto& [tag, country]: hoi4_countries)
+   {
+      const std::optional<commonItems::LocalizationBlock> adjective_block =
+          country_localizations.GetLocalizationBlock(fmt::format("{}_ADJ", tag));
+
+      if (!country.GetFactionMembers().empty() && adjective_block.has_value())
+      {
+         const std::string key = fmt::format("{}_alliance_faction", tag);
+         country_localizations.AddOrModifyLocalizationBlock(key,
+             BuildFactionNameBlock(key, *adjective_block, alliance_nouns));
+      }
+   }
+}
+
 }  // namespace
+
 
 
 hoi4::Localizations hoi4::ConvertLocalizations(const commonItems::LocalizationDatabase& vic3_localizations,
@@ -833,6 +889,7 @@ hoi4::Localizations hoi4::ConvertLocalizations(const commonItems::LocalizationDa
    Log(LogLevel::Info) << "\tConverting localizations";
    commonItems::LocalizationDatabase country_localizations =
        ConvertCountryLocalizations(vic3_localizations, country_mappings, vic3_countries, vic3_states);
+   ConvertFactionLocalizations(hoi4_countries, country_localizations);
    commonItems::LocalizationDatabase state_localizations =
        ConvertStateLocalizations(vic3_localizations, hoi4_state_names_to_vic3_state_names);
    commonItems::LocalizationDatabase victory_point_localizations =
