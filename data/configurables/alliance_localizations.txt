@@ -1,0 +1,42 @@
+# Names of the factions that great powers lead at the start, when the "Factions From Alliances" option is on.
+#
+# Each link is one kind of faction for leaders of one HoI4 ideology. For every faction the converter picks one link
+# of its leader's ideology (by the leader's tag, so the pick is the same in every conversion) and joins the leader's
+# adjective to the name, e.g. "British" + "Entente" = "British Entente".
+#
+# noun_first: languages where the name comes before the adjective ("Entente britannique").
+# no_space: languages where the adjective and the name are written together.
+# fallback_ideology: the links used for leaders whose ideology has no links of its own.
+# A language missing from a link uses the english name.
+
+noun_first = { braz_por french spanish }
+no_space = { japanese }
+fallback_ideology = neutrality
+
+# Democracies form alliances
+link = { ideology = democratic english = "Alliance" braz_por = "Aliança" french = "Alliance" german = "Allianz" japanese = "同盟" polish = "Sojusz" russian = "союз" spanish = "Alianza" }
+link = { ideology = democratic english = "Entente" braz_por = "Entente" french = "Entente" german = "Entente" japanese = "協商" polish = "Ententa" russian = "Антанта" spanish = "Entente" }
+link = { ideology = democratic english = "Accord" braz_por = "Acordo" french = "Accord" german = "Abkommen" japanese = "協定" polish = "Porozumienie" russian = "соглашение" spanish = "Acuerdo" }
+link = { ideology = democratic english = "Concord" braz_por = "Concórdia" french = "Concorde" german = "Eintracht" japanese = "協和" polish = "Zgoda" russian = "согласие" spanish = "Concordia" }
+link = { ideology = democratic english = "League" braz_por = "Liga" french = "Ligue" german = "Liga" japanese = "連盟" polish = "Liga" russian = "лига" spanish = "Liga" }
+
+# Communists form blocs
+link = { ideology = communism english = "Bloc" braz_por = "Bloco" french = "Bloc" german = "Block" japanese = "ブロック" polish = "Blok" russian = "блок" spanish = "Bloque" }
+link = { ideology = communism english = "Fraternal Union" braz_por = "União Fraterna" french = "Union fraternelle" german = "Bruderbund" japanese = "友好連合" polish = "Bratni Związek" russian = "братский союз" spanish = "Unión Fraternal" }
+link = { ideology = communism english = "Workers' Pact" braz_por = "Pacto Operário" french = "Pacte ouvrier" german = "Arbeiterpakt" japanese = "労働者協定" polish = "Pakt Robotniczy" russian = "рабочий пакт" spanish = "Pacto Obrero" }
+link = { ideology = communism english = "Socialist Commonwealth" braz_por = "Comunidade Socialista" french = "Communauté socialiste" german = "Sozialistische Gemeinschaft" japanese = "社会主義共同体" polish = "Wspólnota Socjalistyczna" russian = "социалистическое содружество" spanish = "Comunidad Socialista" }
+link = { ideology = communism english = "Red Front" braz_por = "Frente Vermelha" french = "Front rouge" german = "Rote Front" japanese = "赤色戦線" polish = "Czerwony Front" russian = "красный фронт" spanish = "Frente Rojo" }
+
+# Fascists form axes
+link = { ideology = fascism english = "Axis" braz_por = "Eixo" french = "Axe" german = "Achse" japanese = "枢軸" polish = "Oś" russian = "ось" spanish = "Eje" }
+link = { ideology = fascism english = "Steel Pact" braz_por = "Pacto de Aço" french = "Pacte d'acier" german = "Stahlpakt" japanese = "鋼鉄協定" polish = "Pakt Stalowy" russian = "стальной пакт" spanish = "Pacto de Acero" }
+link = { ideology = fascism english = "New Order" braz_por = "Nova Ordem" french = "Ordre nouveau" german = "Neuordnung" japanese = "新秩序" polish = "Nowy Ład" russian = "новый порядок" spanish = "Nuevo Orden" }
+link = { ideology = fascism english = "Anti-Comintern Pact" braz_por = "Pacto Anticomintern" french = "Pacte anti-Komintern" german = "Antikominternpakt" japanese = "防共協定" polish = "Pakt Antykominternowski" russian = "антикоминтерновский пакт" spanish = "Pacto Antikomintern" }
+link = { ideology = fascism english = "Iron League" braz_por = "Liga de Ferro" french = "Ligue de fer" german = "Eiserner Bund" japanese = "鉄の同盟" polish = "Żelazna Liga" russian = "железная лига" spanish = "Liga de Hierro" }
+
+# Monarchies, authoritarian and other regimes form coalitions
+link = { ideology = neutrality english = "Coalition" braz_por = "Coligação" french = "Coalition" german = "Koalition" japanese = "連合" polish = "Koalicja" russian = "коалиция" spanish = "Coalición" }
+link = { ideology = neutrality english = "Holy Alliance" braz_por = "Santa Aliança" french = "Sainte-Alliance" german = "Heilige Allianz" japanese = "神聖同盟" polish = "Święte Przymierze" russian = "священный союз" spanish = "Santa Alianza" }
+link = { ideology = neutrality english = "Concert" braz_por = "Concerto" french = "Concert" german = "Konzert" japanese = "協調" polish = "Koncert" russian = "концерт" spanish = "Concierto" }
+link = { ideology = neutrality english = "Compact" braz_por = "Pacto" french = "Pacte" german = "Pakt" japanese = "盟約" polish = "Pakt" russian = "пакт" spanish = "Pacto" }
+link = { ideology = neutrality english = "Union" braz_por = "União" french = "Union" german = "Union" japanese = "合同" polish = "Unia" russian = "уния" spanish = "Unión" }
