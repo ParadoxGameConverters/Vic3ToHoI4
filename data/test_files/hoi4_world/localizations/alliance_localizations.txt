@@ -1,7 +1,7 @@
 # a comment
 fallback_ideology = neutrality
 
-link = { ideology = democratic english = "$ADJ$ Alliance" french = "Alliance $ADJ$" japanese = "$ADJ$同盟" }
+link = { ideology = democratic english = "Allies" french = "Alliés" japanese = "連合国" }
 link = { ideology = democratic english = "Entente" }
 link = { ideology = fascism english = "Axis" french = "Axe" }
 link = { english = "No Ideology" }

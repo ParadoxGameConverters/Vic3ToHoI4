@@ -2,7 +2,8 @@
 
 
 
-std::optional<hoi4::FactionNames> hoi4::AllianceLocalizations::PickFactionNames(const Country& leader) const
+std::optional<hoi4::FactionNames> hoi4::AllianceLocalizations::PickFactionNames(const Country& leader,
+    const std::set<std::string>& used_names) const
 {
    auto ideology_itr = names_by_ideology_.find(leader.GetIdeology());
    if (ideology_itr == names_by_ideology_.end() || ideology_itr->second.empty())
@@ -20,34 +21,27 @@ std::optional<hoi4::FactionNames> hoi4::AllianceLocalizations::PickFactionNames(
       tag_sum += static_cast<unsigned char>(character);
    }
    const std::vector<FactionNames>& choices = ideology_itr->second;
+   for (size_t offset = 0; offset < choices.size(); ++offset)
+   {
+      const FactionNames& choice = choices.at((tag_sum + offset) % choices.size());
+      const auto english_itr = choice.find("english");
+      if (english_itr == choice.end() || !used_names.contains(english_itr->second))
+      {
+         return choice;
+      }
+   }
+
    return choices.at(tag_sum % choices.size());
 }
 
 
 commonItems::LocalizationBlock hoi4::AllianceLocalizations::BuildFactionNameBlock(const std::string& key,
-    const commonItems::LocalizationBlock& adjective_block,
-    const FactionNames& faction_names) const
+    const FactionNames& faction_names)
 {
-   commonItems::LocalizationBlock name_block(key, adjective_block);
-   name_block.ModifyForEveryLanguage([&faction_names](const std::string& adjective, const std::string& language) {
-      auto name_itr = faction_names.find(language);
-      if (name_itr == faction_names.end())
-      {
-         name_itr = faction_names.find("english");
-      }
-      if (name_itr == faction_names.end())
-      {
-         return adjective;
-      }
-
-      std::string name = name_itr->second;
-      static const std::string kAdjectivePlaceholder = "$ADJ$";
-      for (size_t position = name.find(kAdjectivePlaceholder); position != std::string::npos;
-           position = name.find(kAdjectivePlaceholder, position + adjective.size()))
-      {
-         name.replace(position, kAdjectivePlaceholder.size(), adjective);
-      }
-      return name;
-   });
+   commonItems::LocalizationBlock name_block(key, "english");
+   for (const auto& [language, name]: faction_names)
+   {
+      name_block.ModifyLocalization(language, name);
+   }
    return name_block;
 }

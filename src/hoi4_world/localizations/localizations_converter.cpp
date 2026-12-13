@@ -832,28 +832,28 @@ void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi
 
    const hoi4::AllianceLocalizations alliance_localizations =
        hoi4::ImportAllianceLocalizations("configurables/alliance_localizations.txt");
+   std::set<std::string> used_names;
    for (const auto& [tag, country]: hoi4_countries)
    {
       if (country.GetFactionMembers().empty())
       {
          continue;
       }
-      const std::optional<commonItems::LocalizationBlock> adjective_block =
-          country_localizations.GetLocalizationBlock(fmt::format("{}_ADJ", tag));
-      if (!adjective_block.has_value())
-      {
-         continue;
-      }
-      const std::optional<hoi4::FactionNames> faction_names = alliance_localizations.PickFactionNames(country);
+      const std::optional<hoi4::FactionNames> faction_names =
+          alliance_localizations.PickFactionNames(country, used_names);
       if (!faction_names.has_value())
       {
          Log(LogLevel::Warning) << fmt::format("No faction name for {} with ideology {}.", tag, country.GetIdeology());
          continue;
       }
+      if (const auto english_itr = faction_names->find("english"); english_itr != faction_names->end())
+      {
+         used_names.insert(english_itr->second);
+      }
 
       const std::string key = fmt::format("{}_alliance_faction", tag);
       country_localizations.AddOrModifyLocalizationBlock(key,
-          alliance_localizations.BuildFactionNameBlock(key, *adjective_block, *faction_names));
+          hoi4::AllianceLocalizations::BuildFactionNameBlock(key, *faction_names));
    }
 }
 

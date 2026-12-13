@@ -7,6 +7,7 @@
 
 #include <map>
 #include <optional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -17,7 +18,7 @@
 namespace hoi4
 {
 
-// The name of one kind of faction, by language. $ADJ$ in a name stands for the leader's adjective.
+// The name of one kind of faction, by language.
 using FactionNames = std::map<std::string, std::string>;
 
 
@@ -44,14 +45,15 @@ class AllianceLocalizations
    }
    [[nodiscard]] const std::string& GetFallbackIdeology() const { return fallback_ideology_; }
 
-   // Picks one kind of faction for the leader's ideology, or of the fallback ideology. The pick depends only on the
-   // leader's tag, so it is the same in every conversion.
-   [[nodiscard]] std::optional<FactionNames> PickFactionNames(const Country& leader) const;
+   // Picks one faction name for the leader's ideology, or of the fallback ideology. The pick depends only on the
+   // leader's tag, so it is the same in every conversion. Names whose english version is in used_names are skipped
+   // while unused ones remain, so factions don't share a name.
+   [[nodiscard]] std::optional<FactionNames> PickFactionNames(const Country& leader,
+       const std::set<std::string>& used_names) const;
 
-   // The faction name in every language of the adjective block, with $ADJ$ replaced by the leader's adjective.
-   [[nodiscard]] commonItems::LocalizationBlock BuildFactionNameBlock(const std::string& key,
-       const commonItems::LocalizationBlock& adjective_block,
-       const FactionNames& faction_names) const;
+   // The faction name in every language it has. Languages without one fall back to english.
+   [[nodiscard]] static commonItems::LocalizationBlock BuildFactionNameBlock(const std::string& key,
+       const FactionNames& faction_names);
 
    bool operator==(const AllianceLocalizations&) const = default;
 

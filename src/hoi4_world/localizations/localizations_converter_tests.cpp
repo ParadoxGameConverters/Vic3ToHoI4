@@ -548,7 +548,7 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesWithoutCu
 }
 
 
-TEST(Hoi4worldLocalizationsLocalizationsconverter, AllianceFactionsUseAdjective)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldLocalizationsLocalizationsconverter, AllianceFactionsGetFixedNames)  // NOLINT(cert-err58-cpp)
 {
    commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});
    commonItems::LocalizationBlock adjective_block("VIC_ADJ", "english");
@@ -577,8 +577,8 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, AllianceFactionsUseAdjective)
    const std::optional<commonItems::LocalizationBlock> faction_block =
        hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("HOI_alliance_faction");
    EXPECT_THAT(faction_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
-       testing::UnorderedElementsAre(testing::Pair("english", "Testy Union"),
-           testing::Pair("spanish", "Unión Pruebamente")));
+       testing::UnorderedElementsAre(testing::Pair("english", "Holy Alliance"),
+           testing::Pair("spanish", "Santa Alianza")));
    EXPECT_FALSE(hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("TWO_alliance_faction").has_value());
 }
 
@@ -617,8 +617,8 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, AllianceFactionNamesFollowLea
    EXPECT_THAT(country_localizations.GetLocalizationBlock("DEM_alliance_faction")
                    .value_or(commonItems::LocalizationBlock{"", ""})
                    .GetLocalizations(),
-       testing::UnorderedElementsAre(testing::Pair("english", "ONEish League"),
-           testing::Pair("spanish", "Liga ONEano")));
+       testing::UnorderedElementsAre(testing::Pair("english", "League of Free Nations"),
+           testing::Pair("spanish", "Liga de Naciones Libres")));
    EXPECT_THAT(country_localizations.GetLocalizationBlock("COM_alliance_faction")
                    .value_or(commonItems::LocalizationBlock{"", ""})
                    .GetLocalizations(),

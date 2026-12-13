@@ -2,10 +2,10 @@
 #
 # Each link is one kind of faction for leaders of one HoI4 ideology, in every language. For every faction the
 # converter picks one link of its leader's ideology (by the leader's tag, so the pick is the same in every
-# conversion).
+# conversion), skipping names that another faction already has.
 #
 # Names are fixed and stand on their own ("Allies", not "British Alliance"): the faction leader can change in game, and
-# the name cannot follow it. ($ADJ$ in a name would be replaced by the starting leader's adjective, but no name uses it.)
+# the name cannot follow it.
 # A language missing from a link uses the english name.
 # fallback_ideology: the links used for leaders whose ideology has no links of its own.
 
