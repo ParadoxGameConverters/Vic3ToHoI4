@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
+#include "src/hoi4_world/localizations/alliance_localizations_importer.h"
 #include "src/support/named_type.h"
 #include "src/vic3_world/characters/vic3_character.h"
 #include "src/vic3_world/countries/vic3_country.h"
@@ -816,7 +817,48 @@ commonItems::LocalizationDatabase ConvertIdeaLocalizations(const commonItems::Lo
    return idea_localizations;
 }
 
+
+
+// <TAG>_alliance_faction, the name of the faction of allies a great power leads at the start.
+void ConvertFactionLocalizations(const std::map<std::string, hoi4::Country>& hoi4_countries,
+    commonItems::LocalizationDatabase& country_localizations)
+{
+   if (std::ranges::none_of(hoi4_countries | std::views::values, [](const hoi4::Country& country) {
+          return !country.GetFactionMembers().empty();
+       }))
+   {
+      return;
+   }
+
+   const hoi4::AllianceLocalizations alliance_localizations =
+       hoi4::ImportAllianceLocalizations("configurables/alliance_localizations.txt");
+   std::set<std::string> used_names;
+   for (const auto& [tag, country]: hoi4_countries)
+   {
+      if (country.GetFactionMembers().empty())
+      {
+         continue;
+      }
+      const std::optional<hoi4::FactionNames> faction_names =
+          alliance_localizations.PickFactionNames(country, used_names);
+      if (!faction_names.has_value())
+      {
+         Log(LogLevel::Warning) << fmt::format("No faction name for {} with ideology {}.", tag, country.GetIdeology());
+         continue;
+      }
+      if (const auto english_itr = faction_names->find("english"); english_itr != faction_names->end())
+      {
+         used_names.insert(english_itr->second);
+      }
+
+      const std::string key = fmt::format("{}_alliance_faction", tag);
+      country_localizations.AddOrModifyLocalizationBlock(key,
+          hoi4::AllianceLocalizations::BuildFactionNameBlock(key, *faction_names));
+   }
+}
+
 }  // namespace
+
 
 
 hoi4::Localizations hoi4::ConvertLocalizations(const commonItems::LocalizationDatabase& vic3_localizations,
@@ -833,6 +875,7 @@ hoi4::Localizations hoi4::ConvertLocalizations(const commonItems::LocalizationDa
    Log(LogLevel::Info) << "\tConverting localizations";
    commonItems::LocalizationDatabase country_localizations =
        ConvertCountryLocalizations(vic3_localizations, country_mappings, vic3_countries, vic3_states);
+   ConvertFactionLocalizations(hoi4_countries, country_localizations);
    commonItems::LocalizationDatabase state_localizations =
        ConvertStateLocalizations(vic3_localizations, hoi4_state_names_to_vic3_state_names);
    commonItems::LocalizationDatabase victory_point_localizations =

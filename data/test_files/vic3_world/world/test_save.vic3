@@ -234,6 +234,41 @@ max=6743
 6="TAG"
 	}
 }
+treaty_manager={
+	database={
+10={
+	first_country=1
+	second_country=3
+}
+11={
+	first_country=3
+	second_country=9
+}
+12=none
+	}
+}
+treaty_article_manager={
+	database={
+20={
+	article="alliance"
+	treaty=10
+	source_country=4294967295
+	target_country=4294967295
+}
+21={
+	article="defensive_pact"
+	treaty=11
+	source_country=4294967295
+	target_country=4294967295
+}
+22={
+	article="money_transfer"
+	treaty=11
+	source_country=3
+	target_country=9
+}
+	}
+}
 pacts={
 	database={
 0={
