@@ -5,14 +5,9 @@
 #
 # Subject types not listed here become autonomy_puppet.
 #
-# vic3_subject_type = hoi4_autonomous_state
+# link = { hoi4 = hoi4_autonomous_state vic3 = vic3_subject_type vic3 = another_vic3_subject_type }
 
-crown_land = autonomy_integrated_puppet
-puppet = autonomy_puppet
-vassal = autonomy_puppet
-colony = autonomy_colony
-chartered_company = autonomy_colony
-dominion = autonomy_dominion
-personal_union = autonomy_dominion
-protectorate = autonomy_dominion
-tributary = autonomy_dominion
+link = { hoi4 = autonomy_integrated_puppet vic3 = crown_land }
+link = { hoi4 = autonomy_puppet vic3 = puppet vic3 = vassal }
+link = { hoi4 = autonomy_colony vic3 = colony vic3 = chartered_company }
+link = { hoi4 = autonomy_dominion vic3 = dominion vic3 = personal_union vic3 = protectorate vic3 = tributary }

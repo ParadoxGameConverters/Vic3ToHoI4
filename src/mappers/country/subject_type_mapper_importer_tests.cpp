@@ -14,6 +14,7 @@ TEST(MappersCountrySubjecttypemapperimporter, MappingsCanBeImported)  // NOLINT(
 
    EXPECT_EQ(subject_type_mapper.GetAutonomousState("crown_land"), "autonomy_integrated_puppet");
    EXPECT_EQ(subject_type_mapper.GetAutonomousState("dominion"), "autonomy_dominion");
+   EXPECT_EQ(subject_type_mapper.GetAutonomousState("personal_union"), "autonomy_dominion");
    EXPECT_EQ(subject_type_mapper.GetAutonomousState("puppet"), "autonomy_puppet");
 }
 
