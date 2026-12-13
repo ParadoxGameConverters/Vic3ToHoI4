@@ -11,6 +11,7 @@
 
 #include "src/hoi4_world/characters/hoi4_character_converter.h"
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
+#include "src/hoi4_world/countries/war_support_converter.h"
 #include "src/hoi4_world/military/ship_converter.hpp"
 #include "src/hoi4_world/military/task_force_template.h"
 #include "src/hoi4_world/states/hoi4_state.h"
@@ -1048,6 +1049,8 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
        .starting_research_slots = DetermineStartingResearchSlots(source_world, source_country),
        .units = units,
        .stability = ConvertStability(source_country),
+       .war_support =
+           ConvertWarSupport(source_country, ideology, source_world.GetInterestGroups(), source_world.GetCharacters()),
        .convoys = num_convoys,
        .task_forces = task_forces,
    });

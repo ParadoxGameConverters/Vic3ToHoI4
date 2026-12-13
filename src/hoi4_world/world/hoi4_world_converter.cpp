@@ -10,6 +10,7 @@
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
 #include "src/hoi4_world/countries/hoi4_countries_converter.h"
 #include "src/hoi4_world/countries/hoi4_country_colors.h"
+#include "src/hoi4_world/countries/war_support_converter.h"
 #include "src/hoi4_world/diplomacy/hoi4_war_converter.h"
 #include "src/hoi4_world/focus_trees/focus_tree_assembler.h"
 #include "src/hoi4_world/localizations/localizations_converter.h"
@@ -23,6 +24,7 @@
 #include "src/hoi4_world/roles/stories_creator.h"
 #include "src/hoi4_world/states/default_states_importer.h"
 #include "src/hoi4_world/states/hoi4_states_converter.h"
+#include "src/hoi4_world/states/homeland_cores.h"
 #include "src/hoi4_world/world/hoi4_world_framework_builder.h"
 #include "src/mappers/culture/culture_graphics_mapper_importer.h"
 #include "src/mappers/technology/tech_mappings_importer.h"
@@ -324,6 +326,8 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
        world_mapper.country_mapper,
        countries);
    LogVictoryPointData(states.states);
+   AddHomelandCores(countries, states.states);
+   AddRevanchism(countries, states.states);
    ProgressManager::AddProgress(5);
 
    ConvertWars(source_world.GetWars(), world_mapper.country_mapper, countries);
