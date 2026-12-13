@@ -15,6 +15,13 @@
 namespace hoi4
 {
 
+// True if the country's capital state is a homeland of one of its primary cultures.
+// states_by_id: state id -> state
+bool HasCapitalInOwnHomeland(const Country& country, const std::map<int, const State*>& states_by_id);
+
+// Total manpower of the states each country owns. Unowned states are ignored. Returns owner tag -> manpower.
+std::map<std::string, int> GetOwnedManpower(const std::vector<State>& states);
+
 // For each culture, the claimant is the country with that primary culture that owns the most manpower. Countries whose
 // capital is not in a homeland of their own primary cultures (colonial offshoots such as a British Raj with British
 // primary culture) are never claimants. Returns culture -> claimant tag.

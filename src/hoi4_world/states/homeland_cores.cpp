@@ -8,10 +8,7 @@
 
 
 
-namespace
-{
-
-bool HasCapitalInOwnHomeland(const hoi4::Country& country, const std::map<int, const hoi4::State*>& states_by_id)
+bool hoi4::HasCapitalInOwnHomeland(const Country& country, const std::map<int, const State*>& states_by_id)
 {
    const std::optional<int>& capital_state = country.GetCapitalState();
    if (!capital_state)
@@ -31,10 +28,10 @@ bool HasCapitalInOwnHomeland(const hoi4::Country& country, const std::map<int, c
 }
 
 
-std::map<std::string, int> GetOwnedManpower(const std::vector<hoi4::State>& states)
+std::map<std::string, int> hoi4::GetOwnedManpower(const std::vector<State>& states)
 {
    std::map<std::string, int> owned_manpower;
-   for (const hoi4::State& state: states)
+   for (const State& state: states)
    {
       if (state.GetOwner())
       {
@@ -43,8 +40,6 @@ std::map<std::string, int> GetOwnedManpower(const std::vector<hoi4::State>& stat
    }
    return owned_manpower;
 }
-
-}  // namespace
 
 
 

@@ -8,6 +8,67 @@
 namespace hoi4
 {
 
+TEST(Hoi4worldStatesHomelandcoresTests, CountryWithoutCapitalHasNoCapitalInOwnHomeland)  // NOLINT(cert-err58-cpp)
+{
+   const Country country({.tag = "ONE", .primary_cultures = {"culture_one"}});
+   const State state(1, {.owner = "ONE", .homelands = {"culture_one"}});
+
+   EXPECT_FALSE(HasCapitalInOwnHomeland(country, {{1, &state}}));
+}
+
+
+TEST(Hoi4worldStatesHomelandcoresTests, MissingCapitalStateIsNotInOwnHomeland)  // NOLINT(cert-err58-cpp)
+{
+   const Country country({.tag = "ONE", .capital_state = 2, .primary_cultures = {"culture_one"}});
+   const State state(1, {.owner = "ONE", .homelands = {"culture_one"}});
+
+   EXPECT_FALSE(HasCapitalInOwnHomeland(country, {{1, &state}}));
+}
+
+
+TEST(Hoi4worldStatesHomelandcoresTests, CapitalInHomelandOfPrimaryCultureIsInOwnHomeland)  // NOLINT(cert-err58-cpp)
+{
+   const Country country({.tag = "ONE", .capital_state = 1, .primary_cultures = {"culture_one", "culture_two"}});
+   const State state(1, {.owner = "ONE", .homelands = {"culture_two", "culture_three"}});
+
+   EXPECT_TRUE(HasCapitalInOwnHomeland(country, {{1, &state}}));
+}
+
+
+TEST(Hoi4worldStatesHomelandcoresTests,
+    CapitalOutsideHomelandsOfPrimaryCulturesIsNotInOwnHomeland)  // NOLINT(cert-err58-cpp)
+{
+   const Country country({.tag = "ONE", .capital_state = 1, .primary_cultures = {"culture_one"}});
+   const State state(1, {.owner = "ONE", .homelands = {"culture_two"}});
+
+   EXPECT_FALSE(HasCapitalInOwnHomeland(country, {{1, &state}}));
+}
+
+
+TEST(Hoi4worldStatesHomelandcoresTests, OwnedManpowerIsSummedPerOwner)  // NOLINT(cert-err58-cpp)
+{
+   const std::vector<State> states{
+       State(1, {.owner = "ONE", .manpower = 100}),
+       State(2, {.owner = "ONE", .manpower = 50}),
+       State(3, {.owner = "TWO", .manpower = 25}),
+   };
+
+   EXPECT_THAT(GetOwnedManpower(states),
+       testing::UnorderedElementsAre(testing::Pair("ONE", 150), testing::Pair("TWO", 25)));
+}
+
+
+TEST(Hoi4worldStatesHomelandcoresTests, UnownedStatesAreIgnoredInOwnedManpower)  // NOLINT(cert-err58-cpp)
+{
+   const std::vector<State> states{
+       State(1, {.owner = "ONE", .manpower = 100}),
+       State(2, {.manpower = 1000}),
+   };
+
+   EXPECT_THAT(GetOwnedManpower(states), testing::UnorderedElementsAre(testing::Pair("ONE", 100)));
+}
+
+
 TEST(Hoi4worldStatesHomelandcoresTests, NoClaimantsWithoutCountries)  // NOLINT(cert-err58-cpp)
 {
    const std::vector<State> states{
