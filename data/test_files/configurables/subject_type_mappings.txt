@@ -1,3 +1,4 @@
 link = { hoi4 = autonomy_integrated_puppet vic3 = crown_land }
 link = { hoi4 = autonomy_dominion vic3 = dominion vic3 = personal_union }
 link = { hoi4 = autonomy_colony }
+link = { hoi4 = autonomy_puppet vic3 = crown_land }
