@@ -43,6 +43,7 @@ TEST(Vic3WorldCountriesCountryImporter, DefaultsAreDefaulted)  // NOLINT(cert-er
    EXPECT_EQ(country.value_or(Country({})).GetHeadOfStateId(), 0);
    EXPECT_FALSE(country.value_or(Country({})).IsCivilWarCountry());
    EXPECT_EQ(country.value_or(Country({})).GetLegitimacy(), 0);
+   EXPECT_EQ(country.value_or(Country({})).GetPowerBloc(), std::nullopt);
 }
 
 
@@ -97,6 +98,33 @@ TEST(Vic3WorldCountriesCountryImporter, LongSentinelValueMapsToNegativeOne)  // 
    EXPECT_TRUE(country.has_value());
    EXPECT_EQ(country.value_or(Country({})).GetCapitalState(), std::optional<int>(-1));
    EXPECT_EQ(country.value_or(Country({})).GetHeadOfStateId(), -1);
+}
+
+
+TEST(Vic3WorldCountriesCountryImporter, PowerBlocCanBeImported)  // NOLINT(cert-err58-cpp)
+{
+   std::stringstream input;
+   input << "={\n";
+   input << "\tpower_bloc_as_core=16777220\n";
+   input << "\tpower_bloc_join_date=1921.6.19.12\n";
+   input << "}";
+   const auto country = CountryImporter{}.ImportCountry(42, input, {});
+
+   EXPECT_TRUE(country.has_value());
+   EXPECT_EQ(country.value_or(Country({})).GetPowerBloc(), std::optional<int>(16777220));
+}
+
+
+TEST(Vic3WorldCountriesCountryImporter, PowerBlocSentinelValueMeansNoPowerBloc)  // NOLINT(cert-err58-cpp)
+{
+   std::stringstream input;
+   input << "={\n";
+   input << "\tpower_bloc_as_core=4294967295\n";
+   input << "}";
+   const auto country = CountryImporter{}.ImportCountry(42, input, {});
+
+   EXPECT_TRUE(country.has_value());
+   EXPECT_EQ(country.value_or(Country({})).GetPowerBloc(), std::nullopt);
 }
 
 
