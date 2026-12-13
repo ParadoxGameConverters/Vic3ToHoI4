@@ -346,4 +346,20 @@ TEST(Vic3worldWorldVic3worldimporter, PactsBecomeSubjectsAndOverlords)  // NOLIN
 }
 
 
+TEST(Vic3worldWorldVic3worldimporter, AlliancesAndDefensivePactsAreImportedFromTreaties)  // NOLINT(cert-err58-cpp)
+{
+   const auto world = ImportWorld(
+       configuration::Configuration{
+           .vic3_directory = "test_files/vic3_world/world",
+           .vic3_steam_mod_path = "test_files/vic3_world/documents/mod",
+           .vic3_mod_path = "test_files/vic3_world/documents/mod",
+           .save_game = "test_files/vic3_world/world/test_save.vic3",
+       },
+       commonItems::ConverterVersion());
+
+   EXPECT_THAT(world.GetAlliances(), testing::ElementsAre(std::pair{1, 3}));
+   EXPECT_THAT(world.GetDefensivePacts(), testing::ElementsAre(std::pair{3, 9}));
+}
+
+
 }  // namespace vic3

@@ -46,6 +46,9 @@
 #include "src/vic3_world/states/vic3_state.h"
 #include "src/vic3_world/states/vic3_states_importer.h"
 #include "src/vic3_world/technology/vic3_technology_importer.h"
+#include "src/vic3_world/treaties/treaties_importer.h"
+#include "src/vic3_world/treaties/treaty_articles_importer.h"
+#include "src/vic3_world/treaties/treaty_partners.h"
 #include "src/vic3_world/wars/wars_importer.h"
 
 
@@ -538,6 +541,8 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    std::vector<CombatUnit> combat_units;
    std::map<int64_t, std::string> ship_versions;
    std::map<int64_t, std::vector<int64_t>> fleets_with_ship_versions;
+   std::map<int, Treaty> treaties;
+   std::map<int, TreatyArticle> treaty_articles;
 
    commonItems::parser save_parser;
    save_parser.registerKeyword("playthrough_id", [&world_options](std::istream& input_stream) {
@@ -603,6 +608,12 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    save_parser.registerKeyword("pacts", [&world_options](std::istream& input_stream) {
       world_options.pacts = ImportPacts(input_stream);
    });
+   save_parser.registerKeyword("treaty_manager", [&treaties](std::istream& input_stream) {
+      treaties = ImportTreaties(input_stream);
+   });
+   save_parser.registerKeyword("treaty_article_manager", [&treaty_articles](std::istream& input_stream) {
+      treaty_articles = ImportTreatyArticles(input_stream);
+   });
    save_parser.registerKeyword("diplomatic_plays", [&world_options](std::istream& input_stream) {
       world_options.wars = ImportWars(input_stream);
    });
@@ -647,6 +658,11 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
        world_options.countries);
    ProgressManager::AddProgress(1);
    ApplySubjectRelationships(world_options.pacts, world_options.countries);
+   world_options.alliances = FindTreatyPartners(treaties, treaty_articles, "alliance");
+   world_options.defensive_pacts = FindTreatyPartners(treaties, treaty_articles, "defensive_pact");
+   Log(LogLevel::Info) << fmt::format("\t{} alliances and {} defensive pacts imported",
+       world_options.alliances.size(),
+       world_options.defensive_pacts.size());
    ProgressManager::AddProgress(1);
    vic3::IdeologiesImporter ideologies_importer;
    world_options.ideologies = ideologies_importer.ImportIdeologies(mod_filesystem);
