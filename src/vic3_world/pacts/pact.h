@@ -26,6 +26,7 @@ static constexpr std::set<std::string>& GetSubjectPactTypes()
        "tributary",
        "chartered_company",
        "colony",
+       "crown_land",
    };
 
    return subject_pact_types;
