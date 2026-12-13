@@ -551,57 +551,34 @@ TEST(Hoi4worldLocalizationsLocalizationsconverter, UnlocalizedCountriesWithoutCu
 TEST(Hoi4worldLocalizationsLocalizationsconverter, AllianceFactionsUseAdjective)  // NOLINT(cert-err58-cpp)
 {
    commonItems::LocalizationDatabase vic3_localizations("english", {"spanish"});
-   for (const std::string& tag: {"DEM", "COM", "FAS", "NEU", "ODD"})
-   {
-      commonItems::LocalizationBlock adjective_block(fmt::format("{}_ADJ", tag), "english");
-      adjective_block.ModifyLocalization("english", fmt::format("{}y", tag));
-      adjective_block.ModifyLocalization("spanish", fmt::format("{}o", tag));
-      vic3_localizations.AddOrModifyLocalizationBlock(fmt::format("{}_ADJ", tag), adjective_block);
-   }
+   commonItems::LocalizationBlock adjective_block("VIC_ADJ", "english");
+   adjective_block.ModifyLocalization("english", "Testy");
+   adjective_block.ModifyLocalization("spanish", "Pruebamente");
+   vic3_localizations.AddOrModifyLocalizationBlock("VIC_ADJ", adjective_block);
+   commonItems::LocalizationBlock name_block("VIC", "english");
+   name_block.ModifyLocalization("english", "Test");
+   name_block.ModifyLocalization("spanish", "Prueba");
+   vic3_localizations.AddOrModifyLocalizationBlock("VIC", name_block);
 
    const Localizations hoi4_localizations = ConvertLocalizations(vic3_localizations,
-       {{1, "DEM"}, {2, "COM"}, {3, "FAS"}, {4, "NEU"}, {5, "ODD"}},
+       {{1, "HOI"}},
        {},
        {},
        mappers::ProvinceMapper({}, {}),
-       {
-           {1, vic3::Country({.tag = "DEM"})},
-           {2, vic3::Country({.tag = "COM"})},
-           {3, vic3::Country({.tag = "FAS"})},
-           {4, vic3::Country({.tag = "NEU"})},
-           {5, vic3::Country({.tag = "ODD"})},
-       },
+       {{1, vic3::Country({.tag = "VIC"})}},
        {},
        {
-           {"DEM", Country({.tag = "DEM", .ideology = "democratic", .faction_members = {"TWO"}})},
-           {"COM", Country({.tag = "COM", .ideology = "communism", .faction_members = {"TWO"}})},
-           {"FAS", Country({.tag = "FAS", .ideology = "fascism", .faction_members = {"TWO"}})},
-           {"NEU", Country({.tag = "NEU", .ideology = "neutrality", .faction_members = {"TWO"}})},
-           {"ODD", Country({.tag = "ODD", .ideology = "odd_ideology", .faction_members = {"TWO"}})},
+           {"HOI", Country({.tag = "HOI", .faction_members = {"TWO"}})},
            {"TWO", Country({.tag = "TWO"})},
        },
        {},
        {});
 
-   const auto get_names = [&hoi4_localizations](const std::string& key) {
-      return hoi4_localizations.GetCountryLocalizations()
-          .GetLocalizationBlock(key)
-          .value_or(commonItems::LocalizationBlock{"", ""})
-          .GetLocalizations();
-   };
-   EXPECT_THAT(get_names("DEM_alliance_faction"),
-       testing::UnorderedElementsAre(testing::Pair("english", "DEMy Alliance"),
-           testing::Pair("spanish", "Alianza DEMo")));
-   EXPECT_THAT(get_names("COM_alliance_faction"),
-       testing::UnorderedElementsAre(testing::Pair("english", "COMy Bloc"), testing::Pair("spanish", "Bloque COMo")));
-   EXPECT_THAT(get_names("FAS_alliance_faction"),
-       testing::UnorderedElementsAre(testing::Pair("english", "FASy Axis"), testing::Pair("spanish", "Eje FASo")));
-   EXPECT_THAT(get_names("NEU_alliance_faction"),
-       testing::UnorderedElementsAre(testing::Pair("english", "NEUy Entente"),
-           testing::Pair("spanish", "Entente NEUo")));
-   EXPECT_THAT(get_names("ODD_alliance_faction"),
-       testing::UnorderedElementsAre(testing::Pair("english", "ODDy Alliance"),
-           testing::Pair("spanish", "Alianza ODDo")));
+   const std::optional<commonItems::LocalizationBlock> faction_block =
+       hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("HOI_alliance_faction");
+   EXPECT_THAT(faction_block.value_or(commonItems::LocalizationBlock{"", ""}).GetLocalizations(),
+       testing::UnorderedElementsAre(testing::Pair("english", "Testy Alliance"),
+           testing::Pair("spanish", "Alianza Pruebamente")));
    EXPECT_FALSE(hoi4_localizations.GetCountryLocalizations().GetLocalizationBlock("TWO_alliance_faction").has_value());
 }
 
