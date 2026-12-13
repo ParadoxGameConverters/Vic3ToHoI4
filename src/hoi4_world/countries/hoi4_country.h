@@ -78,6 +78,7 @@ struct CountryOptions
    int starting_research_slots = 3;
    std::vector<Unit> units;
    float stability = 0.0F;
+   float war_support = 0.40F;
    int convoys = 0;
    std::vector<TaskForce> task_forces;
    std::vector<War> wars;
@@ -117,6 +118,7 @@ class Country
        overlord_(std::move(country_options.overlord)),
        starting_research_slots_(country_options.starting_research_slots),
        stability_(country_options.stability),
+       war_support_(country_options.war_support),
        units_(country_options.units),
        convoys_(country_options.convoys),
        task_forces_(country_options.task_forces),
@@ -152,7 +154,7 @@ class Country
    [[nodiscard]] const std::optional<std::string>& GetOverlord() const { return overlord_; }
    [[nodiscard]] int GetStartingResearchSlots() const { return starting_research_slots_; }
    [[nodiscard]] float GetStability() const { return stability_; }
-   [[nodiscard]] static float GetWarSupport() { return 0.60F; }
+   [[nodiscard]] float GetWarSupport() const { return war_support_; }
    [[nodiscard]] const std::vector<TaskForce>& GetTaskForces() const { return task_forces_; }
    [[nodiscard]] const std::vector<Unit>& GetUnits() const { return units_; }
    [[nodiscard]] const std::vector<War>& GetWars() const { return wars_; }
@@ -164,6 +166,7 @@ class Country
    void SetRoles(const std::set<std::string>& role_names) { role_names_ = role_names; }
    void SetFocusTree(const FocusTree& focus_tree) { focus_tree_ = focus_tree; }
    void SetColor(const commonItems::Color& color) { color_ = color; }
+   void SetWarSupport(float war_support) { war_support_ = war_support; }
 
    std::partial_ordering operator<=>(const Country&) const = default;
 
@@ -201,6 +204,7 @@ class Country
    std::optional<std::string> overlord_;
    int starting_research_slots_;
    float stability_ = 0.0F;
+   float war_support_ = 0.40F;
    std::vector<Unit> units_;
    int convoys_;
    std::vector<TaskForce> task_forces_;

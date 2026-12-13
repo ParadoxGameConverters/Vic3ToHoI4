@@ -46,6 +46,7 @@
 #include "src/vic3_world/states/vic3_state.h"
 #include "src/vic3_world/states/vic3_states_importer.h"
 #include "src/vic3_world/technology/vic3_technology_importer.h"
+#include "src/vic3_world/wars/war_support_importer.h"
 #include "src/vic3_world/wars/wars_importer.h"
 
 
@@ -234,6 +235,18 @@ void AssignIgsToCountries(std::map<int, vic3::Country>& countries, const std::ma
              ig.GetCountryId(),
              ig.GetType(),
              ig_id);
+      }
+   }
+}
+
+
+void AssignWarSupportToCountries(const std::map<int, float>& war_supports, std::map<int, vic3::Country>& countries)
+{
+   for (const auto& [country_number, war_support]: war_supports)
+   {
+      if (const auto country_itr = countries.find(country_number); country_itr != countries.end())
+      {
+         country_itr->second.SetWarSupport(war_support);
       }
    }
 }
@@ -533,6 +546,7 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    Log(LogLevel::Info) << "-> Processing Vic3 save.";
    const std::map<std::string, commonItems::Color> color_definitions = ImportCountryColorDefinitions(mod_filesystem);
    std::map<int, Culture> cultures;
+   std::map<int, float> war_supports;
    std::map<int, std::vector<int>> country_character_map;
    std::map<int64_t, MilitaryFormation> military_formations;
    std::vector<CombatUnit> combat_units;
@@ -606,6 +620,9 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    save_parser.registerKeyword("diplomatic_plays", [&world_options](std::istream& input_stream) {
       world_options.wars = ImportWars(input_stream);
    });
+   save_parser.registerKeyword("war_manager", [&war_supports](std::istream& input_stream) {
+      war_supports = ImportWarSupport(input_stream);
+   });
    save_parser.registerKeyword("ship_templates_manager", [&ship_versions](std::istream& input_stream) {
       ship_versions = ImportShipVersions(input_stream);
    });
@@ -637,6 +654,7 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    AssignHomeCountriesToExiledAgitators(country_tag_to_id_map, world_options.characters);
    ProgressManager::AddProgress(1);
    AssignIgsToCountries(world_options.countries, world_options.igs);
+   AssignWarSupportToCountries(war_supports, world_options.countries);
    ProgressManager::AddProgress(1);
    AssignCharactersToCountries(world_options.characters, country_character_map, world_options.countries);
    ProgressManager::AddProgress(1);

@@ -10,6 +10,7 @@
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
 #include "src/hoi4_world/countries/hoi4_countries_converter.h"
 #include "src/hoi4_world/countries/hoi4_country_colors.h"
+#include "src/hoi4_world/countries/war_support_converter.h"
 #include "src/hoi4_world/diplomacy/hoi4_war_converter.h"
 #include "src/hoi4_world/focus_trees/focus_tree_assembler.h"
 #include "src/hoi4_world/localizations/localizations_converter.h"
@@ -326,6 +327,7 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
        countries);
    LogVictoryPointData(states.states);
    AddHomelandCores(countries, states.states);
+   AddRevanchism(countries, states.states);
    ProgressManager::AddProgress(5);
 
    ConvertWars(source_world.GetWars(), world_mapper.country_mapper, countries);

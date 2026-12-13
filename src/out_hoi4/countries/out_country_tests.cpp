@@ -315,7 +315,7 @@ TEST(Outhoi4CountriesOutcountryTests, DefaultsAreSetInCountryHistoryFile)  // NO
    expected_one << "\tvolunteer_only\n";
    expected_one << "}\n";
    expected_one << "set_stability = 0\n";
-   expected_one << "set_war_support = 0.60\n";
+   expected_one << "set_war_support = 0.40\n";
    expected_one << "\n";
    expected_one << "# Starting tech\n";
    expected_one << "if = {\n";
@@ -424,7 +424,7 @@ TEST(Outhoi4CountriesOutcountryTests, IdeasAreOutputToCountryHistoryFile)  // NO
    expected_one << "\tvolunteer_only\n";
    expected_one << "}\n";
    expected_one << "set_stability = 0\n";
-   expected_one << "set_war_support = 0.60\n";
+   expected_one << "set_war_support = 0.40\n";
    expected_one << "\n";
    expected_one << "# Starting tech\n";
    expected_one << "if = {\n";
