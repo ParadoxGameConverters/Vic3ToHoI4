@@ -97,6 +97,7 @@ TEST(Vic3worldWorldVic3worldimporter, WorldCanBeImported)  // NOLINT(cert-err58-
                    .character_ids = {5},
                    .ig_ids = {3},
                    .overlord = 1,
+                   .subject_type = "puppet",
                    .navy_formations = {{5678,
                        MilitaryFormation{
                            .country = 3,
@@ -343,6 +344,8 @@ TEST(Vic3worldWorldVic3worldimporter, PactsBecomeSubjectsAndOverlords)  // NOLIN
    EXPECT_EQ(country_one.GetOverlord(), std::nullopt);
    EXPECT_EQ(country_three.GetPuppets().size(), 0);
    EXPECT_EQ(country_three.GetOverlord(), std::make_optional(1));
+   EXPECT_EQ(country_one.GetSubjectType(), std::nullopt);
+   EXPECT_EQ(country_three.GetSubjectType(), std::optional<std::string>("puppet"));
 }
 
 
