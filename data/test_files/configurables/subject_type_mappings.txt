@@ -1,0 +1,2 @@
+crown_land = autonomy_integrated_puppet
+dominion = autonomy_dominion

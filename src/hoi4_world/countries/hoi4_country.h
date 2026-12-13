@@ -75,6 +75,7 @@ struct CountryOptions
    std::optional<int64_t> monarch_idea_id;
    std::set<std::string> puppets;
    std::optional<std::string> overlord;
+   std::string autonomous_state = "autonomy_puppet";
    int starting_research_slots = 3;
    std::vector<Unit> units;
    float stability = 0.0F;
@@ -115,6 +116,7 @@ class Country
        monarch_idea_id_(country_options.monarch_idea_id),
        puppets_(std::move(country_options.puppets)),
        overlord_(std::move(country_options.overlord)),
+       autonomous_state_(std::move(country_options.autonomous_state)),
        starting_research_slots_(country_options.starting_research_slots),
        stability_(country_options.stability),
        units_(country_options.units),
@@ -150,6 +152,7 @@ class Country
    [[nodiscard]] const std::optional<int64_t>& GetMonarchIdeaIds() const { return monarch_idea_id_; }
    [[nodiscard]] const std::set<std::string>& GetPuppets() const { return puppets_; }
    [[nodiscard]] const std::optional<std::string>& GetOverlord() const { return overlord_; }
+   [[nodiscard]] const std::string& GetAutonomousState() const { return autonomous_state_; }
    [[nodiscard]] int GetStartingResearchSlots() const { return starting_research_slots_; }
    [[nodiscard]] float GetStability() const { return stability_; }
    [[nodiscard]] static float GetWarSupport() { return 0.60F; }
@@ -198,6 +201,7 @@ class Country
    std::optional<int64_t> monarch_idea_id_;
    std::set<std::string> puppets_;
    std::optional<std::string> overlord_;
+   std::string autonomous_state_;
    int starting_research_slots_;
    float stability_ = 0.0F;
    std::vector<Unit> units_;

@@ -1,0 +1,18 @@
+# Maps Vic3 subject types (the action of a subject pact) to HoI4 autonomous states.
+# Vic3 types with autonomy 1 map to the tighter HoI4 levels, types with autonomy 2 to the looser ones.
+# Types that do not join their overlord's wars in Vic3 (protectorate, tributary) map to dominion,
+# the only base level that can decline a call to war.
+#
+# Subject types not listed here become autonomy_puppet.
+#
+# vic3_subject_type = hoi4_autonomous_state
+
+crown_land = autonomy_integrated_puppet
+puppet = autonomy_puppet
+vassal = autonomy_puppet
+colony = autonomy_colony
+chartered_company = autonomy_colony
+dominion = autonomy_dominion
+personal_union = autonomy_dominion
+protectorate = autonomy_dominion
+tributary = autonomy_dominion

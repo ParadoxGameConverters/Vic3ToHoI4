@@ -408,6 +408,7 @@ void ApplySubjectRelationships(const std::map<int, vic3::Pact>& pacts, std::map<
          {
             overlord->second.AddPuppet(partners.second);
             subject->second.AddOverlord(partners.first);
+            subject->second.SetSubjectType(pact.GetAction());
             if (subject->second.GetColor() == commonItems::Color{})
             {
                subject->second.SetColor(overlord->second.GetColor());
