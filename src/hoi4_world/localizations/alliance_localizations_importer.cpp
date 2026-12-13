@@ -8,40 +8,57 @@
 
 
 
+namespace
+{
+
+struct FactionNameLink
+{
+   std::string ideology;
+   hoi4::FactionNames faction_names;
+};
+
+
+FactionNameLink ImportFactionNameLink(std::istream& link_stream)
+{
+   FactionNameLink link;
+
+   commonItems::parser link_parser;
+   link_parser.registerKeyword("ideology", [&link](std::istream& input_stream) {
+      link.ideology = commonItems::getString(input_stream);
+   });
+   link_parser.registerRegex(commonItems::catchallRegex,
+       [&link](const std::string& language, std::istream& input_stream) {
+          link.faction_names.emplace(language, commonItems::getString(input_stream));
+       });
+   link_parser.parseStream(link_stream);
+
+   return link;
+}
+
+}  // namespace
+
+
 hoi4::AllianceLocalizations hoi4::ImportAllianceLocalizations(const std::filesystem::path& alliance_localizations_file)
 {
    AllianceLocalizationsOptions options;
-   std::string ideology;
-   FactionNames faction_names;
-
-   commonItems::parser link_parser;
-   link_parser.registerKeyword("ideology", [&ideology](std::istream& input_stream) {
-      ideology = commonItems::getString(input_stream);
-   });
-   link_parser.registerRegex(commonItems::catchallRegex,
-       [&faction_names](const std::string& language, std::istream& input_stream) {
-          faction_names.emplace(language, commonItems::getString(input_stream));
-       });
 
    commonItems::parser file_parser;
    file_parser.registerKeyword("fallback_ideology", [&options](std::istream& input_stream) {
       options.fallback_ideology = commonItems::getString(input_stream);
    });
-   file_parser.registerKeyword("link", [&options, &link_parser, &ideology, &faction_names](std::istream& input_stream) {
-      ideology.clear();
-      faction_names.clear();
-      link_parser.parseStream(input_stream);
-      if (ideology.empty())
+   file_parser.registerKeyword("link", [&options](std::istream& input_stream) {
+      FactionNameLink link = ImportFactionNameLink(input_stream);
+      if (link.ideology.empty())
       {
          Log(LogLevel::Warning) << "A faction name in alliance localizations has no ideology.";
          return;
       }
-      if (faction_names.empty())
+      if (link.faction_names.empty())
       {
-         Log(LogLevel::Warning) << fmt::format("A faction name for {} has no localizations.", ideology);
+         Log(LogLevel::Warning) << fmt::format("A faction name for {} has no localizations.", link.ideology);
          return;
       }
-      options.names_by_ideology[ideology].push_back(faction_names);
+      options.names_by_ideology[link.ideology].push_back(std::move(link.faction_names));
    });
    file_parser.registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
 

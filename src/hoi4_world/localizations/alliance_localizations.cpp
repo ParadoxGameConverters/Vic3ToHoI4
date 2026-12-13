@@ -1,5 +1,7 @@
 #include "src/hoi4_world/localizations/alliance_localizations.h"
 
+#include <numeric>
+
 
 
 std::optional<hoi4::FactionNames> hoi4::AllianceLocalizations::PickFactionNames(const Country& leader,
@@ -15,11 +17,10 @@ std::optional<hoi4::FactionNames> hoi4::AllianceLocalizations::PickFactionNames(
       return std::nullopt;
    }
 
-   size_t tag_sum = 0;
-   for (const char character: leader.GetTag())
-   {
-      tag_sum += static_cast<unsigned char>(character);
-   }
+   const std::string& tag = leader.GetTag();
+   const size_t tag_sum = std::accumulate(tag.begin(), tag.end(), size_t{0}, [](size_t sum, char character) {
+      return sum + static_cast<unsigned char>(character);
+   });
    const std::vector<FactionNames>& choices = ideology_itr->second;
    for (size_t offset = 0; offset < choices.size(); ++offset)
    {
