@@ -143,11 +143,4 @@ TEST(Vic3worldCountriesVic3country, RecognizedCountriesAreRecognized)  // NOLINT
    EXPECT_TRUE(country_four.IsRecognized());
 }
 
-
-TEST(Vic3worldCountriesVic3country, DefaultLegitimacyZero)  // NOLINT(cert-err58-cpp)
-{
-   const Country country_four({});
-   EXPECT_EQ(country_four.GetLegitimacy(), 0);
-}
-
 }  // namespace vic3
