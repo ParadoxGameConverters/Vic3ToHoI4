@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <utility>
 
 
 
@@ -55,22 +56,22 @@ mappers::CultureVoicesMapper mappers::ImportCultureVoicesMapper(const std::files
            &link_cultures,
            &link_languages,
            &mapping_parser](std::istream& input_stream) {
-          link_voices.clear();
-          link_cultures.clear();
-          link_languages.clear();
           mapping_parser.parseStream(input_stream);
-          if (link_voices.empty())
+          const std::vector<std::string> voices = std::exchange(link_voices, {});
+          const std::vector<std::string> cultures = std::exchange(link_cultures, {});
+          const std::vector<std::string> languages = std::exchange(link_languages, {});
+          if (voices.empty())
           {
              return;
           }
 
-          for (const std::string& culture: link_cultures)
+          for (const std::string& culture: cultures)
           {
-             AddVoices(link_voices, cultures_to_voices[culture]);
+             AddVoices(voices, cultures_to_voices[culture]);
           }
-          for (const std::string& language: link_languages)
+          for (const std::string& language: languages)
           {
-             AddVoices(link_voices, languages_to_voices[language]);
+             AddVoices(voices, languages_to_voices[language]);
           }
           ++num_links;
        });
