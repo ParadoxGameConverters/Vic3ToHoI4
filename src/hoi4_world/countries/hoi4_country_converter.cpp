@@ -891,6 +891,7 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
     const std::vector<DivisionTemplate>& division_templates,
     const mappers::CultureGraphicsMapper& culture_graphics_mapper,
     const mappers::LeaderTypeMapper& leader_type_mapper,
+    const mappers::SubjectTypeMapper& subject_type_mapper,
     const mappers::CharacterTraitMapper& character_trait_mapper,
     const ShipConverter& ship_converter,
     const ConvoyDistributor& convoys,
@@ -996,9 +997,11 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
    }
 
    std::optional<std::string> overlord;
+   std::string autonomous_state = "autonomy_puppet";
    if (const std::optional<int>& source_overlord = source_country.GetOverlord(); source_overlord != std::nullopt)
    {
       overlord = country_mapper.GetHoiTag(*source_overlord);
+      autonomous_state = subject_type_mapper.GetAutonomousState(source_country.GetSubjectType().value_or(""));
    }
 
    const auto ideology_support = DetermineIdeologySupport(source_country.GetInterestGroupIds(),
@@ -1045,6 +1048,7 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
        .monarch_idea_id = monarch_id,
        .puppets = puppets,
        .overlord = overlord,
+       .autonomous_state = autonomous_state,
        .starting_research_slots = DetermineStartingResearchSlots(source_world, source_country),
        .units = units,
        .stability = ConvertStability(source_country),

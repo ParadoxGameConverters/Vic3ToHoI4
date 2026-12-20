@@ -14,6 +14,7 @@
 #include "src/hoi4_world/military/task_force_templates_builder.h"
 #include "src/mappers/character/character_trait_mapper_importer.h"
 #include "src/mappers/character/leader_type_mapper_importer.h"
+#include "src/mappers/country/subject_type_mapper_importer.h"
 #include "src/mappers/culture/culture_graphics_mapper_importer.h"
 #include "src/mappers/ideology/ideology_mapper.h"
 #include "src/mappers/ideology/ideology_mapper_importer.h"
@@ -86,6 +87,8 @@ std::map<std::string, Country> ConvertCountries(const vic3::World& source_world,
 
    const mappers::LeaderTypeMapper leader_type_mapper =
        mappers::ImportLeaderTypeMapper("configurables/leader_type_mappings.txt");
+   const mappers::SubjectTypeMapper subject_type_mapper =
+       mappers::ImportSubjectTypeMapper("configurables/subject_type_mappings.txt");
    const mappers::CharacterTraitMapper character_trait_mapper =
        mappers::ImportCharacterTraitMapper("configurables/character_traits.txt");
    ConvoyDistributor convoys = BuildConvoyDistributor("configurables/convoy_config.txt");
@@ -113,6 +116,7 @@ std::map<std::string, Country> ConvertCountries(const vic3::World& source_world,
           division_templates,
           world_mapper.culture_graphics_mapper,
           leader_type_mapper,
+          subject_type_mapper,
           character_trait_mapper,
           ship_converter,
           convoys,

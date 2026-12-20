@@ -14,7 +14,7 @@
 namespace vic3
 {
 
-// This could be expanded into a mapper between Vic3 pact types and HoI4 autonomous_states
+// The HoI4 autonomous state of each subject type is set in configurables/subject_type_mappings.txt
 static constexpr std::set<std::string>& GetSubjectPactTypes()
 {
    static std::set<std::string> subject_pact_types = {
@@ -26,6 +26,7 @@ static constexpr std::set<std::string>& GetSubjectPactTypes()
        "tributary",
        "chartered_company",
        "colony",
+       "crown_land",
    };
 
    return subject_pact_types;

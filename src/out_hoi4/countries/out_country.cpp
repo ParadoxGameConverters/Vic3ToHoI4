@@ -101,7 +101,8 @@ void OutputSpies(std::ostream& country_history,
 void OutputOverlord(std::ostream& output,
     std::string_view self_tag,
     std::string_view overlord_tag,
-    const std::string& government_ideology)
+    const std::string& government_ideology,
+    std::string_view autonomous_state)
 {
    output << fmt::format("{} = {{\n", overlord_tag);
    output << "\tif = {\n";
@@ -116,7 +117,7 @@ void OutputOverlord(std::ostream& output,
    }
    else
    {
-      output << "\t\t\tautonomous_state = autonomy_puppet\n";
+      output << fmt::format("\t\t\tautonomous_state = {}\n", autonomous_state);
       output << "\t\t\tfreedom_level = 0.4\n";
    }
    output << "\t\t}\n";
@@ -225,7 +226,7 @@ void out::OutputCountryHistory(const path& output_name,
 
    if (const auto& overlord = country.GetOverlord(); overlord != std::nullopt)
    {
-      OutputOverlord(country_history, tag, *overlord, country.GetIdeology());
+      OutputOverlord(country_history, tag, *overlord, country.GetIdeology(), country.GetAutonomousState());
    }
 
    OutputPolitics(country_history,

@@ -717,6 +717,43 @@ TEST(Outhoi4CountriesOutcountryTests, OverlordsAreOutputToCountryHistoryFile)  /
    EXPECT_THAT(country_file_stream.str(), testing::HasSubstr(expected));
 }
 
+TEST(Outhoi4CountriesOutcountryTests, AutonomousStatesAreOutputToCountryHistoryFile)  // NOLINT(cert-err58-cpp)
+{
+   create_directories("output/AutonomousStatesAreOutputToCountryHistoryFile/history/countries");
+
+   const hoi4::Country country({.tag = "BBB", .overlord = {"AAA"}, .autonomous_state = "autonomy_dominion"});
+   OutputCountryHistory("AutonomousStatesAreOutputToCountryHistoryFile", country, {});
+
+   const path bbb_path("output/AutonomousStatesAreOutputToCountryHistoryFile/history/countries/BBB.txt");
+   ASSERT_TRUE(commonItems::DoesFileExist(bbb_path));
+   std::ifstream country_file(bbb_path);
+   ASSERT_TRUE(country_file.is_open());
+   std::stringstream country_file_stream;
+   std::copy(std::istreambuf_iterator<char>(country_file),
+       std::istreambuf_iterator<char>(),
+       std::ostreambuf_iterator<char>(country_file_stream));
+   country_file.close();
+
+   const char* expected =
+       "AAA = {\n"
+       "\tif = {\n"
+       "\t\tlimit = {\n"
+       "\t\t\thas_dlc = \"Together for Victory\"\n"
+       "\t\t}\n"
+       "\t\tset_autonomy = {\n"
+       "\t\t\ttarget = BBB\n"
+       "\t\t\tautonomous_state = autonomy_dominion\n"
+       "\t\t\tfreedom_level = 0.4\n"
+       "\t\t}\n"
+       "\t}\n"
+       "\telse = {\n"
+       "\t\tpuppet = BBB\n"
+       "\t}\n"
+       "}\n";
+
+   EXPECT_THAT(country_file_stream.str(), testing::HasSubstr(expected));
+}
+
 TEST(Outhoi4CountriesOutcountryTests, FascistOverlordsAreOutputToCountryHistoryFile)  // NOLINT(cert-err58-cpp)
 {
    create_directories("output/FascistOverlordsAreOutputToCountryHistoryFile/history/countries");

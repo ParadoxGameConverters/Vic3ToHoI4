@@ -17,6 +17,7 @@
 #include "src/mappers/character/culture_queue.h"
 #include "src/mappers/character/leader_type_mapper.h"
 #include "src/mappers/country/country_mapper.h"
+#include "src/mappers/country/subject_type_mapper.h"
 #include "src/mappers/culture/culture_graphics_mapper.h"
 #include "src/mappers/ideology/ideology_mapper.h"
 #include "src/mappers/technology/tech_mapping.h"
@@ -46,6 +47,7 @@ std::optional<Country> ConvertCountry(const vic3::World& source_world,
     const std::vector<DivisionTemplate>& division_templates,
     const mappers::CultureGraphicsMapper& culture_graphics_mapper,
     const mappers::LeaderTypeMapper& leader_type_mapper,
+    const mappers::SubjectTypeMapper& subject_type_mapper,
     const mappers::CharacterTraitMapper& character_trait_mapper,
     const ShipConverter& ship_converter,
     const ConvoyDistributor& convoys,
