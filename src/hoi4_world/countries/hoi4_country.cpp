@@ -42,6 +42,7 @@ void PrintTo(const Country& country, std::ostream* os)
        << "Overlord              = " << country.overlord_.value_or("none") << "\n"
        << "Research slots        = " << country.starting_research_slots_ << "\n"
        << "Stability             = " << country.stability_ << "\n"
+       << "War support           = " << country.war_support_ << "\n"
        << "Convoys               = " << country.convoys_ << "\n"
        << "Units                 = " << country.units_.size() << "\n"
        << "Task forces           = " << country.task_forces_.size() << "\n"
