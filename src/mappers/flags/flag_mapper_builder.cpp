@@ -120,7 +120,7 @@ FlagMapper FlagMapperBuilder::Build(const commonItems::ModFilesystem& hoi4_mod_f
       {
          flags_to_use.push_back(base_flag->second);
       }
-      int ideology_flags = 0;
+      size_t ideology_flags = 0;
       for (const auto& ideology: kIdeologies)
       {
          if (const auto ideology_flag = flags.find(fmt::format("{}_{}", tag, ideology)); ideology_flag != flags.end())
@@ -129,7 +129,7 @@ FlagMapper FlagMapperBuilder::Build(const commonItems::ModFilesystem& hoi4_mod_f
             ++ideology_flags;
          }
       }
-      if (flags.contains(tag) || ideology_flags == static_cast<int>(kIdeologies.size()))
+      if (flags.contains(tag) || ideology_flags == kIdeologies.size())
       {
          available_flags.emplace(tag, flags_to_use);
       }

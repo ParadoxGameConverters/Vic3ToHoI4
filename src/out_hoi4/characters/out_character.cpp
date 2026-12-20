@@ -19,7 +19,7 @@ int GetAdmiralSkill(const hoi4::Admiral& admiral)
 {
    return 1 + ((admiral.attack + admiral.defense + admiral.maneuvering + admiral.coordination - 4) / 3);
 }
-const std::string& ValueOr(const std::string& str, const std::string& val)
+std::string ValueOr(const std::string& str, const std::string& val)
 {
    return str.empty() ? val : str;
 }
