@@ -1,0 +1,12 @@
+betwani = {
+	religion = catholic
+	ethnicities = {
+		1 = 
+	}
+}
+britannian = {
+	religion = protestant
+	ethnicities = {
+		1 = caucasian
+	}
+}

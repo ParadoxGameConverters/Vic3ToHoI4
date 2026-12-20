@@ -1,0 +1,6 @@
+ONE = {
+	color = { 1 1 1 }
+}
+TWO = {
+	color = { 2 2 2 }
+}
