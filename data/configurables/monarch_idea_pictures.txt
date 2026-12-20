@@ -1,0 +1,12 @@
+# Pictures for the national spirits of figurehead monarchs, by the country's graphical culture.
+# Each picture is a vanilla idea sprite without its GFX_idea_ prefix.
+# Countries whose graphical culture is not listed here use western_european_gfx.
+
+link = { graphical_culture = western_european_gfx male = generic_political_advisor_europe_2 female = generic_political_advisor_female_europe }
+link = { graphical_culture = eastern_european_gfx male = generic_political_advisor_europe_2 female = generic_political_advisor_female_europe }
+link = { graphical_culture = commonwealth_gfx male = generic_political_advisor_europe_2 female = generic_political_advisor_female_europe }
+link = { graphical_culture = sami_gfx male = generic_political_advisor_europe_2 female = generic_political_advisor_female_europe }
+link = { graphical_culture = asian_gfx male = generic_political_advisor_asia_1 female = generic_political_advisor_female_asia }
+link = { graphical_culture = middle_eastern_gfx male = generic_political_advisor_arab_1 female = generic_political_advisor_female_arab }
+link = { graphical_culture = african_gfx male = generic_political_advisor_african_1 female = generic_political_advisor_female_africa }
+link = { graphical_culture = southamerican_gfx male = generic_political_advisor_south_america_1 female = generic_political_advisor_female_south_america }

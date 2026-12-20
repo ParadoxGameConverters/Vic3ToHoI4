@@ -163,7 +163,10 @@ void OutputWorld(const path& output_name, const hoi4::World& world)
 {
    OutputCountries(output_name, world.GetCountries(), world.GetCharacters());
    OutputTagAliases(output_name, world.GetTagAliases());
-   OutputMonarchIdeas(output_name, world.GetCountries(), world.GetCharacters());
+   OutputMonarchIdeas(output_name,
+       world.GetCountries(),
+       world.GetCharacters(),
+       mappers::ImportMonarchIdeaPictures("configurables/monarch_idea_pictures.txt"));
    OutputStates(output_name, world.GetStates().states);
    OutputStrategicRegions(output_name, world.GetStrategicRegions());
    OutputBuildings(output_name, world.GetBuildings());
