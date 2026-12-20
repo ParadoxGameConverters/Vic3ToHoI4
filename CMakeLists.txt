@@ -572,6 +572,7 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/events/out_event_option_tests.cpp
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/flags/out_flags_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/focus_trees/out_focus_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/focus_trees/out_focus_tree_tests.cpp")
+set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/ideas/out_ideas_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/localizations/out_localizations_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/map/out_buildings_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/map/out_building_tests.cpp")
