@@ -4,6 +4,8 @@
 #include <external/commonItems/ParserHelpers.h>
 #include <external/commonItems/StringUtils.h>
 
+#include "src/support/database_entries.h"
+
 
 
 std::map<std::string, vic3::CultureDefinition> vic3::ImportCultureDefinitions(
@@ -103,9 +105,10 @@ std::map<std::string, vic3::CultureDefinition> vic3::ImportCultureDefinitions(
           ethnicities.clear();
 
           culture_definition_parser.parseStream(input_stream);
-          culture_definitions.emplace(culture_name,
+          AddDatabaseEntry(culture_definitions,
+              culture_name,
               vic3::CultureDefinition{{
-                  .name = culture_name,
+                  .name = ParseDatabaseKey(culture_name).name,
                   .name_list = name_list,
                   .religion = religion,
                   .traits = traits,

@@ -90,4 +90,17 @@ TEST(Vic3WorldCulturesCultureDefinitionsImporter, DefinitionsCanBeImported)  // 
            testing::Pair("welsh", three)));
 }
 
+TEST(Vic3WorldCulturesCultureDefinitionsImporter, PrefixedDefinitionsCanBeImported)  // NOLINT(cert-err58-cpp)
+{
+   const commonItems::ModFilesystem mod_filesystem(
+       "test_files/vic3_world/cultures/prefixed_definitions_can_be_imported/game",
+       {});
+   const auto culture_definitions = ImportCultureDefinitions(mod_filesystem);
+
+   EXPECT_THAT(culture_definitions,
+       testing::UnorderedElementsAre(
+           testing::Pair("north_german", CultureDefinition({.name = "north_german", .religion = "protestant"})),
+           testing::Pair("elsinorian", CultureDefinition({.name = "elsinorian", .religion = "norse_pagan"}))));
+}
+
 }  // namespace vic3
