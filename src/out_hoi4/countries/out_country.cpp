@@ -6,6 +6,7 @@
 #include <fstream>
 #include <ios>
 #include <string>
+#include <string_view>
 
 #include "src/out_hoi4/characters/out_character.h"
 #include "src/out_hoi4/diplomacy/out_war.h"
@@ -137,6 +138,42 @@ void OutputOverlord(std::ostream& output,
    output << "}\n";
 }
 
+
+// Power blocs become country flags for the power bloc story: identity_military_treaty_organization becomes
+// power_bloc_identity_military_treaty_organization, principle_defensive_cooperation_2 becomes
+// power_bloc_principle_defensive_cooperation_2.
+void OutputPowerBloc(std::ostream& output, const hoi4::Country& country)
+{
+   if (const std::optional<std::string>& leader = country.GetPowerBlocLeader(); leader.has_value())
+   {
+      output << fmt::format("set_country_flag = power_bloc_member_of_{}\n", *leader);
+   }
+
+   const std::optional<hoi4::PowerBloc>& power_bloc = country.GetPowerBloc();
+   if (!power_bloc.has_value())
+   {
+      return;
+   }
+   output << "set_country_flag = power_bloc_leader\n";
+   std::string_view identity = power_bloc->identity;
+   if (identity.starts_with("identity_"))
+   {
+      identity.remove_prefix(std::string_view("identity_").size());
+   }
+   if (!identity.empty())
+   {
+      output << fmt::format("set_country_flag = power_bloc_identity_{}\n", identity);
+   }
+   for (std::string_view principle: power_bloc->principles)
+   {
+      if (principle.starts_with("principle_"))
+      {
+         principle.remove_prefix(std::string_view("principle_").size());
+      }
+      output << fmt::format("set_country_flag = power_bloc_principle_{}\n", principle);
+   }
+}
+
 }  // namespace
 
 
@@ -222,6 +259,7 @@ void out::OutputCountryHistory(const path& output_name,
 
    OutputCharacterRecruitment(country_history, tag, country.GetLeaderIds());
    OutputSpies(country_history, country.GetSpyIds(), characters);
+   OutputPowerBloc(country_history, country);
 
    if (const auto& overlord = country.GetOverlord(); overlord != std::nullopt)
    {

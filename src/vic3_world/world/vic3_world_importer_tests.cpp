@@ -327,6 +327,29 @@ TEST(Vic3worldWorldVic3worldimporter, ModsInSaveAreLogged)  // NOLINT(cert-err58
 #endif
 }
 
+TEST(Vic3worldWorldVic3worldimporter, PowerBlocsAreImportedWithTheirMembers)  // NOLINT(cert-err58-cpp)
+{
+   const auto world = ImportWorld(
+       configuration::Configuration{
+           .vic3_directory = "test_files/vic3_world/world",
+           .vic3_steam_mod_path = "test_files/vic3_world/documents/mod",
+           .vic3_mod_path = "test_files/vic3_world/documents/mod",
+           .save_game = "test_files/vic3_world/world/power_blocs_test_save.vic3",
+       },
+       commonItems::ConverterVersion());
+
+   EXPECT_THAT(world.GetPowerBlocs(),
+       testing::UnorderedElementsAre(testing::Pair(0,
+           PowerBloc({
+               .name = "TEST_BLOC",
+               .identity = "identity_sovereign_empire",
+               .principles = {"principle_vassalization_3", "principle_defensive_cooperation_1"},
+               .leader = 1,
+               .members = {1},
+           }))));
+}
+
+
 TEST(Vic3worldWorldVic3worldimporter, PactsBecomeSubjectsAndOverlords)  // NOLINT(cert-err58-cpp)
 {
    const auto world = ImportWorld(

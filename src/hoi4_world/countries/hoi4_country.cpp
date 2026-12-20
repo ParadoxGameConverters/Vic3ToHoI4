@@ -41,6 +41,12 @@ void PrintTo(const Country& country, std::ostream* os)
        << "Monarch idea          = " << country.monarch_idea_id_.value_or(-1) << "\n"
        << "Monarch idea picture  = " << country.monarch_idea_picture_ << "\n"
        << "Overlord              = " << country.overlord_.value_or("none") << "\n"
+       << "Power bloc            = "
+       << (country.power_bloc_
+                  ? fmt::format("{} {{ {} }}", country.power_bloc_->name, fmt::join(country.power_bloc_->members, " "))
+                  : "none")
+       << "\n"
+       << "Power bloc leader     = " << country.power_bloc_leader_.value_or("none") << "\n"
        << "Research slots        = " << country.starting_research_slots_ << "\n"
        << "Stability             = " << country.stability_ << "\n"
        << "Convoys               = " << country.convoys_ << "\n"

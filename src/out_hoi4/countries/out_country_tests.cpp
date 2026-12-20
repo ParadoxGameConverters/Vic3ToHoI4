@@ -680,6 +680,44 @@ TEST(Outhoi4CountriesOutcountryTests, EquipmentVariantsAreOutput)  // NOLINT(cer
    EXPECT_THAT(country_file_stream.str(), testing::HasSubstr(expected_output));
 }
 
+TEST(Outhoi4CountriesOutcountryTests, PowerBlocsAreOutputAsFlagsToCountryHistoryFile)  // NOLINT(cert-err58-cpp)
+{
+   create_directories("output/PowerBlocsAreOutputAsFlagsToCountryHistoryFile/history/countries");
+
+   const hoi4::Country leader({
+       .tag = "LED",
+       .power_bloc =
+           hoi4::PowerBloc{
+               .name = "TEST_BLOC",
+               .identity = "identity_military_treaty_organization",
+               .principles = {"principle_defensive_cooperation_2", "principle_internal_trade_1"},
+               .members = {"MEM"},
+           },
+   });
+   const hoi4::Country member({.tag = "MEM", .power_bloc_leader = "LED"});
+   OutputCountryHistory("PowerBlocsAreOutputAsFlagsToCountryHistoryFile", leader, {});
+   OutputCountryHistory("PowerBlocsAreOutputAsFlagsToCountryHistoryFile", member, {});
+
+   std::ifstream leader_file("output/PowerBlocsAreOutputAsFlagsToCountryHistoryFile/history/countries/LED.txt");
+   ASSERT_TRUE(leader_file.is_open());
+   std::stringstream leader_stream;
+   leader_stream << leader_file.rdbuf();
+   std::ifstream member_file("output/PowerBlocsAreOutputAsFlagsToCountryHistoryFile/history/countries/MEM.txt");
+   ASSERT_TRUE(member_file.is_open());
+   std::stringstream member_stream;
+   member_stream << member_file.rdbuf();
+
+   EXPECT_THAT(leader_stream.str(),
+       testing::HasSubstr("set_country_flag = power_bloc_leader\n"
+                          "set_country_flag = power_bloc_identity_military_treaty_organization\n"
+                          "set_country_flag = power_bloc_principle_defensive_cooperation_2\n"
+                          "set_country_flag = power_bloc_principle_internal_trade_1\n"));
+   EXPECT_THAT(leader_stream.str(), testing::Not(testing::HasSubstr("power_bloc_member_of")));
+   EXPECT_THAT(member_stream.str(), testing::HasSubstr("set_country_flag = power_bloc_member_of_LED\n"));
+   EXPECT_THAT(member_stream.str(), testing::Not(testing::HasSubstr("power_bloc_leader")));
+}
+
+
 TEST(Outhoi4CountriesOutcountryTests, OverlordsAreOutputToCountryHistoryFile)  // NOLINT(cert-err58-cpp)
 {
    create_directories("output/OverlordsAreOutputToCountryHistoryFile/history/countries");
