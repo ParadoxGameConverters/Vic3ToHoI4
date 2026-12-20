@@ -6,6 +6,7 @@
 
 #include <map>
 #include <set>
+#include <utility>
 
 #include "src/vic3_world/buildings/buildings.h"
 #include "src/vic3_world/characters/vic3_character.h"
@@ -39,6 +40,8 @@ struct WorldOptions
    std::map<int, Character> characters;
    std::map<int, InterestGroup> igs;
    std::map<int, Pact> pacts;
+   std::set<std::pair<int, int>> alliances;
+   std::set<std::pair<int, int>> defensive_pacts;
    Ideologies ideologies;
    std::map<int, std::vector<Institution>> institutions;
    std::vector<War> wars;
@@ -62,6 +65,8 @@ class World
        characters_(std::move(world_options.characters)),
        igs_(std::move(world_options.igs)),
        pacts_(std::move(world_options.pacts)),
+       alliances_(std::move(world_options.alliances)),
+       defensive_pacts_(std::move(world_options.defensive_pacts)),
        ideologies_(std::move(world_options.ideologies)),
        institutions_(world_options.institutions),
        wars_(std::move(world_options.wars)),
@@ -87,6 +92,10 @@ class World
    [[nodiscard]] const std::map<int, Character>& GetCharacters() const { return characters_; }
    [[nodiscard]] const std::map<int, InterestGroup>& GetInterestGroups() const { return igs_; }
    [[nodiscard]] const std::map<int, Pact>& GetPacts() const { return pacts_; }
+   // pairs of allied countries, the lower country number first
+   [[nodiscard]] const std::set<std::pair<int, int>>& GetAlliances() const { return alliances_; }
+   // pairs of countries with a defensive pact, the lower country number first
+   [[nodiscard]] const std::set<std::pair<int, int>>& GetDefensivePacts() const { return defensive_pacts_; }
    [[nodiscard]] const Ideologies& GetIdeologies() const { return ideologies_; }
    [[nodiscard]] std::vector<Institution> GetInstitutions(int country_id) const
    {
@@ -113,6 +122,8 @@ class World
    std::map<int, Character> characters_;
    std::map<int, InterestGroup> igs_;
    std::map<int, Pact> pacts_;
+   std::set<std::pair<int, int>> alliances_;
+   std::set<std::pair<int, int>> defensive_pacts_;
    Ideologies ideologies_;
    std::map<int, std::vector<Institution>> institutions_;
    std::vector<War> wars_;

@@ -1,0 +1,7 @@
+fallback_ideology = neutrality
+
+link = { ideology = democratic english = "League of Free Nations" spanish = "Liga de Naciones Libres" }
+link = { ideology = democratic english = "Entente" spanish = "Entente" }
+link = { ideology = communism english = "Socialist Commonwealth" spanish = "Comunidad Socialista" }
+link = { ideology = fascism english = "Axis" spanish = "Eje" }
+link = { ideology = neutrality english = "Holy Alliance" spanish = "Santa Alianza" }
