@@ -5,7 +5,6 @@
 #include <fstream>
 #include <optional>
 #include <ranges>
-#include <string>
 
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
 
@@ -15,34 +14,9 @@ using std::filesystem::path;
 
 
 
-namespace
-{
-
-// HoI4 shows a question mark for an idea without a picture.
-std::optional<std::string> GetMonarchIdeaPicture(const std::string& graphical_culture,
-    bool is_female,
-    const mappers::MonarchIdeaPicturesMap& monarch_idea_pictures)
-{
-   auto pictures = monarch_idea_pictures.find(graphical_culture);
-   if (pictures == monarch_idea_pictures.end())
-   {
-      pictures = monarch_idea_pictures.find("western_european_gfx");
-   }
-   if (pictures == monarch_idea_pictures.end())
-   {
-      return std::nullopt;
-   }
-   return is_female ? pictures->second.female : pictures->second.male;
-}
-
-}  // namespace
-
-
-
 void out::OutputMonarchIdeas(const path& output_name,
     const std::map<std::string, hoi4::Country>& countries,
-    const std::map<int, hoi4::Character>& characters,
-    const mappers::MonarchIdeaPicturesMap& monarch_idea_pictures)
+    const std::map<int, hoi4::Character>& characters)
 {
    const path monarch_ideas_file_name = "output" / output_name / "common/ideas/_monarchs.txt";
    std::ofstream monarch_ideas(monarch_ideas_file_name);
@@ -82,10 +56,7 @@ void out::OutputMonarchIdeas(const path& output_name,
       monarch_ideas << "\n";
       monarch_ideas << "\t\t\tremoval_cost = -1\n";
       monarch_ideas << "\n";
-      if (const std::optional<std::string> picture = GetMonarchIdeaPicture(country.GetGraphicsBlock().graphical_culture,
-              monarch_itr->second.IsFemale(),
-              monarch_idea_pictures);
-          picture.has_value())
+      if (const std::optional<std::string>& picture = country.GetMonarchIdeaPicture(); picture.has_value())
       {
          monarch_ideas << fmt::format("\t\t\tpicture = {}\n", *picture);
          monarch_ideas << "\n";

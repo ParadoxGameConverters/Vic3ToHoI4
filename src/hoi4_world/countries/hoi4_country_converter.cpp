@@ -897,6 +897,7 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
     const std::vector<hoi4::TaskForceTemplate>& task_force_templates,
     std::map<int, hoi4::Character>& characters,
     std::map<std::string, mappers::CultureQueue>& culture_queues,
+    const mappers::MonarchIdeaPicturesMap& monarch_idea_pictures,
     bool debug)
 {
    const std::optional<std::string> tag = country_mapper.GetHoiTag(source_country.GetNumber());
@@ -964,18 +965,22 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
        ShouldHaveMonarchIdea(has_elections, source_country.GetActiveLaws()),
        characters,
        culture_queues);
+   mappers::GraphicsBlock graphics_block =
+       culture_graphics_mapper.MatchPrimaryCulturesToGraphics(source_country.GetPrimaryCultures(),
+           source_world.GetCultureDefinitions());
+
+   std::optional<std::string> monarch_idea_picture;
    if (monarch_id.has_value())
    {
       const auto& monarch_itr = characters.find(static_cast<int>(*monarch_id));
       if (monarch_itr != characters.end())
       {
          ideas.insert(GetMonarchIdeaName(*tag, monarch_itr->second));
+         monarch_idea_picture = mappers::GetMonarchIdeaPicture(monarch_idea_pictures,
+             graphics_block.graphical_culture,
+             monarch_itr->second.IsFemale());
       }
    }
-
-   mappers::GraphicsBlock graphics_block =
-       culture_graphics_mapper.MatchPrimaryCulturesToGraphics(source_country.GetPrimaryCultures(),
-           source_world.GetCultureDefinitions());
    NameList name_list = ConvertNameList(source_country.GetPrimaryCultures(),
        source_world.GetCultureDefinitions(),
        source_localizations,
@@ -1043,6 +1048,7 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
        .character_ids = character_ids,
        .spy_ids = spy_ids,
        .monarch_idea_id = monarch_id,
+       .monarch_idea_picture = monarch_idea_picture,
        .puppets = puppets,
        .overlord = overlord,
        .starting_research_slots = DetermineStartingResearchSlots(source_world, source_country),

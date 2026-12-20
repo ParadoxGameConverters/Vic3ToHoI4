@@ -38,3 +38,21 @@ mappers::MonarchIdeaPicturesMap mappers::ImportMonarchIdeaPictures(const std::fi
 
    return pictures;
 }
+
+
+
+std::optional<std::string> mappers::GetMonarchIdeaPicture(const MonarchIdeaPicturesMap& monarch_idea_pictures,
+    const std::string& graphical_culture,
+    bool is_female)
+{
+   auto pictures = monarch_idea_pictures.find(graphical_culture);
+   if (pictures == monarch_idea_pictures.end())
+   {
+      pictures = monarch_idea_pictures.find("western_european_gfx");
+   }
+   if (pictures == monarch_idea_pictures.end())
+   {
+      return std::nullopt;
+   }
+   return is_female ? pictures->second.female : pictures->second.male;
+}

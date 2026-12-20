@@ -13,23 +13,22 @@
 namespace out
 {
 
-TEST(Outhoi4IdeasOutideas, MonarchIdeasGetPicturesForTheirGraphicalCulture)  // NOLINT(cert-err58-cpp)
+TEST(Outhoi4IdeasOutideas, MonarchIdeasAreOutputWithTheirPictures)  // NOLINT(cert-err58-cpp)
 {
    std::filesystem::create_directories("output/MonarchIdeasGetPictures/common/ideas");
 
    OutputMonarchIdeas("MonarchIdeasGetPictures",
        {
-           {"ONE", hoi4::Country({.tag = "ONE", .monarch_idea_id = 1})},
+           {"ONE", hoi4::Country({.tag = "ONE", .monarch_idea_id = 1, .monarch_idea_picture = "male_europe"})},
            {"TWO",
                hoi4::Country({
                    .tag = "TWO",
-                   .graphics_block = {.graphical_culture = "african_gfx"},
                    .monarch_idea_id = 2,
+                   .monarch_idea_picture = "female_africa",
                })},
            {"THR",
                hoi4::Country({
                    .tag = "THR",
-                   .graphics_block = {.graphical_culture = "asian_gfx"},
                    .monarch_idea_id = 3,
                })},
            {"FOU", hoi4::Country({.tag = "FOU"})},
@@ -38,10 +37,6 @@ TEST(Outhoi4IdeasOutideas, MonarchIdeasGetPicturesForTheirGraphicalCulture)  // 
            {1, hoi4::Character({.id = 1, .first_name = "King", .last_name = "One"})},
            {2, hoi4::Character({.id = 2, .first_name = "Queen", .last_name = "Two", .is_female = true})},
            {3, hoi4::Character({.id = 3, .first_name = "King", .last_name = "Three"})},
-       },
-       {
-           {"western_european_gfx", {.male = "male_europe", .female = "female_europe"}},
-           {"african_gfx", {.male = "male_africa", .female = "female_africa"}},
        });
 
    std::ifstream ideas_file("output/MonarchIdeasGetPictures/common/ideas/_monarchs.txt");
@@ -82,8 +77,6 @@ TEST(Outhoi4IdeasOutideas, MonarchIdeasGetPicturesForTheirGraphicalCulture)  // 
        "\t\t\t}\n"
        "\n"
        "\t\t\tremoval_cost = -1\n"
-       "\n"
-       "\t\t\tpicture = male_europe\n"
        "\n"
        "\t\t\ttraits = { popular_figurehead }\n"
        "\t\t}\n"
