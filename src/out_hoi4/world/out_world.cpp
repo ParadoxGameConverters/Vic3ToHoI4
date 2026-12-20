@@ -20,6 +20,7 @@
 #include "src/out_hoi4/map/out_supply_nodes.h"
 #include "src/out_hoi4/names/out_names.h"
 #include "src/out_hoi4/portraits/out_portraits.h"
+#include "src/out_hoi4/sounds/out_sound_effects.h"
 #include "src/out_hoi4/states/out_states.h"
 #include "src/support/date_fmt.h"
 
@@ -172,6 +173,7 @@ void OutputWorld(const path& output_name, const hoi4::World& world)
    OutputLocalizations(output_name, world.GetLocalizations());
    OutputNames(output_name, world.GetCountries());
    OutputPortraits(output_name, world.GetCountries());
+   OutputSoundEffects(output_name, world.GetSoundEffects());
    OutputDecisionsCategories(output_name, world.GetDecisionsCategories());
    OutputDecisions(output_name, world.GetDecisionsInCategories());
    OutputEvents(output_name, world.GetEvents());
