@@ -750,6 +750,85 @@ TEST(Hoi4worldStatesHoi4statesconverter, RunsOfProvincesInNoVic3StateFillInFromT
 }
 
 
+TEST(Hoi4worldStatesHoi4statesconverter,
+    IslandsInNoVic3StateJoinTheStateOfTheNearestProvince)  // NOLINT(cert-err58-cpp)
+{
+   std::stringstream log;
+   std::streambuf* cout_buffer = std::cout.rdbuf();
+   std::cout.rdbuf(log.rdbuf());
+
+   // Vic3 province 2 (Hoi4 province 20) is an unowned island: it is in no Vic3 state and has no land neighbors.
+   vic3::WorldBuilder world =
+       vic3::WorldBuilder::CreateNullWorld().AddTestStates({{1}, {3}}).AddTestStateRegions({{1, 2}, {3}});
+   mappers::WorldMapperBuilder world_mapper =
+       std::move(mappers::WorldMapperBuilder::CreateNullMapper().AddTestProvinces(3));
+   world_mapper.CopyToVicWorld(world);
+   hoi4::WorldFrameworkBuilder world_framework =
+       WorldFrameworkBuilder::CreateNullWorldFramework().AddTestLandProvinces(3);
+   const maps::MapData map_data({
+       .the_province_points =
+           {
+               {"10", maps::ProvincePoints({{.x = 0, .y = 0}})},
+               {"20", maps::ProvincePoints({{.x = 90, .y = 0}})},
+               {"30", maps::ProvincePoints({{.x = 100, .y = 0}})},
+           },
+       .province_definitions = world_framework.CopyProvinceDefinitions(),
+   });
+   const auto hoi4_states = ConvertStates(world.Build(), world_mapper.Build(), world_framework.Build(), {}, map_data);
+
+   std::cout.rdbuf(cout_buffer);
+
+   // The island joins Vic3 state 2, then becomes a HoI4 state of its own because it is not connected to province 30.
+   EXPECT_THAT(log.str(),
+       testing::HasSubstr("Hoi4 province 20 had no Vic3 state or placed neighbors, placed it with Vic3 state 2."));
+   EXPECT_THAT(hoi4_states.states,
+       testing::ElementsAre(State(1, {.provinces = {10}}),
+           State(2, {.provinces = {20}}),
+           State(3, {.provinces = {30}})));
+}
+
+
+TEST(Hoi4worldStatesHoi4statesconverter,
+    IslandsInNoVic3StateJoinTheStateOfProvincesSharingTheirVic3Provinces)  // NOLINT(cert-err58-cpp)
+{
+   std::stringstream log;
+   std::streambuf* cout_buffer = std::cout.rdbuf();
+   std::cout.rdbuf(log.rdbuf());
+
+   // Vic3 province 2 is unowned and maps to Hoi4 provinces 20 and 30. Province 20 borders province 10 in Vic3 state 1,
+   // province 30 is an island closer to province 40 in Vic3 state 2.
+   vic3::WorldBuilder world =
+       vic3::WorldBuilder::CreateNullWorld().AddTestStates({{1}, {4}}).AddTestStateRegions({{1, 2}, {4}});
+   mappers::WorldMapperBuilder world_mapper = std::move(mappers::WorldMapperBuilder::CreateNullMapper()
+                                                            .AddProvinces({{"x000001", 10}, {"x000004", 40}})
+                                                            .AddProvinceLink({"x000002"}, {20, 30}));
+   world_mapper.CopyToVicWorld(world);
+   hoi4::WorldFrameworkBuilder world_framework =
+       WorldFrameworkBuilder::CreateNullWorldFramework().AddTestLandProvinces(4);
+   const maps::MapData map_data({
+       .province_neighbors =
+           {
+               {"10", {"20"}},
+               {"20", {"10"}},
+           },
+       .the_province_points =
+           {
+               {"10", maps::ProvincePoints({{.x = 0, .y = 0}})},
+               {"20", maps::ProvincePoints({{.x = 10, .y = 0}})},
+               {"30", maps::ProvincePoints({{.x = 95, .y = 0}})},
+               {"40", maps::ProvincePoints({{.x = 100, .y = 0}})},
+           },
+       .province_definitions = world_framework.CopyProvinceDefinitions(),
+   });
+   const auto hoi4_states = ConvertStates(world.Build(), world_mapper.Build(), world_framework.Build(), {}, map_data);
+
+   std::cout.rdbuf(cout_buffer);
+
+   EXPECT_THAT(log.str(),
+       testing::HasSubstr("Hoi4 province 30 had no Vic3 state or placed neighbors, placed it with Vic3 state 1."));
+}
+
+
 TEST(Hoi4worldStatesHoi4statesconverter, IsolatedProvincesInNoVic3StateAreLogged)  // NOLINT(cert-err58-cpp)
 {
    std::stringstream log;
