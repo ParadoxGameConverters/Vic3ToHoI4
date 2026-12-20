@@ -102,6 +102,21 @@ WorldMapperBuilder& WorldMapperBuilder::AddTestProvinces(int count)
    return *this;
 }
 
+WorldMapperBuilder& WorldMapperBuilder::AddProvinceLink(const std::vector<std::string>& vic3_provinces,
+    const std::vector<int>& hoi4_provinces)
+{
+   for (const std::string& vic3_province: vic3_provinces)
+   {
+      this->vic_hoi_province_mappings_.emplace(vic3_province, hoi4_provinces);
+   }
+   for (const int hoi4_province: hoi4_provinces)
+   {
+      this->hoi_vic_province_mappings_.emplace(hoi4_province, vic3_provinces);
+   }
+
+   return *this;
+}
+
 WorldMapperBuilder& WorldMapperBuilder::AddTechs(const std::vector<mappers::TechMapping>& techs)
 {
    for (const auto& tech: techs)

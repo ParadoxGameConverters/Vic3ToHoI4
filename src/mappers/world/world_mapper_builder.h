@@ -55,6 +55,12 @@ class WorldMapperBuilder
    /// </summary>
    WorldMapperBuilder& AddTestProvinces(int count);
    /// <summary>
+   /// Add a many-to-many link: every vic3 province maps to all the hoi4 provinces and every hoi4 province to all the
+   /// vic3 provinces.
+   /// </summary>
+   WorldMapperBuilder& AddProvinceLink(const std::vector<std::string>& vic3_provinces,
+       const std::vector<int>& hoi4_provinces);
+   /// <summary>
    /// Sets tech manager to the default tech manager, since we don't usually change this.
    /// </summary>
    WorldMapperBuilder& DefaultTechMapper();
