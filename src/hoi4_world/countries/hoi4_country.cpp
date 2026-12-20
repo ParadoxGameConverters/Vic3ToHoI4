@@ -39,6 +39,7 @@ void PrintTo(const Country& country, std::ostream* os)
        << "Trade                 = " << country.trade_law_ << "\n"
        << "Military              = " << country.military_law_ << "\n"
        << "Monarch idea          = " << country.monarch_idea_id_.value_or(-1) << "\n"
+       << "Monarch idea picture  = " << country.monarch_idea_picture_ << "\n"
        << "Overlord              = " << country.overlord_.value_or("none") << "\n"
        << "Research slots        = " << country.starting_research_slots_ << "\n"
        << "Stability             = " << country.stability_ << "\n"

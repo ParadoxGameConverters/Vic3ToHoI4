@@ -16,6 +16,7 @@
 #include "src/mappers/character/character_trait_mapper.h"
 #include "src/mappers/character/culture_queue.h"
 #include "src/mappers/character/leader_type_mapper.h"
+#include "src/mappers/character/monarch_idea_pictures_importer.h"
 #include "src/mappers/country/country_mapper.h"
 #include "src/mappers/culture/culture_graphics_mapper.h"
 #include "src/mappers/ideology/ideology_mapper.h"
@@ -52,6 +53,7 @@ std::optional<Country> ConvertCountry(const vic3::World& source_world,
     const std::vector<hoi4::TaskForceTemplate>& task_force_templates,
     std::map<int, Character>& characters,
     std::map<std::string, mappers::CultureQueue>& culture_queues,
+    const mappers::MonarchIdeaPicturesMap& monarch_idea_pictures = {},
     bool debug = false);
 
 }  // namespace hoi4

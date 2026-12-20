@@ -55,6 +55,8 @@ void out::OutputMonarchIdeas(const path& output_name,
       monarch_ideas << "\n";
       monarch_ideas << "\t\t\tremoval_cost = -1\n";
       monarch_ideas << "\n";
+      monarch_ideas << fmt::format("\t\t\tpicture = {}\n", country.GetMonarchIdeaPicture());
+      monarch_ideas << "\n";
       monarch_ideas << "\t\t\ttraits = { popular_figurehead }\n";
       monarch_ideas << "\t\t}\n";
    }

@@ -750,8 +750,7 @@ TEST(Hoi4worldStatesHoi4statesconverter, RunsOfProvincesInNoVic3StateFillInFromT
 }
 
 
-TEST(Hoi4worldStatesHoi4statesconverter,
-    IslandsInNoVic3StateJoinTheStateOfTheNearestProvince)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldStatesHoi4statesconverter, UnownedIslandsJoinTheNearestState)  // NOLINT(cert-err58-cpp)
 {
    std::stringstream log;
    std::streambuf* cout_buffer = std::cout.rdbuf();
@@ -788,8 +787,7 @@ TEST(Hoi4worldStatesHoi4statesconverter,
 }
 
 
-TEST(Hoi4worldStatesHoi4statesconverter,
-    IslandsInNoVic3StateJoinTheStateOfProvincesSharingTheirVic3Provinces)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldStatesHoi4statesconverter, UnownedIslandsJoinTheirMappingSiblings)  // NOLINT(cert-err58-cpp)
 {
    std::stringstream log;
    std::streambuf* cout_buffer = std::cout.rdbuf();

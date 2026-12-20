@@ -1,0 +1,2 @@
+link = { graphical_culture = western_european_gfx male = male_europe female = female_europe }
+link = { graphical_culture = african_gfx male = male_africa female = female_africa }

@@ -14,6 +14,7 @@
 #include "src/hoi4_world/military/task_force_templates_builder.h"
 #include "src/mappers/character/character_trait_mapper_importer.h"
 #include "src/mappers/character/leader_type_mapper_importer.h"
+#include "src/mappers/character/monarch_idea_pictures_importer.h"
 #include "src/mappers/culture/culture_graphics_mapper_importer.h"
 #include "src/mappers/ideology/ideology_mapper.h"
 #include "src/mappers/ideology/ideology_mapper_importer.h"
@@ -88,6 +89,8 @@ std::map<std::string, Country> ConvertCountries(const vic3::World& source_world,
        mappers::ImportLeaderTypeMapper("configurables/leader_type_mappings.txt");
    const mappers::CharacterTraitMapper character_trait_mapper =
        mappers::ImportCharacterTraitMapper("configurables/character_traits.txt");
+   const mappers::MonarchIdeaPicturesMap monarch_idea_pictures =
+       mappers::ImportMonarchIdeaPictures("configurables/monarch_idea_pictures.txt");
    ConvoyDistributor convoys = BuildConvoyDistributor("configurables/convoy_config.txt");
    convoys.CalculateStateWeights(source_world);
 
@@ -119,6 +122,7 @@ std::map<std::string, Country> ConvertCountries(const vic3::World& source_world,
           task_force_templates,
           characters,
           culture_queues,
+          monarch_idea_pictures,
           debug);
       if (new_country.has_value())
       {
