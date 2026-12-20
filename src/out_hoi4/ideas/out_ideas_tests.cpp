@@ -30,6 +30,7 @@ TEST(Outhoi4IdeasOutideas, MonarchIdeasAreOutputWithTheirPictures)  // NOLINT(ce
                hoi4::Country({
                    .tag = "THR",
                    .monarch_idea_id = 3,
+                   .monarch_idea_picture = "male_asia",
                })},
            {"FOU", hoi4::Country({.tag = "FOU"})},
        },
@@ -77,6 +78,8 @@ TEST(Outhoi4IdeasOutideas, MonarchIdeasAreOutputWithTheirPictures)  // NOLINT(ce
        "\t\t\t}\n"
        "\n"
        "\t\t\tremoval_cost = -1\n"
+       "\n"
+       "\t\t\tpicture = male_asia\n"
        "\n"
        "\t\t\ttraits = { popular_figurehead }\n"
        "\t\t}\n"

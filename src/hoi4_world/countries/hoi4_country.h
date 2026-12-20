@@ -73,7 +73,7 @@ struct CountryOptions
    std::vector<int> character_ids;
    std::set<int> spy_ids;
    std::optional<int64_t> monarch_idea_id;
-   std::optional<std::string> monarch_idea_picture;
+   std::string monarch_idea_picture;
    std::set<std::string> puppets;
    std::optional<std::string> overlord;
    int starting_research_slots = 3;
@@ -150,7 +150,7 @@ class Country
    [[nodiscard]] const std::vector<int>& GetLeaderIds() const { return character_ids_; }
    [[nodiscard]] const std::set<int>& GetSpyIds() const { return spy_ids_; }
    [[nodiscard]] const std::optional<int64_t>& GetMonarchIdeaIds() const { return monarch_idea_id_; }
-   [[nodiscard]] const std::optional<std::string>& GetMonarchIdeaPicture() const { return monarch_idea_picture_; }
+   [[nodiscard]] const std::string& GetMonarchIdeaPicture() const { return monarch_idea_picture_; }
    [[nodiscard]] const std::set<std::string>& GetPuppets() const { return puppets_; }
    [[nodiscard]] const std::optional<std::string>& GetOverlord() const { return overlord_; }
    [[nodiscard]] int GetStartingResearchSlots() const { return starting_research_slots_; }
@@ -200,7 +200,7 @@ class Country
    std::vector<int> character_ids_;
    std::set<int> spy_ids_;
    std::optional<int64_t> monarch_idea_id_;
-   std::optional<std::string> monarch_idea_picture_;
+   std::string monarch_idea_picture_;
    std::set<std::string> puppets_;
    std::optional<std::string> overlord_;
    int starting_research_slots_;

@@ -3,7 +3,6 @@
 #include <external/fmt/include/fmt/format.h>
 
 #include <fstream>
-#include <optional>
 #include <ranges>
 
 #include "src/hoi4_world/characters/hoi4_characters_converter.h"
@@ -56,11 +55,8 @@ void out::OutputMonarchIdeas(const path& output_name,
       monarch_ideas << "\n";
       monarch_ideas << "\t\t\tremoval_cost = -1\n";
       monarch_ideas << "\n";
-      if (const std::optional<std::string>& picture = country.GetMonarchIdeaPicture(); picture.has_value())
-      {
-         monarch_ideas << fmt::format("\t\t\tpicture = {}\n", *picture);
-         monarch_ideas << "\n";
-      }
+      monarch_ideas << fmt::format("\t\t\tpicture = {}\n", country.GetMonarchIdeaPicture());
+      monarch_ideas << "\n";
       monarch_ideas << "\t\t\ttraits = { popular_figurehead }\n";
       monarch_ideas << "\t\t}\n";
    }

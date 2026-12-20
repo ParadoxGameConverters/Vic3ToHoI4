@@ -2654,7 +2654,7 @@ TEST(Hoi4worldCountriesCountryConverter, MonarchIdeaCanBeAdded)  // NOLINT(cert-
    EXPECT_THAT(country_one.value_or(Country({})).GetMonarchIdeaIds(), 42);
 }
 
-TEST(Hoi4worldCountriesCountryConverter, MonarchIdeaGetsAPictureForItsGraphicalCulture)  // NOLINT(cert-err58-cpp)
+TEST(Hoi4worldCountriesCountryConverter, MonarchIdeaPictureDefaultsToWesternEuropean)  // NOLINT(cert-err58-cpp)
 {
    const mappers::CountryMapper country_mapper({{1, "TAG"}});
    const vic3::World source_world = vic3::World(vic3::WorldOptions{});
@@ -2694,11 +2694,14 @@ TEST(Hoi4worldCountriesCountryConverter, MonarchIdeaGetsAPictureForItsGraphicalC
        {},
        characters,
        dummy_culture_queues,
-       {{"western_european_gfx", {.male = "male_picture", .female = "female_picture"}}});
+       {
+           {"african_gfx", {.male = "african_male", .female = "african_female"}},
+           {"western_european_gfx", {.male = "european_male", .female = "european_female"}},
+       });
 
    ASSERT_TRUE(country_one.has_value());
-   EXPECT_THAT(country_one.value_or(Country({})).GetMonarchIdeaPicture(),
-       testing::Optional(std::string("male_picture")));
+   // The country has no graphical culture, so it gets the western European picture.
+   EXPECT_EQ(country_one.value_or(Country({})).GetMonarchIdeaPicture(), "european_male");
 }
 
 TEST(Hoi4worldCountriesCountryConverter, ConvoysConvert)  // NOLINT(cert-err58-cpp)

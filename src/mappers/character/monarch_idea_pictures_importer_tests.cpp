@@ -24,8 +24,8 @@ TEST(MappersCharacterMonarchIdeaPicturesImporter, PicturesMatchGraphicalCultureA
 {
    const MonarchIdeaPicturesMap pictures = ImportMonarchIdeaPictures("configurables/monarch_idea_pictures.txt");
 
-   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "african_gfx", false), testing::Optional(std::string("male_africa")));
-   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "african_gfx", true), testing::Optional(std::string("female_africa")));
+   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "african_gfx", false), "male_africa");
+   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "african_gfx", true), "female_africa");
 }
 
 
@@ -33,14 +33,15 @@ TEST(MappersCharacterMonarchIdeaPicturesImporter, UnknownGraphicalCulturesUseWes
 {
    const MonarchIdeaPicturesMap pictures = ImportMonarchIdeaPictures("configurables/monarch_idea_pictures.txt");
 
-   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "", false), testing::Optional(std::string("male_europe")));
-   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "unknown_gfx", true), testing::Optional(std::string("female_europe")));
+   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "", false), "male_europe");
+   EXPECT_THAT(GetMonarchIdeaPicture(pictures, "unknown_gfx", true), "female_europe");
 }
 
 
-TEST(MappersCharacterMonarchIdeaPicturesImporter, NoPicturesWithoutWesternEuropean)  // NOLINT(cert-err58-cpp)
+TEST(MappersCharacterMonarchIdeaPicturesImporter, VanillaPicturesAreTheLastResort)  // NOLINT(cert-err58-cpp)
 {
-   EXPECT_EQ(GetMonarchIdeaPicture({}, "african_gfx", false), std::nullopt);
+   EXPECT_EQ(GetMonarchIdeaPicture({}, "african_gfx", false), "generic_political_advisor_europe_2");
+   EXPECT_EQ(GetMonarchIdeaPicture({}, "african_gfx", true), "generic_political_advisor_female_europe");
 }
 
 }  // namespace mappers

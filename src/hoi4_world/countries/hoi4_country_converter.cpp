@@ -969,7 +969,7 @@ std::optional<hoi4::Country> hoi4::ConvertCountry(const vic3::World& source_worl
        culture_graphics_mapper.MatchPrimaryCulturesToGraphics(source_country.GetPrimaryCultures(),
            source_world.GetCultureDefinitions());
 
-   std::optional<std::string> monarch_idea_picture;
+   std::string monarch_idea_picture;
    if (monarch_id.has_value())
    {
       const auto& monarch_itr = characters.find(static_cast<int>(*monarch_id));

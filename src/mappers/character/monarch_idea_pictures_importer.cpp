@@ -41,7 +41,7 @@ mappers::MonarchIdeaPicturesMap mappers::ImportMonarchIdeaPictures(const std::fi
 
 
 
-std::optional<std::string> mappers::GetMonarchIdeaPicture(const MonarchIdeaPicturesMap& monarch_idea_pictures,
+std::string mappers::GetMonarchIdeaPicture(const MonarchIdeaPicturesMap& monarch_idea_pictures,
     const std::string& graphical_culture,
     bool is_female)
 {
@@ -52,7 +52,7 @@ std::optional<std::string> mappers::GetMonarchIdeaPicture(const MonarchIdeaPictu
    }
    if (pictures == monarch_idea_pictures.end())
    {
-      return std::nullopt;
+      return is_female ? "generic_political_advisor_female_europe" : "generic_political_advisor_europe_2";
    }
    return is_female ? pictures->second.female : pictures->second.male;
 }
