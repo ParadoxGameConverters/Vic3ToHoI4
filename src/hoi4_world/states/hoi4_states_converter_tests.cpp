@@ -696,4 +696,80 @@ TEST(Hoi4worldStatesHoi4statesconverter, UnmappedOwnersAreLogged)  // NOLINT(cer
    EXPECT_TRUE(hoi4_states.hoi4_state_ids_to_owner.empty());
 }
 
+
+TEST(Hoi4worldStatesHoi4statesconverter, ProvincesInNoVic3StateJoinTheStateOfMostNeighbors)  // NOLINT(cert-err58-cpp)
+{
+   // Vic3 province 3 (Hoi4 province 30) is unowned land: it is in no Vic3 state.
+   vic3::WorldBuilder world = vic3::WorldBuilder::CreateNullWorld()
+                                  .AddTestStates({{1, 2}, {4, 5, 6}})
+                                  .AddTestStateRegions({{1, 2, 3}, {4, 5, 6}});
+   mappers::WorldMapperBuilder world_mapper =
+       std::move(mappers::WorldMapperBuilder::CreateNullMapper().AddTestProvinces(6));
+   world_mapper.CopyToVicWorld(world);
+   hoi4::WorldFrameworkBuilder world_framework =
+       WorldFrameworkBuilder::CreateNullWorldFramework().AddTestLandProvinces(6);
+   const maps::MapData map_data({
+       .province_neighbors =
+           {
+               {"10", {"20", "30"}},
+               {"30", {"10", "20", "40"}},
+               {"40", {"30", "50", "60"}},
+           },
+       .province_definitions = world_framework.CopyProvinceDefinitions(),
+   });
+   const auto hoi4_states = ConvertStates(world.Build(), world_mapper.Build(), world_framework.Build(), {}, map_data);
+
+   EXPECT_THAT(hoi4_states.states,
+       testing::ElementsAre(State(1, {.provinces = {10, 20, 30}}), State(2, {.provinces = {40, 50, 60}})));
+}
+
+
+TEST(Hoi4worldStatesHoi4statesconverter, RunsOfProvincesInNoVic3StateFillInFromTheirEdges)  // NOLINT(cert-err58-cpp)
+{
+   // Vic3 provinces 3 and 4 (Hoi4 provinces 30 and 40) are unowned land, and 40 only borders 30.
+   vic3::WorldBuilder world =
+       vic3::WorldBuilder::CreateNullWorld().AddTestStates({{1, 2}}).AddTestStateRegions({{1, 2, 3, 4}});
+   mappers::WorldMapperBuilder world_mapper =
+       std::move(mappers::WorldMapperBuilder::CreateNullMapper().AddTestProvinces(4));
+   world_mapper.CopyToVicWorld(world);
+   hoi4::WorldFrameworkBuilder world_framework =
+       WorldFrameworkBuilder::CreateNullWorldFramework().AddTestLandProvinces(4);
+   const maps::MapData map_data({
+       .province_neighbors =
+           {
+               {"10", {"20"}},
+               {"20", {"10", "30"}},
+               {"30", {"20", "40"}},
+               {"40", {"30"}},
+           },
+       .province_definitions = world_framework.CopyProvinceDefinitions(),
+   });
+   const auto hoi4_states = ConvertStates(world.Build(), world_mapper.Build(), world_framework.Build(), {}, map_data);
+
+   EXPECT_THAT(hoi4_states.states, testing::ElementsAre(State(1, {.provinces = {10, 20, 30, 40}})));
+}
+
+
+TEST(Hoi4worldStatesHoi4statesconverter, IsolatedProvincesInNoVic3StateAreLogged)  // NOLINT(cert-err58-cpp)
+{
+   std::stringstream log;
+   std::streambuf* cout_buffer = std::cout.rdbuf();
+   std::cout.rdbuf(log.rdbuf());
+
+   // Vic3 province 2 (Hoi4 province 20) is unowned land with no neighbors in any state.
+   vic3::WorldBuilder world = vic3::WorldBuilder::CreateNullWorld().AddTestStates({{1}}).AddTestStateRegions({{1, 2}});
+   mappers::WorldMapperBuilder world_mapper =
+       std::move(mappers::WorldMapperBuilder::CreateNullMapper().AddTestProvinces(2));
+   world_mapper.CopyToVicWorld(world);
+   hoi4::WorldFrameworkBuilder world_framework =
+       WorldFrameworkBuilder::CreateNullWorldFramework().AddTestLandProvinces(2);
+   const maps::MapData map_data({.province_definitions = world_framework.CopyProvinceDefinitions()});
+   const auto hoi4_states = ConvertStates(world.Build(), world_mapper.Build(), world_framework.Build(), {}, map_data);
+
+   std::cout.rdbuf(cout_buffer);
+
+   EXPECT_THAT(hoi4_states.states, testing::ElementsAre(State(1, {.provinces = {10}})));
+   EXPECT_THAT(log.str(), testing::HasSubstr("[WARNING] Hoi4 province 20 could not be placed in any state."));
+}
+
 }  // namespace hoi4
