@@ -103,4 +103,17 @@ TEST(Vic3WorldCulturesCultureDefinitionsImporter, PrefixedDefinitionsCanBeImport
            testing::Pair("elsinorian", CultureDefinition({.name = "elsinorian", .religion = "norse_pagan"}))));
 }
 
+TEST(Vic3WorldCulturesCultureDefinitionsImporter, EmptyEthnicitiesAreSkipped)  // NOLINT(cert-err58-cpp)
+{
+   const commonItems::ModFilesystem mod_filesystem("test_files/vic3_world/cultures/empty_ethnicities_are_skipped/game",
+       {});
+   const auto culture_definitions = ImportCultureDefinitions(mod_filesystem);
+
+   EXPECT_THAT(culture_definitions,
+       testing::UnorderedElementsAre(
+           testing::Pair("betwani", CultureDefinition({.name = "betwani", .religion = "catholic"})),
+           testing::Pair("britannian",
+               CultureDefinition({.name = "britannian", .religion = "protestant", .ethnicities = {"caucasian"}}))));
+}
+
 }  // namespace vic3

@@ -4,7 +4,36 @@
 #include <external/commonItems/ParserHelpers.h>
 #include <external/commonItems/StringUtils.h>
 
+#include <istream>
+#include <optional>
+
 #include "src/support/database_entries.h"
+
+
+
+namespace
+{
+
+// EU4ToVic3 can write an ethnicity with no name, as in "1 = }". Reading a value there would swallow the closing brace
+// of the ethnicities block and derail the rest of the file.
+std::optional<std::string> GetValueUnlessEmpty(std::istream& input_stream)
+{
+   commonItems::parser::getNextTokenWithoutMatching(input_stream);  // equals sign
+   input_stream >> std::ws;
+   if (input_stream.peek() == '}')
+   {
+      return std::nullopt;
+   }
+
+   const std::optional<std::string> value = commonItems::parser::getNextTokenWithoutMatching(input_stream);
+   if (!value.has_value())
+   {
+      return std::nullopt;
+   }
+   return commonItems::remQuotes(*value);
+}
+
+}  // namespace
 
 
 
@@ -25,7 +54,10 @@ std::map<std::string, vic3::CultureDefinition> vic3::ImportCultureDefinitions(
    commonItems::parser ethnicity_parser;
    ethnicity_parser.registerRegex(commonItems::integerRegex,
        [&ethnicities]([[maybe_unused]] const std::string& weight, std::istream& input_stream) {
-          ethnicities.emplace(commonItems::getString(input_stream));
+          if (const std::optional<std::string> ethnicity = GetValueUnlessEmpty(input_stream); ethnicity.has_value())
+          {
+             ethnicities.emplace(*ethnicity);
+          }
        });
    ethnicity_parser.IgnoreUnregisteredItems();
 
