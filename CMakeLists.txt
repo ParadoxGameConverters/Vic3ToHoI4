@@ -134,11 +134,13 @@ elseif (PLATFORM STREQUAL "Linux")
 	)
 endif (PLATFORM STREQUAL "Windows")
 
+if (NOT RUN_CLANG_TIDY)
 if (PLATFORM STREQUAL "Windows")
 	target_link_libraries(ConverterFrontend LINK_PUBLIC ${LIBCURL_LIB} ${LIBCURL_DLL_LIB} commonLib) 
 elseif (PLATFORM STREQUAL "Linux")
 	target_link_libraries(ConverterFrontend LINK_PUBLIC ${wxWidgets_LIBRARIES} ${CURL_LIBRARIES} commonLib)
 endif (PLATFORM STREQUAL "Windows")
+endif (NOT RUN_CLANG_TIDY)
 
 if (PLATFORM STREQUAL "Windows" AND NOT RUN_CLANG_TIDY)
 	configure_file("external/Fronter/Fronter/Resources/converter.ico" "${FRONTER_OUTPUT_DIRECTORY}/converter.ico" COPYONLY)
@@ -414,31 +416,35 @@ if (PLATFORM STREQUAL "Windows")
 	target_compile_options(Vic3ToHoi4lib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
         /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
         /external:anglebrackets /external:W0 /WX /utf-8)
-	target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly.dll.lib)
-elseif (PLATFORM STREQUAL "Linux")
-	target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly)
-endif (PLATFORM  STREQUAL "Windows")
-
-add_executable(
-	Vic3ToHoi4
-	${MAIN_SOURCE}
- )
-set_target_properties( Vic3ToHoi4
-    PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${CONVERTER_OUTPUT_DIRECTORY}
-)
-target_precompile_headers(Vic3ToHoi4 REUSE_FROM Vic3ToHoi4lib)
-target_link_libraries(Vic3ToHoi4 LINK_PUBLIC Vic3ToHoi4lib)
-if (PLATFORM STREQUAL "Windows")
-	target_compile_options(Vic3ToHoi4 PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
-        /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
-        /external:anglebrackets /external:W0 /WX /utf-8)
-	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly.dll.lib)
-elseif (PLATFORM STREQUAL "Linux")
-	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly)
 endif (PLATFORM  STREQUAL "Windows")
 
 if (NOT RUN_CLANG_TIDY)
+	if (PLATFORM STREQUAL "Windows")
+		target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly.dll.lib)
+	elseif (PLATFORM STREQUAL "Linux")
+		target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly)
+	endif (PLATFORM  STREQUAL "Windows")
+
+	add_executable(
+		Vic3ToHoi4
+		${MAIN_SOURCE}
+	)
+	set_target_properties( Vic3ToHoi4
+		PROPERTIES
+		RUNTIME_OUTPUT_DIRECTORY ${CONVERTER_OUTPUT_DIRECTORY}
+	)
+	target_precompile_headers(Vic3ToHoi4 REUSE_FROM Vic3ToHoi4lib)
+	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC Vic3ToHoi4lib)
+	if (PLATFORM STREQUAL "Windows")
+		target_compile_options(Vic3ToHoi4 PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
+			/w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
+			/external:anglebrackets /external:W0 /WX /utf-8)
+		target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly.dll.lib)
+	elseif (PLATFORM STREQUAL "Linux")
+		target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly)
+	endif (PLATFORM  STREQUAL "Windows")
+
+
 	configure_file("data/version.txt" "${FRONTER_OUTPUT_DIRECTORY}/version.txt" COPYONLY)
 	configure_file("data/readme.txt" "${FRONTER_OUTPUT_DIRECTORY}/readme.txt" COPYONLY)
 	file(COPY "data/blank_mod" DESTINATION "${CONVERTER_OUTPUT_DIRECTORY}")
@@ -654,18 +660,20 @@ if (PLATFORM STREQUAL "Windows")
 elseif (PLATFORM STREQUAL "Linux")
 endif (PLATFORM STREQUAL "Windows")
 
-file(COPY "data/blank_mod" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
-file(COPY "data/test_files" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
-file(COPY "data/test_files/configurables" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
-if (PLATFORM STREQUAL "Windows")
-	configure_file("external/rakaly/rakaly.dll" "${TEST_OUTPUT_DIRECTORY}/rakaly.dll" COPYONLY)
-endif (PLATFORM STREQUAL "Windows")
+if (NOT RUN_CLANG_TIDY)
+	file(COPY "data/blank_mod" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
+	file(COPY "data/test_files" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
+	file(COPY "data/test_files/configurables" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
+	if (PLATFORM STREQUAL "Windows")
+		configure_file("external/rakaly/rakaly.dll" "${TEST_OUTPUT_DIRECTORY}/rakaly.dll" COPYONLY)
+	endif (PLATFORM STREQUAL "Windows")
 
-target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4lib GtestLib)
+	target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4lib GtestLib)
 
-enable_testing()
+	enable_testing()
 
-add_test(NAME Vic3ToHoI4Tests COMMAND Vic3ToHoI4Tests WORKING_DIRECTORY ${TEST_OUTPUT_DIRECTORY})
+	add_test(NAME Vic3ToHoI4Tests COMMAND Vic3ToHoI4Tests WORKING_DIRECTORY ${TEST_OUTPUT_DIRECTORY})
+endif (NOT RUN_CLANG_TIDY)
 
 ####  Coverage ####
 
