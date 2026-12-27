@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   run_clang_tidy:
-    name: Build, test and publish local
+    name: Run clang-tidy local
     if: github.repository_owner == 'ParadoxGameConverters'
     runs-on: [self-hosted, windows]
 
@@ -41,13 +41,29 @@ jobs:
         cmake --preset x64-clang-tidy-windows
         cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4lib Vic3ToHoi4Tests -- -j%NUMBER_OF_PROCESSORS%
 
+    - name: "Prepare release"
+      run: |
+       cd "C:\Program Files\7-Zip\"
+       .\7z.exe a $Env:GITHUB_WORKSPACE\clang-tidy-times.zip $Env:GITHUB_WORKSPACE\clang-tidy-times\*
+
+    - name: "Upload clang-tidy timings"
+      if: ${{ github.event_name == 'push' && steps.main_head.outputs.is_latest == 'true' }}
+      uses: ncipollo/release-action@v1
+      with:
+        tag: 1.0.0
+        allowUpdates: true
+        omitBodyDuringUpdate: true
+        omitNameDuringUpdate: true
+        artifacts: clang-tidy-times.zip
+        token: ${{ secrets.API_TOKEN_GITHUB }}
+
     - name: "Cleanup"
       if: always()
       run: |
         Get-ChildItem -Path $Env:GITHUB_WORKSPACE -Recurse -Force | Remove-Item -force -recurse
 
   build_test:
-    name: Build and test foreign
+    name: Run clang-tidy foreign
     if: github.repository_owner != 'ParadoxGameConverters'
     runs-on: windows-2022
 
