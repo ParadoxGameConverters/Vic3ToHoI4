@@ -755,4 +755,4 @@ add_library(run_clang_tidy
  )
 target_link_libraries(run_clang_tidy pthread)
 set_target_properties(run_clang_tidy PROPERTIES CXX_CLANG_TIDY "${CLANG_TIDY_COMMAND}")
-add_dependencies(run_clang_tidy Vic3ToHoi4 Vic3ToHoi4Tests)
+add_dependencies(run_clang_tidy Vic3ToHoi4Lib Vic3ToHoi4Tests)
