@@ -645,22 +645,20 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_builder_tests.
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_importer_tests.cpp")
 
 add_library(Vic3ToHoi4Testslib ${CONVERTER_SOURCES})
-if (NOT RUN_CLANG_TIDY)
-	add_executable(Vic3ToHoi4Tests)
-endif (NOT RUN_CLANG_TIDY)
-set_target_properties(Vic3ToHoi4Tests
-    PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${TEST_OUTPUT_DIRECTORY}
-)
-target_precompile_headers(Vic3ToHoi4Tests REUSE_FROM Vic3ToHoi4lib)
+target_precompile_headers(Vic3ToHoi4Testslib REUSE_FROM Vic3ToHoi4lib)
 if (PLATFORM STREQUAL "Windows")
-    target_compile_options(Vic3ToHoi4Tests PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
+    target_compile_options(Vic3ToHoi4Testslib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
         /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
         /external:anglebrackets /external:W0 /WX /utf-8)
 elseif (PLATFORM STREQUAL "Linux")
 endif (PLATFORM STREQUAL "Windows")
 
 if (NOT RUN_CLANG_TIDY)
+	add_executable(Vic3ToHoi4Tests)
+	set_target_properties(Vic3ToHoi4Tests
+		PROPERTIES
+		RUNTIME_OUTPUT_DIRECTORY ${TEST_OUTPUT_DIRECTORY}
+	)
 	file(COPY "data/blank_mod" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
 	file(COPY "data/test_files" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
 	file(COPY "data/test_files/configurables" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
