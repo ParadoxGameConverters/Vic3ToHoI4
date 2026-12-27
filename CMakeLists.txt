@@ -644,10 +644,10 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/wars/war_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_builder_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_importer_tests.cpp")
 
-add_executable(
-	Vic3ToHoi4Tests
-	${TEST_SOURCES}
- )
+add_library(Vic3ToHoi4Testslib ${CONVERTER_SOURCES})
+if (NOT RUN_CLANG_TIDY)
+	add_executable(Vic3ToHoi4Tests)
+endif (NOT RUN_CLANG_TIDY)
 set_target_properties(Vic3ToHoi4Tests
     PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${TEST_OUTPUT_DIRECTORY}
@@ -668,7 +668,7 @@ if (NOT RUN_CLANG_TIDY)
 		configure_file("external/rakaly/rakaly.dll" "${TEST_OUTPUT_DIRECTORY}/rakaly.dll" COPYONLY)
 	endif (PLATFORM STREQUAL "Windows")
 
-	target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4lib GtestLib)
+	target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4Testslib Vic3ToHoi4lib GtestLib)
 
 	enable_testing()
 
