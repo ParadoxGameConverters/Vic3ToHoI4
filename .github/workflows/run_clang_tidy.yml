@@ -41,8 +41,10 @@ jobs:
         cmake --preset x64-clang-tidy-windows
         cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4lib Vic3ToHoi4Testslib -- -j%NUMBER_OF_PROCESSORS%
 
-    - name: "Prepare release"
+    - name: "Prepare clang-tidy timings"
       run: |
+       dir $Env:GITHUB_WORKSPACE\
+       dir $Env:GITHUB_WORKSPACE\clang-tidy-times
        cd "C:\Program Files\7-Zip\"
        .\7z.exe a $Env:GITHUB_WORKSPACE\clang-tidy-times.zip $Env:GITHUB_WORKSPACE\clang-tidy-times\*
 
