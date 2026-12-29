@@ -405,12 +405,15 @@ if (PREPARE_CLANG_TIDY)
     set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 endif(PREPARE_CLANG_TIDY)
 if (RUN_CLANG_TIDY)
-	set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc --enable-check-profile --store-check-profile=./clang-tidy-times)
-	#set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc --fix-errors --enable-check-profile --store-check-profile=./clang-tidy-times)
+	set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc --enable-check-profile --store-check-profile=${CMAKE_SOURCE_DIR}/build/clang-tidy-times)
+	#set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc --fix-errors --enable-check-profile --store-check-profile=${CMAKE_SOURCE_DIR}/build/clang-tidy-times)
 endif(RUN_CLANG_TIDY)
 add_library(Vic3ToHoi4lib
 	${CONVERTER_SOURCES}
  )
+if (RUN_CLANG_TIDY)
+	target_sources(Vic3ToHoi4lib PRIVATE ${MAIN_SOURCE})
+endif (RUN_CLANG_TIDY)
 target_precompile_headers(Vic3ToHoi4lib PUBLIC ${PCH_SOURCES})
 if (PLATFORM STREQUAL "Windows")
 	target_compile_options(Vic3ToHoi4lib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
@@ -644,21 +647,22 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/wars/war_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_builder_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_importer_tests.cpp")
 
-add_library(Vic3ToHoi4Testslib ${CONVERTER_SOURCES})
-target_precompile_headers(Vic3ToHoi4Testslib REUSE_FROM Vic3ToHoi4lib)
-if (PLATFORM STREQUAL "Windows")
-    target_compile_options(Vic3ToHoi4Testslib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
-        /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
-        /external:anglebrackets /external:W0 /WX /utf-8)
-elseif (PLATFORM STREQUAL "Linux")
-endif (PLATFORM STREQUAL "Windows")
-
 if (NOT RUN_CLANG_TIDY)
-	add_executable(Vic3ToHoi4Tests)
+	add_executable(
+		Vic3ToHoi4Tests
+		${TEST_SOURCES}
+	)
 	set_target_properties(Vic3ToHoi4Tests
 		PROPERTIES
 		RUNTIME_OUTPUT_DIRECTORY ${TEST_OUTPUT_DIRECTORY}
 	)
+	target_precompile_headers(Vic3ToHoi4Tests REUSE_FROM Vic3ToHoi4lib)
+	if (PLATFORM STREQUAL "Windows")
+		target_compile_options(Vic3ToHoi4Tests PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289
+			/w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928
+			/external:anglebrackets /external:W0 /WX /utf-8)
+	endif (PLATFORM STREQUAL "Windows")
+
 	file(COPY "data/blank_mod" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
 	file(COPY "data/test_files" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
 	file(COPY "data/test_files/configurables" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
@@ -666,7 +670,7 @@ if (NOT RUN_CLANG_TIDY)
 		configure_file("external/rakaly/rakaly.dll" "${TEST_OUTPUT_DIRECTORY}/rakaly.dll" COPYONLY)
 	endif (PLATFORM STREQUAL "Windows")
 
-	target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4Testslib Vic3ToHoi4lib GtestLib)
+	target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4lib GtestLib)
 
 	enable_testing()
 
@@ -749,8 +753,7 @@ endif (COVERAGE STREQUAL true)
 
 add_library(run_clang_tidy
 	${CONVERTER_SOURCES}
-	${TEST_SOURCES}
  )
 target_link_libraries(run_clang_tidy pthread)
 set_target_properties(run_clang_tidy PROPERTIES CXX_CLANG_TIDY "${CLANG_TIDY_COMMAND}")
-add_dependencies(run_clang_tidy Vic3ToHoi4lib Vic3ToHoi4Testslib)
+add_dependencies(run_clang_tidy Vic3ToHoi4lib)
