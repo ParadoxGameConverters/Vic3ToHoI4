@@ -51,21 +51,11 @@ jobs:
        dir $Env:GITHUB_WORKSPACE\build\x64-clang-tidy-windows\
        dir $Env:GITHUB_WORKSPACE\build\x64-clang-tidy-windows\clang-tidy-times\
 
-    - name: "Prepare clang-tidy timings"
-      run: |
-       cd "C:\Program Files\7-Zip\"
-       .\7z.exe a $Env:GITHUB_WORKSPACE\clang-tidy-times.zip $Env:GITHUB_WORKSPACE\clang-tidy-times\*
-
     - name: "Upload clang-tidy timings"
-      if: ${{ github.event_name == 'push' && steps.main_head.outputs.is_latest == 'true' }}
-      uses: ncipollo/release-action@v1
+      uses: uses: actions/upload-artifact@v7
       with:
-        tag: 1.0.0
-        allowUpdates: true
-        omitBodyDuringUpdate: true
-        omitNameDuringUpdate: true
-        artifacts: clang-tidy-times.zip
-        token: ${{ secrets.API_TOKEN_GITHUB }}
+        name: clang-tidy-times
+        path: build/clang-tidy-times
 
     - name: "Cleanup"
       if: always()
