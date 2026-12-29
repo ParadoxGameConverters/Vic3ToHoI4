@@ -46,7 +46,10 @@ jobs:
        dir $Env:GITHUB_WORKSPACE\..\
        dir $Env:GITHUB_WORKSPACE\
        dir $Env:GITHUB_WORKSPACE\build\
-       dir $Env:GITHUB_WORKSPACE\build\clang-tidy-times\
+       dir $Env:GITHUB_WORKSPACE\build\Clang-tidy-Windows\
+       dir $Env:GITHUB_WORKSPACE\build\Clang-tidy-Windows\clang-tidy-times\
+       dir $Env:GITHUB_WORKSPACE\build\x64-clang-tidy-windows\
+       dir $Env:GITHUB_WORKSPACE\build\x64-clang-tidy-windows\clang-tidy-times\
 
     - name: "Prepare clang-tidy timings"
       run: |
