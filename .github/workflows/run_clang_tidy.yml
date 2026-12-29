@@ -43,10 +43,10 @@ jobs:
 
     - name: "Show folders"
       run: |
+       dir $Env:GITHUB_WORKSPACE\..\
        dir $Env:GITHUB_WORKSPACE\
-       dir $Env:GITHUB_WORKSPACE\clang-tidy-times
-       ls $Env:GITHUB_WORKSPACE\
-       ls $Env:GITHUB_WORKSPACE\clang-tidy-times
+       dir $Env:GITHUB_WORKSPACE\build\
+       dir $Env:GITHUB_WORKSPACE\build\clang-tidy-times\
 
     - name: "Prepare clang-tidy timings"
       run: |
