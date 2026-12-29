@@ -644,7 +644,7 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/wars/war_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_builder_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_importer_tests.cpp")
 
-add_library(Vic3ToHoi4Testslib ${CONVERTER_SOURCES})
+add_library(Vic3ToHoi4Testslib ${TEST_SOURCES})
 target_precompile_headers(Vic3ToHoi4Testslib REUSE_FROM Vic3ToHoi4lib)
 if (PLATFORM STREQUAL "Windows")
     target_compile_options(Vic3ToHoi4Testslib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
