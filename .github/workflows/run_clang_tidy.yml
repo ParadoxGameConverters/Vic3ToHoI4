@@ -41,16 +41,6 @@ jobs:
         cmake --preset x64-clang-tidy-windows
         cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4lib Vic3ToHoi4Testslib -- -j%NUMBER_OF_PROCESSORS%
 
-    - name: "Show folders"
-      run: |
-       dir $Env:GITHUB_WORKSPACE\..\
-       dir $Env:GITHUB_WORKSPACE\
-       dir $Env:GITHUB_WORKSPACE\build\
-       dir $Env:GITHUB_WORKSPACE\build\Clang-tidy-Windows\
-       dir $Env:GITHUB_WORKSPACE\build\Clang-tidy-Windows\clang-tidy-times\
-       dir $Env:GITHUB_WORKSPACE\build\x64-clang-tidy-windows\
-       dir $Env:GITHUB_WORKSPACE\build\x64-clang-tidy-windows\clang-tidy-times\
-
     - name: "Upload clang-tidy timings"
       uses: actions/upload-artifact@v7
       with:
