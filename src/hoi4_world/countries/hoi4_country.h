@@ -73,6 +73,7 @@ struct CountryOptions
    std::vector<int> character_ids;
    std::set<int> spy_ids;
    std::optional<int64_t> monarch_idea_id;
+   std::string monarch_idea_picture;
    std::set<std::string> puppets;
    std::optional<std::string> overlord;
    std::string autonomous_state = "autonomy_puppet";
@@ -114,6 +115,7 @@ class Country
        character_ids_(std::move(country_options.character_ids)),
        spy_ids_(std::move(country_options.spy_ids)),
        monarch_idea_id_(country_options.monarch_idea_id),
+       monarch_idea_picture_(std::move(country_options.monarch_idea_picture)),
        puppets_(std::move(country_options.puppets)),
        overlord_(std::move(country_options.overlord)),
        autonomous_state_(std::move(country_options.autonomous_state)),
@@ -150,6 +152,7 @@ class Country
    [[nodiscard]] const std::vector<int>& GetLeaderIds() const { return character_ids_; }
    [[nodiscard]] const std::set<int>& GetSpyIds() const { return spy_ids_; }
    [[nodiscard]] const std::optional<int64_t>& GetMonarchIdeaIds() const { return monarch_idea_id_; }
+   [[nodiscard]] const std::string& GetMonarchIdeaPicture() const { return monarch_idea_picture_; }
    [[nodiscard]] const std::set<std::string>& GetPuppets() const { return puppets_; }
    [[nodiscard]] const std::optional<std::string>& GetOverlord() const { return overlord_; }
    [[nodiscard]] const std::string& GetAutonomousState() const { return autonomous_state_; }
@@ -166,6 +169,7 @@ class Country
    void RemovePuppets(const std::set<std::string>& puppet_tags);
    void SetRoles(const std::set<std::string>& role_names) { role_names_ = role_names; }
    void SetFocusTree(const FocusTree& focus_tree) { focus_tree_ = focus_tree; }
+   void SetColor(const commonItems::Color& color) { color_ = color; }
 
    std::partial_ordering operator<=>(const Country&) const = default;
 
@@ -199,6 +203,7 @@ class Country
    std::vector<int> character_ids_;
    std::set<int> spy_ids_;
    std::optional<int64_t> monarch_idea_id_;
+   std::string monarch_idea_picture_;
    std::set<std::string> puppets_;
    std::optional<std::string> overlord_;
    std::string autonomous_state_;

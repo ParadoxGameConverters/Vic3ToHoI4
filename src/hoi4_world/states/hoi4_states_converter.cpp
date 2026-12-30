@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <numeric>
 #include <optional>
 #include <queue>
@@ -219,6 +220,259 @@ std::map<int, std::set<int>> PlaceHoi4ProvincesInStates(
    }
 
    return state_id_to_hoi4_provinces;
+}
+
+
+std::set<int> FindUnplacedLandProvinces(const std::map<int, std::set<int>>& state_id_to_hoi4_provinces,
+    const mappers::Hoi4ToVic3ProvinceMapping& hoi4_to_vic3_province_mappings,
+    const maps::ProvinceDefinitions& hoi4_province_definitions)
+{
+   std::set<int> placed_provinces;
+   std::ranges::for_each(state_id_to_hoi4_provinces | std::views::values,
+       [&placed_provinces](const std::set<int>& provinces) {
+          placed_provinces.insert(provinces.begin(), provinces.end());
+       });
+
+   std::set<int> unplaced_provinces;
+   for (const auto& [hoi4_province, vic3_provinces]: hoi4_to_vic3_province_mappings)
+   {
+      if (vic3_provinces.empty() || placed_provinces.contains(hoi4_province))
+      {
+         continue;
+      }
+      if (!hoi4_province_definitions.IsLandProvince(std::to_string(hoi4_province)))
+      {
+         continue;
+      }
+      unplaced_provinces.insert(hoi4_province);
+   }
+
+   return unplaced_provinces;
+}
+
+
+std::optional<int> FindStateOfMostNeighbors(int province,
+    const std::map<std::string, int>& province_to_state_id,
+    const maps::MapData& map_data)
+{
+   std::map<int, int> state_counts;
+   for (const std::string& neighbor: map_data.GetNeighbors(std::to_string(province)))
+   {
+      const auto state = province_to_state_id.find(neighbor);
+      if (state == province_to_state_id.end())
+      {
+         continue;
+      }
+      ++state_counts[state->second];
+   }
+
+   if (state_counts.empty())
+   {
+      return std::nullopt;
+   }
+   return std::ranges::max_element(state_counts,
+       [](const std::pair<const int, int>& a, const std::pair<const int, int>& b) {
+          return a.second < b.second;
+       })
+       ->first;
+}
+
+
+// For a province with no land neighbors in any state, such as an island, the state holding most of the placed HoI4
+// provinces that share its Vic3 provinces.
+std::optional<int> FindStateOfMappedSiblings(int province,
+    const mappers::Hoi4ToVic3ProvinceMapping& hoi4_to_vic3_province_mappings,
+    const std::map<std::string, std::set<int>>& vic3_to_hoi4_provinces,
+    const std::map<std::string, int>& province_to_state_id)
+{
+   const auto vic3_provinces = hoi4_to_vic3_province_mappings.find(province);
+   if (vic3_provinces == hoi4_to_vic3_province_mappings.end())
+   {
+      return std::nullopt;
+   }
+
+   std::set<int> siblings;
+   for (const std::string& vic3_province: vic3_provinces->second)
+   {
+      if (const auto hoi4_provinces = vic3_to_hoi4_provinces.find(vic3_province);
+          hoi4_provinces != vic3_to_hoi4_provinces.end())
+      {
+         siblings.insert(hoi4_provinces->second.begin(), hoi4_provinces->second.end());
+      }
+   }
+
+   std::map<int, int> state_counts;
+   for (const int sibling: siblings)
+   {
+      if (const auto state = province_to_state_id.find(std::to_string(sibling)); state != province_to_state_id.end())
+      {
+         ++state_counts[state->second];
+      }
+   }
+   if (state_counts.empty())
+   {
+      return std::nullopt;
+   }
+   return std::ranges::max_element(state_counts,
+       [](const std::pair<const int, int>& a, const std::pair<const int, int>& b) {
+          return a.second < b.second;
+       })
+       ->first;
+}
+
+
+std::vector<std::pair<maps::Point, int>> GetPlacedProvinceCenters(
+    const std::map<std::string, int>& province_to_state_id,
+    const maps::MapData& map_data)
+{
+   std::vector<std::pair<maps::Point, int>> centers;
+   for (const auto& [placed_province, state_id]: province_to_state_id)
+   {
+      if (const std::optional<maps::Point> center = map_data.GetCentermostPoint(placed_province); center.has_value())
+      {
+         centers.emplace_back(*center, state_id);
+      }
+   }
+   return centers;
+}
+
+
+// The state of the placed province whose center is closest to the province's center. This ignores that the map wraps
+// around east to west, so it is only a last resort.
+std::optional<int> FindStateOfNearestProvince(int province,
+    const std::vector<std::pair<maps::Point, int>>& placed_province_centers,
+    const maps::MapData& map_data)
+{
+   const std::optional<maps::Point> center = map_data.GetCentermostPoint(std::to_string(province));
+   if (!center.has_value())
+   {
+      return std::nullopt;
+   }
+
+   std::optional<int> nearest_state;
+   int64_t shortest_distance_squared = std::numeric_limits<int64_t>::max();
+   for (const auto& [placed_center, state_id]: placed_province_centers)
+   {
+      const int64_t delta_x = placed_center.x - center->x;
+      const int64_t delta_y = placed_center.y - center->y;
+      if (const int64_t distance_squared = (delta_x * delta_x) + (delta_y * delta_y);
+          distance_squared < shortest_distance_squared)
+      {
+         shortest_distance_squared = distance_squared;
+         nearest_state = state_id;
+      }
+   }
+
+   return nearest_state;
+}
+
+
+// Provinces that touch no placed land, such as unowned islands, go to the state of the HoI4 provinces that share their
+// Vic3 provinces, or failing that to the state of the nearest placed province.
+void PlaceProvincesWithoutPlacedNeighbors(const std::set<int>& unplaced_provinces,
+    std::map<int, std::set<int>>& state_id_to_hoi4_provinces,
+    const mappers::Hoi4ToVic3ProvinceMapping& hoi4_to_vic3_province_mappings,
+    const std::map<std::string, int>& province_to_state_id,
+    const maps::MapData& map_data)
+{
+   if (unplaced_provinces.empty())
+   {
+      return;
+   }
+
+   std::map<std::string, std::set<int>> vic3_to_hoi4_provinces;
+   for (const auto& [hoi4_province, vic3_provinces]: hoi4_to_vic3_province_mappings)
+   {
+      for (const std::string& vic3_province: vic3_provinces)
+      {
+         vic3_to_hoi4_provinces[vic3_province].insert(hoi4_province);
+      }
+   }
+   const std::vector<std::pair<maps::Point, int>> placed_province_centers =
+       GetPlacedProvinceCenters(province_to_state_id, map_data);
+
+   std::map<int, int> new_placements;
+   for (const int province: unplaced_provinces)
+   {
+      std::optional<int> state_id = FindStateOfMappedSiblings(province,
+          hoi4_to_vic3_province_mappings,
+          vic3_to_hoi4_provinces,
+          province_to_state_id);
+      if (!state_id.has_value())
+      {
+         state_id = FindStateOfNearestProvince(province, placed_province_centers, map_data);
+      }
+      if (!state_id.has_value())
+      {
+         Log(LogLevel::Warning) << fmt::format("Hoi4 province {} could not be placed in any state.", province);
+         continue;
+      }
+      new_placements.emplace(province, *state_id);
+      Log(LogLevel::Debug) << fmt::format(
+          "Hoi4 province {} had no Vic3 state or placed neighbors, placed it with Vic3 state {}.",
+          province,
+          *state_id);
+   }
+   for (const auto& [province, state_id]: new_placements)
+   {
+      state_id_to_hoi4_provinces[state_id].insert(province);
+   }
+}
+
+
+// A HoI4 land province whose Vic3 provinces are in no Vic3 state (unowned land in the save) would end up in no HoI4
+// state, and HoI4 refuses to load a map with such a province. Give each one to the state holding most of its
+// neighbors, repeating so that runs of such provinces fill in from their edges.
+void PlaceUnplacedLandProvinces(std::map<int, std::set<int>>& state_id_to_hoi4_provinces,
+    const mappers::Hoi4ToVic3ProvinceMapping& hoi4_to_vic3_province_mappings,
+    const maps::ProvinceDefinitions& hoi4_province_definitions,
+    const maps::MapData& map_data)
+{
+   std::set<int> unplaced_provinces =
+       FindUnplacedLandProvinces(state_id_to_hoi4_provinces, hoi4_to_vic3_province_mappings, hoi4_province_definitions);
+
+   std::map<std::string, int> province_to_state_id;
+   for (const auto& state_and_provinces: state_id_to_hoi4_provinces)
+   {
+      const int state_id = state_and_provinces.first;
+      std::ranges::transform(state_and_provinces.second,
+          std::inserter(province_to_state_id, province_to_state_id.end()),
+          [state_id](const int province) {
+             return std::make_pair(std::to_string(province), state_id);
+          });
+   }
+
+   bool placed_any = true;
+   while (!unplaced_provinces.empty() && placed_any)
+   {
+      std::map<int, int> new_placements;
+      for (const int province: unplaced_provinces)
+      {
+         if (const std::optional<int> state_id = FindStateOfMostNeighbors(province, province_to_state_id, map_data);
+             state_id.has_value())
+         {
+            new_placements.emplace(province, *state_id);
+         }
+      }
+
+      placed_any = !new_placements.empty();
+      for (const auto& [province, state_id]: new_placements)
+      {
+         state_id_to_hoi4_provinces[state_id].insert(province);
+         province_to_state_id.emplace(std::to_string(province), state_id);
+         unplaced_provinces.erase(province);
+         Log(LogLevel::Debug) << fmt::format(
+             "Hoi4 province {} had no Vic3 state, placed it with neighboring Vic3 state {}.",
+             province,
+             state_id);
+      }
+   }
+
+   PlaceProvincesWithoutPlacedNeighbors(unplaced_provinces,
+       state_id_to_hoi4_provinces,
+       hoi4_to_vic3_province_mappings,
+       province_to_state_id,
+       map_data);
 }
 
 
@@ -981,6 +1235,76 @@ void LogNavalBases(const std::vector<hoi4::State>& hoi4_states)
    OutputStats("Naval base", naval_bases, 1347);
 }
 
+hoi4::Resources CalculateResourceTotals(const vic3::Buildings& vic3_buildings,
+    const mappers::ResourceMapper& resource_mapper,
+    bool dynamic_resources)
+{
+   hoi4::Resources resource_totals;
+   if (!dynamic_resources)
+   {
+      return resource_totals;
+   }
+
+   const std::map<int, std::vector<vic3::Building>> all_buildings = vic3_buildings.GetStorage();
+   for (const auto& buildings: all_buildings | std::views::values)
+   {
+      for (const auto& name: GetResourceNames())
+      {
+         resource_totals[name] += resource_mapper.CalculateScore(name, buildings);
+      }
+   }
+   return resource_totals;
+}
+
+
+std::optional<std::string> DetermineStateOwner(int vic3_state_id,
+    const vic3::State& vic3_state,
+    const mappers::CountryMapper& country_mapper)
+{
+   const std::optional<int>& vic3_state_owner = vic3_state.GetOwnerNumber();
+   if (!vic3_state_owner.has_value())
+   {
+      return std::nullopt;
+   }
+
+   std::optional<std::string> state_owner = country_mapper.GetHoiTag(*vic3_state_owner);
+   if (!state_owner.has_value())
+   {
+      Log(LogLevel::Warning) << fmt::format("Could not get tag for owner of Vic3 state {}.", vic3_state_id);
+   }
+   return state_owner;
+}
+
+
+hoi4::Resources DetermineStateResources(const std::set<int>& province_set,
+    int total_non_wasteland_provinces,
+    const std::vector<vic3::Building>& vic3_state_buildings,
+    const hoi4::Resources& resource_totals,
+    const mappers::ResourceMapper& resource_mapper,
+    const hoi4::ResourcesMap& resources_map,
+    bool dynamic_resources)
+{
+   if (!dynamic_resources)
+   {
+      return AssignResources(province_set, resources_map);
+   }
+
+   auto fraction = static_cast<float>(province_set.size());
+   fraction /= static_cast<float>(total_non_wasteland_provinces);
+   return CalculateResources(resource_mapper, resource_totals, vic3_state_buildings, fraction);
+}
+
+
+std::set<std::string> DetermineCores(const vic3::State& vic3_state, const std::optional<std::string>& state_owner)
+{
+   if (vic3_state.IsIncorporated() && state_owner.has_value())
+   {
+      return {*state_owner};
+   }
+   return {};
+}
+
+
 hoi4::States CreateStates(const vic3::World& source_world,
     const mappers::WorldMapper& world_mapper,
     const hoi4::WorldFramework& world_framework,
@@ -1006,18 +1330,8 @@ hoi4::States CreateStates(const vic3::World& source_world,
        MapVic3ProvincesToStateNames(source_world.GetStateRegions());
    std::map<std::string, std::string> hoi4_state_names_to_vic3_state_names;
    mappers::InfrastructureMapper infrastructure_mapper(source_world.GetStates());
-   hoi4::Resources resource_totals;
-   if (config.dynamic_resources)
-   {
-      const auto& all_buildings = source_world.GetBuildings().GetStorage();
-      for (const auto& [id, buildings]: all_buildings)
-      {
-         for (const auto& name: GetResourceNames())
-         {
-            resource_totals[name] += world_mapper.resource_mapper.CalculateScore(name, buildings);
-         }
-      }
-   }
+   const hoi4::Resources resource_totals =
+       CalculateResourceTotals(source_world.GetBuildings(), world_mapper.resource_mapper, config.dynamic_resources);
 
    for (const auto& vic3_state_id: vic3_state_ids_by_vic3_industry)
    {
@@ -1028,16 +1342,8 @@ hoi4::States CreateStates(const vic3::World& source_world,
          // I can't think how this would happen, so we'd better force people to the forums if it does.
          throw std::runtime_error("Something has gone very wrong.");
       }
-      std::optional<std::string> state_owner;
-      if (const std::optional<int>& vic3_state_owner = vic3_state_itr->second.GetOwnerNumber();
-          vic3_state_owner.has_value())
-      {
-         state_owner = world_mapper.country_mapper.GetHoiTag(*vic3_state_owner);
-         if (!state_owner.has_value())
-         {
-            Log(LogLevel::Warning) << fmt::format("Could not get tag for owner of Vic3 state {}.", vic3_state_id);
-         }
-      }
+      const std::optional<std::string> state_owner =
+          DetermineStateOwner(vic3_state_id, vic3_state_itr->second, world_mapper.country_mapper);
 
       const auto initial_connected_province_sets =
           GetConnectedProvinceSets(hoi4_provinces, map_data, world_framework.province_definitions);
@@ -1107,20 +1413,13 @@ hoi4::States CreateStates(const vic3::World& source_world,
                  TotalInfrastructureType{infrastructure});
 
 
-         hoi4::Resources resources = {};
-         if (config.dynamic_resources)
-         {
-            auto fraction = static_cast<float>(province_set.size());
-            fraction /= static_cast<float>(total_non_wasteland_provinces);
-            resources = CalculateResources(world_mapper.resource_mapper,
-                resource_totals,
-                source_world.GetBuildings().GetBuildingsInState(vic3_state_id),
-                fraction);
-         }
-         else
-         {
-            resources = AssignResources(province_set, world_framework.resources_map);
-         }
+         const hoi4::Resources resources = DetermineStateResources(province_set,
+             total_non_wasteland_provinces,
+             source_world.GetBuildings().GetBuildingsInState(vic3_state_id),
+             resource_totals,
+             world_mapper.resource_mapper,
+             world_framework.resources_map,
+             config.dynamic_resources);
 
          const std::string category = world_framework.state_categories.GetBestCategory(
              std::min(civilian_factories + military_factories + dockyards + 2, static_cast<int>(kMaxFactorySlots)));
@@ -1137,11 +1436,7 @@ hoi4::States CreateStates(const vic3::World& source_world,
                  std::round((static_cast<float>(civilian_factories + military_factories + dockyards)) / 2.0F)),
              config.debug);
 
-         std::set<std::string> cores;
-         if (vic3_state_itr->second.IsIncorporated() && state_owner.has_value())
-         {
-            cores.insert(state_owner.value());
-         }
+         const std::set<std::string> cores = DetermineCores(vic3_state_itr->second, state_owner);
 
          for (const int province: province_set)
          {
@@ -1252,11 +1547,14 @@ hoi4::States ConvertStates(const vic3::World& source_world,
 {
    const std::map<std::string, int> vic3_province_to_state_id_map =
        MapVic3ProvincesToStates(source_world.GetStates(), source_world.GetProvinceDefinitions());
-   const std::map<int, std::set<int>> vic3_state_id_to_hoi4_provinces =
-       PlaceHoi4ProvincesInStates(significant_vic3_provinces,
-           vic3_province_to_state_id_map,
-           world_mapper.province_mapper.GetHoi4ToVic3ProvinceMappings(),
-           world_framework.province_definitions);
+   std::map<int, std::set<int>> vic3_state_id_to_hoi4_provinces = PlaceHoi4ProvincesInStates(significant_vic3_provinces,
+       vic3_province_to_state_id_map,
+       world_mapper.province_mapper.GetHoi4ToVic3ProvinceMappings(),
+       world_framework.province_definitions);
+   PlaceUnplacedLandProvinces(vic3_state_id_to_hoi4_provinces,
+       world_mapper.province_mapper.GetHoi4ToVic3ProvinceMappings(),
+       world_framework.province_definitions,
+       map_data);
    const std::vector<int> vic3_state_ids_by_vic3_industry =
        SortVic3StatesByIndustryDescending(source_world.GetBuildings(), vic3_state_id_to_hoi4_provinces);
    return CreateStates(source_world,

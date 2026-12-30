@@ -1,0 +1,6 @@
+REPLACE_OR_CREATE:north_german = {
+	religion = protestant
+}
+REPLACE_OR_CREATE:elsinorian = {
+	religion = norse_pagan
+}

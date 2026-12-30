@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   run_clang_tidy:
-    name: Build, test and publish local
+    name: Run clang-tidy local
     if: github.repository_owner == 'ParadoxGameConverters'
     runs-on: [self-hosted, windows]
 
@@ -39,7 +39,13 @@ jobs:
       run: |
         call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
         cmake --preset x64-clang-tidy-windows
-        cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4 Vic3ToHoi4Tests -- -j40
+        cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4lib Vic3ToHoi4Testslib -- -j%NUMBER_OF_PROCESSORS%
+
+    - name: "Upload clang-tidy timings"
+      uses: actions/upload-artifact@v7
+      with:
+        name: clang-tidy-times
+        path: build/clang-tidy-times
 
     - name: "Cleanup"
       if: always()
@@ -47,7 +53,7 @@ jobs:
         Get-ChildItem -Path $Env:GITHUB_WORKSPACE -Recurse -Force | Remove-Item -force -recurse
 
   build_test:
-    name: Build and test foreign
+    name: Run clang-tidy foreign
     if: github.repository_owner != 'ParadoxGameConverters'
     runs-on: windows-2022
 
@@ -72,7 +78,7 @@ jobs:
       run: |
         call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
         cmake --preset x64-clang-tidy-windows
-        cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4 Vic3ToHoi4Tests -- -j%NUMBER_OF_PROCESSORS%
+        cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4lib Vic3ToHoi4Testslib -- -j%NUMBER_OF_PROCESSORS%
 
     - name: "Cleanup"
       if: always()

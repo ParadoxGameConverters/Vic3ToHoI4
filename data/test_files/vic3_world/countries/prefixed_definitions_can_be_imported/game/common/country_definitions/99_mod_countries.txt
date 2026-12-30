@@ -1,0 +1,9 @@
+REPLACE_OR_CREATE:ONE = {
+	color = { 10 10 10 }
+}
+REPLACE_OR_CREATE:THR = {
+	color = { 3 3 3 }
+}
+INJECT:TWO = {
+	color = { 20 20 20 }
+}
