@@ -32,12 +32,12 @@ std::map<int, std::set<std::string>> vic3::ImportAcquiredTechnologies(std::istre
        [&entry_parser, &country_number, &acquired_technologies, &all_acquired_technologies](
            [[maybe_unused]] const std::string& unused,
            std::istream& input_stream) {
-          const auto entry_string = commonItems::stringOfItem(input_stream).getString();
-          if (entry_string.find("{") == std::string::npos)
+          const commonItems::stringOfItem entry_item(input_stream);
+          if (entry_item.foundScalar())
           {
              return;
           }
-          std::istringstream entry_stream(entry_string);
+          std::istringstream entry_stream(entry_item.getString());
 
           country_number.reset();
           acquired_technologies.clear();

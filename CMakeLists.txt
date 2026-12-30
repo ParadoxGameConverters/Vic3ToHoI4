@@ -134,11 +134,13 @@ elseif (PLATFORM STREQUAL "Linux")
 	)
 endif (PLATFORM STREQUAL "Windows")
 
-if (PLATFORM STREQUAL "Windows")
-	target_link_libraries(ConverterFrontend LINK_PUBLIC ${LIBCURL_LIB} ${LIBCURL_DLL_LIB} commonLib) 
-elseif (PLATFORM STREQUAL "Linux")
-	target_link_libraries(ConverterFrontend LINK_PUBLIC ${wxWidgets_LIBRARIES} ${CURL_LIBRARIES} commonLib)
-endif (PLATFORM STREQUAL "Windows")
+if (NOT RUN_CLANG_TIDY)
+	if (PLATFORM STREQUAL "Windows")
+		target_link_libraries(ConverterFrontend LINK_PUBLIC ${LIBCURL_LIB} ${LIBCURL_DLL_LIB} commonLib) 
+	elseif (PLATFORM STREQUAL "Linux")
+		target_link_libraries(ConverterFrontend LINK_PUBLIC ${wxWidgets_LIBRARIES} ${CURL_LIBRARIES} commonLib)
+	endif (PLATFORM STREQUAL "Windows")
+endif (NOT RUN_CLANG_TIDY)
 
 if (PLATFORM STREQUAL "Windows" AND NOT RUN_CLANG_TIDY)
 	configure_file("external/Fronter/Fronter/Resources/converter.ico" "${FRONTER_OUTPUT_DIRECTORY}/converter.ico" COPYONLY)
@@ -206,6 +208,7 @@ set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/characters/hoi4_chara
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/countries/hoi4_countries_converter.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/countries/hoi4_country.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/countries/hoi4_country_converter.cpp")
+set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/countries/hoi4_country_colors.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/decisions/decision.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/decisions/decisions_category.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/hoi4_world/decisions/decisions_category_importer.cpp")
@@ -281,6 +284,7 @@ set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/character/character_trai
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/character/character_trait_mapper_importer.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/character/leader_type_mapper.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/character/leader_type_mapper_importer.cpp")
+set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/character/monarch_idea_pictures_importer.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/country/country_mapper.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/country/country_mapper_creator.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/mappers/culture/culture_graphics_mapper.cpp")
@@ -342,6 +346,7 @@ set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/out_hoi4/states/out_states.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/out_hoi4/technology/out_technologies.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/out_hoi4/world/out_world.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/support/converter_utils.cpp")
+set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/support/database_entries.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/support/progress_manager.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/vic3_to_hoi4_converter.cpp")
 set(CONVERTER_SOURCES ${CONVERTER_SOURCES} "src/vic3_world/buildings/building_importer.cpp")
@@ -401,8 +406,8 @@ if (PREPARE_CLANG_TIDY)
     set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 endif(PREPARE_CLANG_TIDY)
 if (RUN_CLANG_TIDY)
-	set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc)
-	#set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc --fix-errors)
+	set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc --enable-check-profile --store-check-profile=${CMAKE_SOURCE_DIR}/build/clang-tidy-times)
+	#set(CMAKE_CXX_CLANG_TIDY clang-tidy --header-filter=.*src.* --config-file=${CMAKE_SOURCE_DIR}/.clang-tidy --extra-arg=/EHsc --fix-errors --enable-check-profile --store-check-profile=${CMAKE_SOURCE_DIR}/build/clang-tidy-times)
 endif(RUN_CLANG_TIDY)
 add_library(Vic3ToHoi4lib
 	${CONVERTER_SOURCES}
@@ -412,31 +417,35 @@ if (PLATFORM STREQUAL "Windows")
 	target_compile_options(Vic3ToHoi4lib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
         /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
         /external:anglebrackets /external:W0 /WX /utf-8)
-	target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly.dll.lib)
-elseif (PLATFORM STREQUAL "Linux")
-	target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly)
-endif (PLATFORM  STREQUAL "Windows")
-
-add_executable(
-	Vic3ToHoi4
-	${MAIN_SOURCE}
- )
-set_target_properties( Vic3ToHoi4
-    PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${CONVERTER_OUTPUT_DIRECTORY}
-)
-target_precompile_headers(Vic3ToHoi4 REUSE_FROM Vic3ToHoi4lib)
-target_link_libraries(Vic3ToHoi4 LINK_PUBLIC Vic3ToHoi4lib)
-if (PLATFORM STREQUAL "Windows")
-	target_compile_options(Vic3ToHoi4 PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
-        /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
-        /external:anglebrackets /external:W0 /WX /utf-8)
-	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly.dll.lib)
-elseif (PLATFORM STREQUAL "Linux")
-	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly)
 endif (PLATFORM  STREQUAL "Windows")
 
 if (NOT RUN_CLANG_TIDY)
+	if (PLATFORM STREQUAL "Windows")
+		target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly.dll.lib)
+	elseif (PLATFORM STREQUAL "Linux")
+		target_link_libraries(Vic3ToHoi4lib LINK_PUBLIC commonLib fmtLib rakaly)
+	endif (PLATFORM  STREQUAL "Windows")
+
+	add_executable(
+		Vic3ToHoi4
+		${MAIN_SOURCE}
+	)
+	set_target_properties( Vic3ToHoi4
+		PROPERTIES
+		RUNTIME_OUTPUT_DIRECTORY ${CONVERTER_OUTPUT_DIRECTORY}
+	)
+	target_precompile_headers(Vic3ToHoi4 REUSE_FROM Vic3ToHoi4lib)
+	target_link_libraries(Vic3ToHoi4 LINK_PUBLIC Vic3ToHoi4lib)
+	if (PLATFORM STREQUAL "Windows")
+		target_compile_options(Vic3ToHoi4 PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 /w14296 
+			/w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
+			/external:anglebrackets /external:W0 /WX /utf-8)
+		target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly.dll.lib)
+	elseif (PLATFORM STREQUAL "Linux")
+		target_link_libraries(Vic3ToHoi4 LINK_PUBLIC commonLib rakaly)
+	endif (PLATFORM  STREQUAL "Windows")
+
+
 	configure_file("data/version.txt" "${FRONTER_OUTPUT_DIRECTORY}/version.txt" COPYONLY)
 	configure_file("data/readme.txt" "${FRONTER_OUTPUT_DIRECTORY}/readme.txt" COPYONLY)
 	file(COPY "data/blank_mod" DESTINATION "${CONVERTER_OUTPUT_DIRECTORY}")
@@ -461,6 +470,7 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/characters/hoi4_character_conve
 set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/characters/hoi4_character_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/countries/hoi4_countries_converter_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/countries/hoi4_country_converter_tests.cpp")
+set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/countries/hoi4_country_colors_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/countries/hoi4_country_converter_tests_tech.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/decisions/decisions_category_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/hoi4_world/decisions/decision_importer_tests.cpp")
@@ -531,6 +541,7 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/character/character_trait_mapper_i
 set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/character/character_trait_mapper_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/character/leader_type_mapper_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/character/leader_type_mapper_tests.cpp")
+set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/character/monarch_idea_pictures_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/country/country_mapper_creator_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/country/country_mapper_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/mappers/culture/culture_graphics_mapper_importer_tests.cpp")
@@ -570,6 +581,7 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/events/out_event_option_tests.cpp
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/flags/out_flags_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/focus_trees/out_focus_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/focus_trees/out_focus_tree_tests.cpp")
+set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/ideas/out_ideas_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/localizations/out_localizations_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/map/out_buildings_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/map/out_building_tests.cpp")
@@ -589,6 +601,7 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/states/out_states_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/states/out_state_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/technology/out_technologies_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/out_hoi4/world/out_world_tests.cpp")
+set(TEST_SOURCES ${TEST_SOURCES} "src/support/database_entries_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/buildings/buildings_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/buildings/buildings_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/buildings/building_importer_tests.cpp")
@@ -633,34 +646,42 @@ set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/wars/war_importer_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_builder_tests.cpp")
 set(TEST_SOURCES ${TEST_SOURCES} "src/vic3_world/world/vic3_world_importer_tests.cpp")
 
-add_executable(
-	Vic3ToHoi4Tests
-	${TEST_SOURCES}
- )
-set_target_properties(Vic3ToHoi4Tests
-    PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${TEST_OUTPUT_DIRECTORY}
-)
-target_precompile_headers(Vic3ToHoi4Tests REUSE_FROM Vic3ToHoi4lib)
+
+add_library(Vic3ToHoi4Testslib ${TEST_SOURCES})
+target_precompile_headers(Vic3ToHoi4Testslib REUSE_FROM Vic3ToHoi4lib)
 if (PLATFORM STREQUAL "Windows")
-    target_compile_options(Vic3ToHoi4Tests PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
-        /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
-        /external:anglebrackets /external:W0 /WX /utf-8)
+	target_compile_options(Vic3ToHoi4Testslib PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
+		/w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
+		/external:anglebrackets /external:W0 /WX /utf-8)
 elseif (PLATFORM STREQUAL "Linux")
 endif (PLATFORM STREQUAL "Windows")
 
-file(COPY "data/blank_mod" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
-file(COPY "data/test_files" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
-file(COPY "data/test_files/configurables" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
-if (PLATFORM STREQUAL "Windows")
-	configure_file("external/rakaly/rakaly.dll" "${TEST_OUTPUT_DIRECTORY}/rakaly.dll" COPYONLY)
-endif (PLATFORM STREQUAL "Windows")
+if (NOT RUN_CLANG_TIDY)
+	add_executable(Vic3ToHoi4Tests ${TEST_SOURCES})
+	set_target_properties(Vic3ToHoi4Tests
+		PROPERTIES
+		RUNTIME_OUTPUT_DIRECTORY ${TEST_OUTPUT_DIRECTORY}
+	)
+	target_precompile_headers(Vic3ToHoi4Tests REUSE_FROM Vic3ToHoi4lib)
+	if (PLATFORM STREQUAL "Windows")
+		target_compile_options(Vic3ToHoi4Tests PRIVATE /permissive /W4 /w14242 /w14254 /w14263 /w14265 /w14287 /we4289 
+			/w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928 
+			/external:anglebrackets /external:W0 /WX /utf-8)
+	elseif (PLATFORM STREQUAL "Linux")
+	endif (PLATFORM STREQUAL "Windows")
+	file(COPY "data/blank_mod" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
+	file(COPY "data/test_files" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
+	file(COPY "data/test_files/configurables" DESTINATION "${TEST_OUTPUT_DIRECTORY}")
+	if (PLATFORM STREQUAL "Windows")
+		configure_file("external/rakaly/rakaly.dll" "${TEST_OUTPUT_DIRECTORY}/rakaly.dll" COPYONLY)
+	endif (PLATFORM STREQUAL "Windows")
 
-target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4lib GtestLib)
+	target_link_libraries(Vic3ToHoi4Tests LINK_PUBLIC Vic3ToHoi4lib GtestLib)
 
-enable_testing()
+	enable_testing()
 
-add_test(NAME Vic3ToHoI4Tests COMMAND Vic3ToHoI4Tests WORKING_DIRECTORY ${TEST_OUTPUT_DIRECTORY})
+	add_test(NAME Vic3ToHoI4Tests COMMAND Vic3ToHoI4Tests WORKING_DIRECTORY ${TEST_OUTPUT_DIRECTORY})
+endif (NOT RUN_CLANG_TIDY)
 
 ####  Coverage ####
 
@@ -742,4 +763,4 @@ add_library(run_clang_tidy
  )
 target_link_libraries(run_clang_tidy pthread)
 set_target_properties(run_clang_tidy PROPERTIES CXX_CLANG_TIDY "${CLANG_TIDY_COMMAND}")
-add_dependencies(run_clang_tidy Vic3ToHoi4 Vic3ToHoi4Tests)
+add_dependencies(run_clang_tidy Vic3ToHoi4lib Vic3ToHoi4Testslib)

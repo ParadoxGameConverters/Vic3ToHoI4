@@ -32,8 +32,8 @@ std::map<int, date> vic3::ImportElections(std::istream& input_stream)
        [&elections, &empty_elections, &democracies, &last_election, &country_number, &election_parser](
            [[maybe_unused]] const std::string& number_string,
            std::istream& input_stream) {
-          const std::string election_string = commonItems::stringOfItem(input_stream).getString();
-          if (election_string.find("{") == std::string::npos)
+          const commonItems::stringOfItem election_item(input_stream);
+          if (election_item.foundScalar())
           {
              ++empty_elections;
              return;
@@ -42,7 +42,7 @@ std::map<int, date> vic3::ImportElections(std::istream& input_stream)
           last_election = date{};
           country_number.reset();
 
-          std::istringstream election_stream(election_string);
+          std::istringstream election_stream(election_item.getString());
           election_parser.parseStream(election_stream);
 
           if (!country_number)

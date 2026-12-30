@@ -5,14 +5,14 @@ steel = {
   bonus = 0.1
   bonus_building = building_steel_factory
   bonus_building = building_steel_mill
-  total = 2565
+  total = 2596
 }
 oil = {
   base = {
     building_oil_rig = 1
   }
   bonus = 0.1
-  total = 1224
+  total = 1210
 }
 aluminium = {
   base = {
@@ -20,14 +20,14 @@ aluminium = {
   }
   bonus = 0.1
   bonus_building = building_power_plant
-  total = 1184
+  total = 1205
 }
 chromium = {
   base = {
     building_lead_mine = 1
   }
   bonus = 0.1
-  total = 1251
+  total = 1345
 }
 rubber = {
   base = {
@@ -35,7 +35,7 @@ rubber = {
   }
   bonus = 0.0
   bonus_building = building_dye_plantation
-  total = 1033
+  total = 1032
 }
 tungsten = {
   base = {
@@ -47,12 +47,12 @@ tungsten = {
   }
   bonus = 0.2
   bonus_building = building_coal_mine
-  total = 1191
+  total = 1346
 }
 coal = {
   base = {
     building_coal_mine = 1
   }
   bonus = 0.0
-  total = 1436
+  total = 1466
 }

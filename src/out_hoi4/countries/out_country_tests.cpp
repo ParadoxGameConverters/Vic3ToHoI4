@@ -123,6 +123,35 @@ TEST(Outhoi4CountriesOutcountryTests, ColorCanBeSetInCommonCountriesFile)  // NO
 }
 
 
+TEST(Outhoi4CountriesOutcountryTests, GraphicalCulturesCanBeSetInCommonCountriesFile)  // NOLINT(cert-err58-cpp)
+{
+   create_directories("output/GraphicalCulturesCanBeSetInCommonCountriesFile/common/countries");
+
+   const hoi4::Country country({
+       .tag = "TAG",
+       .color = commonItems::Color(std::array{1, 2, 3}),
+       .graphics_block = {.graphical_culture = "asian_gfx", .graphical_culture_2d = "asian_2d"},
+   });
+   OutputCommonCountriesFile("GraphicalCulturesCanBeSetInCommonCountriesFile", country);
+
+   const path tag_path("output/GraphicalCulturesCanBeSetInCommonCountriesFile/common/countries/TAG.txt");
+   ASSERT_TRUE(commonItems::DoesFileExist(tag_path));
+   std::ifstream country_file(tag_path);
+   ASSERT_TRUE(country_file.is_open());
+   std::stringstream country_file_stream;
+   std::copy(std::istreambuf_iterator<char>(country_file),
+       std::istreambuf_iterator<char>(),
+       std::ostreambuf_iterator<char>(country_file_stream));
+   country_file.close();
+
+   std::stringstream expected_one;
+   expected_one << "graphical_culture = asian_gfx\n";
+   expected_one << "graphical_culture_2d = asian_2d\n";
+   expected_one << "color = rgb { 1 2 3 }";
+   EXPECT_EQ(country_file_stream.str(), expected_one.str());
+}
+
+
 TEST(Outhoi4CountriesOutcountryTests, TagsAreAddedToTagsFile)  // NOLINT(cert-err58-cpp)
 {
    const hoi4::Country country({.tag = "TAG"});

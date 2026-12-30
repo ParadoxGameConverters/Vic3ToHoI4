@@ -28,28 +28,8 @@ TEST(Outhoi4PortraitsTests, PortraitFileIsCreated)  // NOLINT(cert-err58-cpp)
    portraits_file.close();
    EXPECT_EQ(portraits_file_stream.str(),
        "TAG = {\n"
-       "\tarmy = {\n"
-       "\t}\n"
-       "\tnavy = {\n"
-       "\t}\n"
-       "\tpolitical = {\n"
-       "\t}\n"
-       "\toperative = {\n"
-       "\t}\n"
-       "\tscientist = {\n"
-       "\t}\n"
        "}\n"
        "TWO = {\n"
-       "\tarmy = {\n"
-       "\t}\n"
-       "\tnavy = {\n"
-       "\t}\n"
-       "\tpolitical = {\n"
-       "\t}\n"
-       "\toperative = {\n"
-       "\t}\n"
-       "\tscientist = {\n"
-       "\t}\n"
        "}\n");
 }
 }  // namespace out

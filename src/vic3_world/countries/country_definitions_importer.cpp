@@ -8,6 +8,8 @@
 
 #include <filesystem>
 
+#include "src/support/database_entries.h"
+
 
 
 using std::filesystem::path;
@@ -35,7 +37,7 @@ std::map<std::string, commonItems::Color> vic3::ImportCountryColorDefinitions(
           try
           {
              commonItems::Color color = color_factory.getColor(input_stream);
-             color_definitions.emplace(current_tag, color);
+             AddDatabaseEntry(color_definitions, current_tag, color);
           }
           catch (...)
           {

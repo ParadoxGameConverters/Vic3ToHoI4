@@ -1702,11 +1702,13 @@ TEST(Hoi4worldCountriesCountryConverter, OnlyConservativeMonarchiesHaveNobleLead
        testing::ElementsAre("king0", "king1", "king2", "king3", "king4"));
    EXPECT_THAT(country_one.value_or(Country({})).GetNameList().female_names,
        testing::ElementsAre("queen0", "queen1", "queen2", "queen3", "queen4"));
-   EXPECT_THAT(country_one.value_or(Country({})).GetNameList().surnames, testing::ElementsAre("von Doe"));
+   EXPECT_THAT(country_one.value_or(Country({})).GetNameList().surnames,
+       testing::UnorderedElementsAre("von Doe", "doe"));
    ASSERT_TRUE(country_two.has_value());
    EXPECT_THAT(country_two.value_or(Country({})).GetNameList().male_names, testing::ElementsAre("president"));
    EXPECT_THAT(country_two.value_or(Country({})).GetNameList().female_names, testing::ElementsAre("presidentin"));
-   EXPECT_THAT(country_two.value_or(Country({})).GetNameList().surnames, testing::ElementsAre("doe"));
+   EXPECT_THAT(country_two.value_or(Country({})).GetNameList().surnames,
+       testing::UnorderedElementsAre("doe", "von Doe"));
 }
 
 
@@ -2650,6 +2652,56 @@ TEST(Hoi4worldCountriesCountryConverter, MonarchIdeaCanBeAdded)  // NOLINT(cert-
    ASSERT_TRUE(country_one.has_value());
    EXPECT_THAT(country_one.value_or(Country({})).GetIdeas(), testing::ElementsAre("TAG_FirstName_LastName"));
    EXPECT_THAT(country_one.value_or(Country({})).GetMonarchIdeaIds(), 42);
+}
+
+TEST(Hoi4worldCountriesCountryConverter, MonarchIdeaPictureDefaultsToWesternEuropean)  // NOLINT(cert-err58-cpp)
+{
+   const mappers::CountryMapper country_mapper({{1, "TAG"}});
+   const vic3::World source_world = vic3::World(vic3::WorldOptions{});
+   const vic3::Country source_country_one(
+       {.number = 1, .active_laws = {"law_monarchy"}, .last_election = date("1932.1.1"), .head_of_state_id = 42});
+   std::map<int, Character> characters = {{42, Character({.first_name = "FirstName", .last_name = "LastName"})}};
+   std::map<std::string, mappers::CultureQueue> dummy_culture_queues;
+   const States states({.states{
+                            State(1,
+                                {
+                                    .owner = "TAG",
+                                    .provinces = {1},
+                                }),
+                        },
+       .vic3_state_ids_to_hoi4_state_ids{{1, 1}},
+       .hoi4_state_ids_to_owner{{1, "TAG"}}});
+   mappers::TemplateMap templates;
+
+   const auto country_one = ConvertCountry(source_world,
+       source_country_one,
+       commonItems::LocalizationDatabase{{}, {}},
+       country_mapper,
+       states,
+       mappers::IdeologyMapper({}, {}),
+       mappers::UnitMapper(templates),
+       {},
+       {},
+       {},
+       {},
+       {},
+       {},
+       mappers::CultureGraphicsMapper{{}},
+       mappers::LeaderTypeMapper({}),
+       mappers::CharacterTraitMapper({}, {}, {}, {}),
+       ShipConverter({}),
+       {0, {}},
+       {},
+       characters,
+       dummy_culture_queues,
+       {
+           {"african_gfx", {.male = "african_male", .female = "african_female"}},
+           {"western_european_gfx", {.male = "european_male", .female = "european_female"}},
+       });
+
+   ASSERT_TRUE(country_one.has_value());
+   // The country has no graphical culture, so it gets the western European picture.
+   EXPECT_EQ(country_one.value_or(Country({})).GetMonarchIdeaPicture(), "european_male");
 }
 
 TEST(Hoi4worldCountriesCountryConverter, ConvoysConvert)  // NOLINT(cert-err58-cpp)

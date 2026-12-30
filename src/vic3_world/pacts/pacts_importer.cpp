@@ -19,12 +19,12 @@ std::map<int, vic3::Pact> vic3::ImportPacts(std::istream& input_stream)
    database_parser.registerRegex(commonItems::integerRegex,
        [&pact_importer, &pacts](const std::string& number_string, std::istream& input_stream) {
           const int id = std::stoi(number_string);
-          const std::string pact_string = commonItems::stringOfItem(input_stream).getString();
-          if (pact_string.find('{') == std::string::npos)
+          const commonItems::stringOfItem pact_item(input_stream);
+          if (pact_item.foundScalar())
           {
              return;
           }
-          std::istringstream pact_stream(pact_string);
+          std::istringstream pact_stream(pact_item.getString());
 
           pacts.emplace(id, pact_importer.ImportPact(pact_stream));
        });
