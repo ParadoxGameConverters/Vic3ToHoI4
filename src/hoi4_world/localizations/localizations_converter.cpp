@@ -544,6 +544,72 @@ commonItems::LocalizationDatabase ConvertStateLocalizations(const commonItems::L
 
 
 
+// Names a faction after its leader, e.g. "British Bloc", for languages that put the noun first and those that
+// don't.
+commonItems::LocalizationBlock BuildPowerBlocNameBlock(const std::string& key,
+    const commonItems::LocalizationBlock& adjective_block,
+    const std::map<std::string, std::string>& nouns)
+{
+   commonItems::LocalizationBlock name_block(key, adjective_block);
+   name_block.ModifyForEveryLanguage([&nouns](const std::string& adjective, const std::string& language) {
+      const auto noun_itr = nouns.find(language);
+      const std::string& noun = noun_itr != nouns.end() ? noun_itr->second : nouns.at("english");
+      if (language == "braz_por" || language == "french" || language == "spanish")
+      {
+         return fmt::format("{} {}", noun, adjective);
+      }
+      if (language == "japanese")
+      {
+         return fmt::format("{}{}", adjective, noun);
+      }
+      return fmt::format("{} {}", adjective, noun);
+   });
+   return name_block;
+}
+
+
+// <TAG>_power_bloc_faction, the name of the faction a power bloc leader may found, after the Vic3 bloc.
+void ConvertPowerBlocLocalizations(const commonItems::LocalizationDatabase& vic3_localizations,
+    const std::map<std::string, hoi4::Country>& hoi4_countries,
+    commonItems::LocalizationDatabase& country_localizations)
+{
+   const std::map<std::string, std::string> bloc_nouns{
+       {"english", "Bloc"},
+       {"braz_por", "Bloco"},
+       {"french", "Bloc"},
+       {"german", "Block"},
+       {"japanese", "ブロック"},
+       {"polish", "Blok"},
+       {"russian", "блок"},
+       {"spanish", "Bloque"},
+   };
+
+   for (const auto& [tag, country]: hoi4_countries)
+   {
+      const std::optional<commonItems::LocalizationBlock> adjective_block =
+          country_localizations.GetLocalizationBlock(fmt::format("{}_ADJ", tag));
+
+      if (const std::optional<hoi4::PowerBloc>& power_bloc = country.GetPowerBloc(); power_bloc.has_value())
+      {
+         const std::string key = fmt::format("{}_power_bloc_faction", tag);
+         if (const std::optional<commonItems::LocalizationBlock> bloc_name_block =
+                 vic3_localizations.GetLocalizationBlock(power_bloc->name);
+             bloc_name_block.has_value())
+         {
+            country_localizations.AddOrModifyLocalizationBlock(key,
+                commonItems::LocalizationBlock(key, *bloc_name_block));
+         }
+         else if (adjective_block.has_value())
+         {
+            country_localizations.AddOrModifyLocalizationBlock(key,
+                BuildPowerBlocNameBlock(key, *adjective_block, bloc_nouns));
+         }
+      }
+   }
+}
+
+
+
 commonItems::LocalizationDatabase ConvertVictoryPointLocalizations(
     const commonItems::LocalizationDatabase& vic3_localizations,
     const std::map<std::string, vic3::StateRegion>& vic3_state_regions,
@@ -841,6 +907,7 @@ hoi4::Localizations hoi4::ConvertLocalizations(const commonItems::LocalizationDa
        ConvertCharacterLocalizations(vic3_localizations, vic3_characters);
    commonItems::LocalizationDatabase idea_localizations =
        ConvertIdeaLocalizations(vic3_localizations, hoi4_countries, hoi4_characters);
+   ConvertPowerBlocLocalizations(vic3_localizations, hoi4_countries, country_localizations);
 
    return {country_localizations,
        state_localizations,

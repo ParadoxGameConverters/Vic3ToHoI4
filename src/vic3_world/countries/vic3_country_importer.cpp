@@ -123,6 +123,17 @@ vic3::CountryImporter::CountryImporter()
          options_.head_of_state_id = static_cast<int>(temp_number);
       }
    });
+   country_parser_.registerKeyword("power_bloc_as_core", [this](std::istream& input_stream) {
+      const int64_t temp_number = commonItems::getLlong(input_stream);
+      if (temp_number == 4294967295)
+      {
+         options_.power_bloc.reset();
+      }
+      else
+      {
+         options_.power_bloc = static_cast<int>(temp_number);
+      }
+   });
 
    country_parser_.registerKeyword("dead", [this](std::istream& input_stream) {
       options_.is_dead = commonItems::getString(input_stream) == "yes";

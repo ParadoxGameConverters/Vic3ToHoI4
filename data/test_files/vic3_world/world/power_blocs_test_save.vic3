@@ -1,0 +1,287 @@
+SAV01020000000000000000
+meta_data={
+	game_date=1923.6.10.12
+	mods={ "Test Mod" "Test Mod Two" }
+}
+
+playthrough_id = "ff872f63-9112-4032-a128-cf020e7bb8a1"
+country_manager={
+	database={
+0=none
+1={
+	definition="TAG"
+	cultures={ 0 }
+	ruler=1
+	power_bloc_as_core=0
+}
+2=none
+3={
+	definition="TWO"
+	cultures={ 1 }
+	ruler=5
+}
+	}
+}
+states={
+	database = {
+0 = {
+	provinces={
+		provinces={ 1 2 }
+	}
+	region="STATE_ZERO"
+}
+1 = {
+	country=3
+	provinces={
+		provinces={ 10 2 }
+	}
+	region="STATE_ONE"
+}
+2 = {
+	country=133
+	provinces={
+		provinces={ 20 0 }
+	}
+	region="STATE_TWO"
+}
+	}
+}
+technology={
+	database={
+1={
+	country=1
+	acquired_technologies={ technology_one technology_two }
+}
+2=none
+3={
+	country=3
+	acquired_technologies={ technology_three }
+}
+	}
+}
+building_manager={
+	database={
+0={
+	building=building_government_administration
+	state=1
+	goods_sales=1.0000
+}
+	}
+}
+interest_groups={
+	database={
+0=none
+1={
+	country=1
+	definition=ig_devout
+	leader=1
+	clout=0.34881
+	in_government=yes
+}
+2={
+	country=1
+	definition=ig_landowners
+	leader=2
+	clout=0.15406
+}
+3={
+	country=3
+	definition=ig_devout
+	leader=5
+	clout=0.34652
+	in_government=yes
+}
+	}
+}
+military_formation_manager={
+	database={
+1234={
+  country=1
+  type=army
+  name="Formation Name"
+  ordinal_number=2
+  position={ 4743.02784 910.80912 }
+  organization=25
+  current_location={
+    type=hq
+    identity=50331767
+  }
+  target_location={
+    type=hq
+    identity=50331767
+  }
+  building_to_expected_units_map={
+8061={
+      unit_types_num_list={
+combat_unit_type_shrapnel_artillery=2 combat_unit_type_dragoons=3 combat_unit_type_trench_infantry=8 combat_unit_type_siege_artillery=2       }
+    } 11850={
+      unit_types_num_list={
+combat_unit_type_skirmish_infantry=8       }
+    } 50334733={
+      unit_types_num_list={
+combat_unit_type_trench_infantry=16       }
+    }   }
+}
+5678={
+  country=3
+  type=fleet
+}
+	}
+}
+country_rankings={
+	average_prestige=170
+	highest_prestige=5544
+	country_rankings={ {
+			rank=great_power			target=great_power			prestige=2034
+			score=3
+			country=1
+		}
+ {
+			rank=major_power			target=major_power			prestige=697
+			score=8
+			country=9
+			date=1921.2.18
+		}
+ }
+}
+power_bloc_manager={
+	database={
+0={
+	status=active
+	name={
+		name={
+			localized_name="TEST_BLOC"
+		}
+	}
+	identity="identity_sovereign_empire"
+	principles={
+		"principle_vassalization_3" "principle_defensive_cooperation_1"
+	}
+	founder=1
+	leader=1
+}
+1=none
+	}
+}
+laws={
+	database={
+0={
+	law=law_chiefdom	country=1
+}
+1={
+	law=law_monarchy	country=1
+	active=yes
+	activation_date=1836.1.1
+}
+	}
+}
+cultures={
+	database={
+0 = {
+	type=welsh
+}
+1 = {
+	type=scottish
+}
+	}
+}
+character_manager={
+	database={
+0=none
+1={
+first_name=Valery
+last_name=Konev
+culture=0
+role=politician
+ideology=ideology_abolitionist
+traits = { imperious basic_political_operator }
+}
+2={
+first_name=Malobe
+last_name=Mande
+culture=0
+role=general
+rank="commander_rank_2"
+formation = 1234
+}
+3=none
+4={
+first_name=Allois
+last_name=Ullrich
+culture=1
+role=agitator
+}
+5={
+first_name=Petru
+last_name=Mergulet
+culture=1
+role=politician
+role=general
+rank="commander_rank_ruler"
+formation = 1234
+}
+6={
+first_name=Martin
+last_name=Cassel
+culture=0
+role=agitator
+}
+	}
+	country_character_map={
+max=537
+1 = { 1 2 4 }
+3 = { 5 }
+	}
+	character_ig_map={
+max=6746
+1=1
+2=2
+4=1
+5=3
+	}
+	home_hq_character_map={
+max=643
+23561={ 5 }
+12516={ 2 }
+	}
+	exile_pool={
+max=6743
+6={"ig_devout"}
+	}
+	exile_country_map={
+max=6743
+4="TWO"
+6="TAG"
+	}
+}
+pacts={
+	database={
+0={
+		first=1
+		second=3
+		action=puppet start_date=1836.1.1
+}
+1={
+		first=3
+		second=1
+		action=alliance start_date=1836.1.1
+}
+	}
+}
+cultures={
+	database={
+		0={
+			type="welsh"
+			core_states={
+				"STATE_ONE"
+				"STATE_TWO"
+			}
+		}
+		1={
+			type="scottish"
+			core_states={
+				"STATE_TWO"
+			}
+		}
+	}
+}

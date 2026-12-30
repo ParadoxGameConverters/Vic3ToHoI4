@@ -19,6 +19,7 @@
 #include "src/hoi4_world/map/railways_converter.h"
 #include "src/hoi4_world/map/resources_map_importer.h"
 #include "src/hoi4_world/map/strategic_regions_importer.h"
+#include "src/hoi4_world/power_blocs/hoi4_power_blocs_converter.h"
 #include "src/hoi4_world/roles/roles_importer.h"
 #include "src/hoi4_world/roles/stories_creator.h"
 #include "src/hoi4_world/states/default_states_importer.h"
@@ -324,6 +325,7 @@ hoi4::World hoi4::ConvertWorld(const commonItems::ModFilesystem& hoi4_mod_filesy
        world_mapper.country_mapper,
        countries);
    LogVictoryPointData(states.states);
+   AssignPowerBlocs(source_world.GetPowerBlocs(), world_mapper.country_mapper, countries);
    ProgressManager::AddProgress(5);
 
    ConvertWars(source_world.GetWars(), world_mapper.country_mapper, countries);

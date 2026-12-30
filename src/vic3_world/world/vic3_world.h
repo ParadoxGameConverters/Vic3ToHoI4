@@ -16,6 +16,7 @@
 #include "src/vic3_world/institutions/institution.h"
 #include "src/vic3_world/interest_groups/interest_group.h"
 #include "src/vic3_world/pacts/pact.h"
+#include "src/vic3_world/power_blocs/power_bloc.h"
 #include "src/vic3_world/provinces/vic3_province_definitions.h"
 #include "src/vic3_world/states/state_region.h"
 #include "src/vic3_world/states/vic3_state.h"
@@ -42,6 +43,7 @@ struct WorldOptions
    Ideologies ideologies;
    std::map<int, std::vector<Institution>> institutions;
    std::vector<War> wars;
+   std::map<int, PowerBloc> power_blocs;
    int playthrough_id = 0;
 };
 
@@ -65,6 +67,7 @@ class World
        ideologies_(std::move(world_options.ideologies)),
        institutions_(world_options.institutions),
        wars_(std::move(world_options.wars)),
+       power_blocs_(std::move(world_options.power_blocs)),
        playthrough_id_(world_options.playthrough_id)
    {
    }
@@ -97,6 +100,7 @@ class World
       return {};
    }
    [[nodiscard]] const std::vector<War>& GetWars() const { return wars_; }
+   [[nodiscard]] const std::map<int, PowerBloc>& GetPowerBlocs() const { return power_blocs_; }
 
    [[nodiscard]] int GetPlaythroughId() const { return playthrough_id_; }
 
@@ -116,6 +120,7 @@ class World
    Ideologies ideologies_;
    std::map<int, std::vector<Institution>> institutions_;
    std::vector<War> wars_;
+   std::map<int, PowerBloc> power_blocs_;
 
    int playthrough_id_ = 0;  // Seed, for deterministic results across conversions for the same series of saves
 };
