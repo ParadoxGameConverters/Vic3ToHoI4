@@ -192,6 +192,30 @@ void out::OutputCommonCharactersFile(const path& output_name,
 }
 
 
+namespace
+{
+
+void OutputFaction(std::ostream& output, const hoi4::Country& country)
+{
+   if (country.GetFactionMembers().empty())
+   {
+      return;
+   }
+
+   output << "create_faction_from_template = {\n";
+   output << "\ttemplate = faction_template_converter_alliance\n";
+   output << fmt::format("\tname = {}_alliance_faction\n", country.GetTag());
+   output << "}\n";
+   output << fmt::format("add_to_faction = {}\n", country.GetTag());
+   for (const std::string& member: country.GetFactionMembers())
+   {
+      output << fmt::format("add_to_faction = {}\n", member);
+   }
+}
+
+}  // namespace
+
+
 void out::OutputCountryHistory(const path& output_name,
     const hoi4::Country& country,
     const std::map<int, hoi4::Character>& characters)
@@ -247,6 +271,8 @@ void out::OutputCountryHistory(const path& output_name,
    country_history << fmt::format("set_stability = {}\n", country.GetStability());
    country_history << fmt::format("set_war_support = {:.2f}\n", hoi4::Country::GetWarSupport());
    country_history << "\n";
+
+   OutputFaction(country_history, country);
 
    country_history << country.GetTechnologies();
 

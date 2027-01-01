@@ -89,6 +89,18 @@ configuration::Configuration configuration::ImportConfiguration(const path& conf
       }
    });
 
+   configuration_parser.registerKeyword("create_factions", [&configuration](std::istream& stream) {
+      configuration.create_factions = commonItems::getString(stream) == "yes";
+      if (configuration.create_factions)
+      {
+         Log(LogLevel::Info) << "\tFactions from alliances will be created";
+      }
+      else
+      {
+         Log(LogLevel::Info) << "\tFactions from alliances will not be created";
+      }
+   });
+
    configuration_parser.parseFile(configuration_file);
 
    if (configuration.output_name.empty())

@@ -24,6 +24,7 @@ TEST(ConfigurationTest, DefaultsAreDefaulted)  // NOLINT(cert-err58-cpp)
    EXPECT_FALSE(configuration.debug);
    EXPECT_EQ(configuration.output_name, "test_save");  // if not specified, derived from the save
    EXPECT_TRUE(configuration.dynamic_resources);
+   EXPECT_FALSE(configuration.create_factions);
 }
 
 
@@ -75,6 +76,7 @@ TEST(ConfigurationTest, ItemsCanBeImported)  // NOLINT(cert-err58-cpp)
    EXPECT_TRUE(configuration.debug);
    EXPECT_EQ(configuration.output_name, "test_output_name");
    EXPECT_FALSE(configuration.dynamic_resources);
+   EXPECT_TRUE(configuration.create_factions);
 }
 
 
@@ -97,6 +99,7 @@ TEST(ConfigurationTest, ItemsAreLoggedWhenImported)  // NOLINT(cert-err58-cpp)
    EXPECT_THAT(log.str(), testing::HasSubstr(R"(Debug is active)"));
    EXPECT_THAT(log.str(), testing::HasSubstr(R"(Using output name test_output_name)"));
    EXPECT_THAT(log.str(), testing::HasSubstr(R"(Dynamic resources is not active)"));
+   EXPECT_THAT(log.str(), testing::HasSubstr(R"(Factions from alliances will be created)"));
 
    std::cout.rdbuf(cout_buffer);
 }

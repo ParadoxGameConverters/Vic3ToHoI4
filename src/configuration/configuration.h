@@ -28,6 +28,7 @@ struct Configuration
    bool debug = false;
    std::string output_name;
    bool dynamic_resources = true;
+   bool create_factions = false;
 
    void VerifyVic3Path() const
    {

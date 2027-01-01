@@ -46,3 +46,22 @@ option = {
 		}
 	}
 }
+option = {
+	name = create_factions
+	displayName = CREATE_FACTIONS
+	tooltip = CREATE_FACTIONSTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = NO
+			tooltip = CREATE_FACTIONSNOTIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = YES
+			tooltip = CREATE_FACTIONSYESTIP
+			default = false
+		}
+	}
+}
