@@ -1,0 +1,12 @@
+soundeffect = {
+    name = "SIA_infantry_idle"
+    sounds = {
+		sound = "sia_idle_001"
+    }
+}
+soundeffect = {
+    name = "SIA_infantry_empty"
+    sounds = {
+		sound = "sia_other_001"
+    }
+}

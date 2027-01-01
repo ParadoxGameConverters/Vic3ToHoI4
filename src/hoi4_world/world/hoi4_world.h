@@ -19,6 +19,7 @@
 #include "src/hoi4_world/map/buildings.h"
 #include "src/hoi4_world/map/railways.h"
 #include "src/hoi4_world/map/strategic_regions.h"
+#include "src/hoi4_world/sounds/sound_effect.h"
 #include "src/hoi4_world/states/hoi4_states.h"
 #include "src/vic3_world/cultures/culture_definition.h"
 
@@ -44,6 +45,7 @@ struct WorldOptions
    std::map<std::string, std::set<int>> homelands;
    // culture -> countries with culture as primary culture
    std::map<std::string, std::set<std::string>> primary_culture_countries;
+   std::vector<SoundEffect> sound_effects;
 };
 
 
@@ -63,7 +65,8 @@ class World
        characters_(std::move(options.characters)),
        culture_definitions_(std::move(options.culture_definitions)),
        homelands_(std::move(options.homelands)),
-       primary_culture_countries_(std::move(options.primary_culture_countries))
+       primary_culture_countries_(std::move(options.primary_culture_countries)),
+       sound_effects_(std::move(options.sound_effects))
    {
    }
 
@@ -86,6 +89,7 @@ class World
    {
       return primary_culture_countries_;
    }
+   [[nodiscard]] const std::vector<SoundEffect>& GetSoundEffects() const { return sound_effects_; }
    [[nodiscard]] const std::set<DecisionsCategory>& GetDecisionsCategories() const { return decisions_categories_; }
    [[nodiscard]] const std::map<std::string, std::vector<Decision>>& GetDecisionsInCategories() const
    {
@@ -134,6 +138,7 @@ class World
    std::map<std::string, std::set<int>> homelands_;
    // culture -> cultures with countries as primary culture
    std::map<std::string, std::set<std::string>> primary_culture_countries_;
+   std::vector<SoundEffect> sound_effects_;
 
    std::set<DecisionsCategory> decisions_categories_;
    std::map<std::string, std::vector<Decision>> decisions_in_categories_;

@@ -1,0 +1,13 @@
+category = {
+	name = "Effects"
+	soundeffects = {
+		tank_engine_idle
+	}
+}
+
+soundeffect = {
+	name = tank_engine_idle
+	sounds = {
+		sound = tank_engine_idle_001
+	}
+}
