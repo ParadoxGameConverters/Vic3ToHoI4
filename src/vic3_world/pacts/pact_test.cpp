@@ -15,4 +15,11 @@ TEST(Vic3WorldPact, SubjectRelationshipsAreDetermined)  // NOLINT(cert-err58-cpp
    const Pact alliance = Pact(PactPartners{.first = 2, .second = 3}, "alliance", date(""), std::nullopt);
    EXPECT_FALSE(alliance.IsSubjectRelationship());
 }
+
+
+TEST(Vic3WorldPact, CrownLandsAreSubjectRelationships)  // NOLINT(cert-err58-cpp)
+{
+   const Pact crown_land = Pact(PactPartners{.first = 0, .second = 1}, "crown_land", date(""), std::nullopt);
+   EXPECT_TRUE(crown_land.IsSubjectRelationship());
+}
 }  // namespace vic3
