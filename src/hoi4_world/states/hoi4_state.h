@@ -93,6 +93,7 @@ class State
    [[nodiscard]] int GetInfrastructure() const { return infrastructure_; }
 
    void SetIsCapital(bool value) { is_capital_ = value; }
+   bool AddCore(const std::string& tag) { return cores_.insert(tag).second; }
    void IncreaseAirBaseLevel(int amount) { air_base_level_ = std::min(air_base_level_ + amount, kMaxAirbaseLevel); }
 
    void SetHighestVictoryPointValue(int value);

@@ -57,6 +57,7 @@ struct CountryOptions
    std::set<int> puppets;
    std::optional<int> overlord;
    int legitimacy = 0;
+   std::optional<float> war_support;
    BudgetLevel tax_level = BudgetLevel::kVeryLow;
    BudgetLevel salary_level = BudgetLevel::kVeryLow;
    BudgetLevel mil_salary_level = BudgetLevel::kVeryLow;
@@ -101,6 +102,7 @@ class Country
        puppets_(std::move(options.puppets)),
        overlord_(options.overlord),
        legitimacy_(options.legitimacy),
+       war_support_(options.war_support),
        tax_level_(options.tax_level),
        salary_level_(options.salary_level),
        mil_salary_level_(options.mil_salary_level),
@@ -134,6 +136,8 @@ class Country
    [[nodiscard]] const std::set<int>& GetPuppets() const { return puppets_; }
    [[nodiscard]] const std::optional<int>& GetOverlord() const { return overlord_; }
    [[nodiscard]] int GetLegitimacy() const { return legitimacy_; }
+   // the average Vic3 war support (-100 to 100) over the wars the country is fighting, if any
+   [[nodiscard]] const std::optional<float>& GetWarSupport() const { return war_support_; }
    [[nodiscard]] BudgetLevel GetTaxLevel() const { return tax_level_; }
    [[nodiscard]] BudgetLevel GetGovernmentSalaryLevel() const { return salary_level_; }
    [[nodiscard]] BudgetLevel GetMilitarySalaryLevel() const { return mil_salary_level_; }
@@ -148,6 +152,7 @@ class Country
    void AddInterestGroupId(int ig_id) { ig_ids_.push_back(ig_id); }
    void AddPuppet(int puppet) { puppets_.insert(puppet); }
    void AddOverlord(int overlord) { overlord_ = overlord; }
+   void SetWarSupport(float war_support) { war_support_ = war_support; }
    void SetArmyFormations(const std::map<int64_t, MilitaryFormation>& military_formations)
    {
       army_formations_ = military_formations;
@@ -186,6 +191,7 @@ class Country
    std::set<int> puppets_;
    std::optional<int> overlord_;
    int legitimacy_;
+   std::optional<float> war_support_;
    BudgetLevel tax_level_;
    BudgetLevel salary_level_;
    BudgetLevel mil_salary_level_;

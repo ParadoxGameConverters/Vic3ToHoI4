@@ -46,6 +46,7 @@
 #include "src/vic3_world/states/vic3_state.h"
 #include "src/vic3_world/states/vic3_states_importer.h"
 #include "src/vic3_world/technology/vic3_technology_importer.h"
+#include "src/vic3_world/wars/war_support_importer.h"
 #include "src/vic3_world/wars/wars_importer.h"
 
 
@@ -239,6 +240,18 @@ void AssignIgsToCountries(std::map<int, vic3::Country>& countries, const std::ma
 }
 
 
+void AssignWarSupportToCountries(const std::map<int, float>& war_supports, std::map<int, vic3::Country>& countries)
+{
+   for (const auto& [country_number, war_support]: war_supports)
+   {
+      if (const auto country_itr = countries.find(country_number); country_itr != countries.end())
+      {
+         country_itr->second.SetWarSupport(war_support);
+      }
+   }
+}
+
+
 void AssignCharactersToCountries(const std::map<int, vic3::Character>& characters,
     std::map<int, std::vector<int>> country_character_map,
     std::map<int, vic3::Country>& countries)
@@ -286,6 +299,34 @@ void AssignCharactersToCountries(const std::map<int, vic3::Character>& character
 }
 
 
+using FormationsByCountry = std::map<int, std::map<int64_t, vic3::MilitaryFormation>>;
+
+
+void AddCombatUnitsToFormations(const std::vector<vic3::CombatUnit>& combat_units,
+    FormationsByCountry& formations_by_country)
+{
+   for (const vic3::CombatUnit& combat_unit: combat_units)
+   {
+      if (!combat_unit.country || !combat_unit.formation)
+      {
+         continue;
+      }
+      auto country_itr = formations_by_country.find(combat_unit.country.value());
+      if (country_itr == formations_by_country.end())
+      {
+         continue;
+      }
+      auto formation_itr = country_itr->second.find(combat_unit.formation.value());
+      if (formation_itr == country_itr->second.end())
+      {
+         continue;
+      }
+
+      formation_itr->second.combat_units.push_back(combat_unit);
+   }
+}
+
+
 void AssignMilitaryFormationsToCountries(std::map<int64_t, vic3::MilitaryFormation> military_formations,
     const std::vector<vic3::CombatUnit>& combat_units,
     std::map<int64_t, std::vector<std::string>> ships,
@@ -299,78 +340,18 @@ void AssignMilitaryFormationsToCountries(std::map<int64_t, vic3::MilitaryFormati
       }
    }
 
-   std::map<int, std::map<int64_t, vic3::MilitaryFormation>> army_formations_by_country;
-   std::map<int, std::map<int64_t, vic3::MilitaryFormation>> navy_formations_by_country;
+   FormationsByCountry army_formations_by_country;
+   FormationsByCountry navy_formations_by_country;
    for (const auto& [formation_number, formation]: military_formations)
    {
-      if (formation.type == vic3::MilitaryFormationType::kArmy)
-      {
-         auto [iterator, success] = army_formations_by_country.emplace(formation.country,
-             std::map<int64_t, vic3::MilitaryFormation>{{formation_number, formation}});
-         if (!success)
-         {
-            iterator->second.emplace(formation_number, formation);
-         }
-      }
-      else
-      {
-         auto [iterator, success] = navy_formations_by_country.emplace(formation.country,
-             std::map<int64_t, vic3::MilitaryFormation>{{formation_number, formation}});
-         if (!success)
-         {
-            iterator->second.emplace(formation_number, formation);
-         }
-      }
+      FormationsByCountry& formations_by_country = formation.type == vic3::MilitaryFormationType::kArmy
+                                                       ? army_formations_by_country
+                                                       : navy_formations_by_country;
+      formations_by_country[formation.country].emplace(formation_number, formation);
    }
 
-   for (const vic3::CombatUnit& combat_unit: combat_units)
-   {
-      if (!combat_unit.country)
-      {
-         continue;
-      }
-      auto country_itr = army_formations_by_country.find(combat_unit.country.value());
-      if (country_itr == army_formations_by_country.end())
-      {
-         continue;
-      }
-
-      if (!combat_unit.formation)
-      {
-         continue;
-      }
-      auto formation_itr = country_itr->second.find(combat_unit.formation.value());
-      if (formation_itr == country_itr->second.end())
-      {
-         continue;
-      }
-
-      formation_itr->second.combat_units.push_back(combat_unit);
-   }
-   for (const vic3::CombatUnit& combat_unit: combat_units)
-   {
-      if (!combat_unit.country)
-      {
-         continue;
-      }
-      auto country_itr = navy_formations_by_country.find(combat_unit.country.value());
-      if (country_itr == navy_formations_by_country.end())
-      {
-         continue;
-      }
-
-      if (!combat_unit.formation)
-      {
-         continue;
-      }
-      auto formation_itr = country_itr->second.find(combat_unit.formation.value());
-      if (formation_itr == country_itr->second.end())
-      {
-         continue;
-      }
-
-      formation_itr->second.combat_units.push_back(combat_unit);
-   }
+   AddCombatUnitsToFormations(combat_units, army_formations_by_country);
+   AddCombatUnitsToFormations(combat_units, navy_formations_by_country);
 
    for (const auto& [country_number, army_formations]: army_formations_by_country)
    {
@@ -533,6 +514,7 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    Log(LogLevel::Info) << "-> Processing Vic3 save.";
    const std::map<std::string, commonItems::Color> color_definitions = ImportCountryColorDefinitions(mod_filesystem);
    std::map<int, Culture> cultures;
+   std::map<int, float> war_supports;
    std::map<int, std::vector<int>> country_character_map;
    std::map<int64_t, MilitaryFormation> military_formations;
    std::vector<CombatUnit> combat_units;
@@ -606,6 +588,9 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    save_parser.registerKeyword("diplomatic_plays", [&world_options](std::istream& input_stream) {
       world_options.wars = ImportWars(input_stream);
    });
+   save_parser.registerKeyword("war_manager", [&war_supports](std::istream& input_stream) {
+      war_supports = ImportWarSupport(input_stream);
+   });
    save_parser.registerKeyword("ship_templates_manager", [&ship_versions](std::istream& input_stream) {
       ship_versions = ImportShipVersions(input_stream);
    });
@@ -637,6 +622,7 @@ vic3::World vic3::ImportWorld(const configuration::Configuration& configuration,
    AssignHomeCountriesToExiledAgitators(country_tag_to_id_map, world_options.characters);
    ProgressManager::AddProgress(1);
    AssignIgsToCountries(world_options.countries, world_options.igs);
+   AssignWarSupportToCountries(war_supports, world_options.countries);
    ProgressManager::AddProgress(1);
    AssignCharactersToCountries(world_options.characters, country_character_map, world_options.countries);
    ProgressManager::AddProgress(1);
